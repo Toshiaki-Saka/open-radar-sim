@@ -1,0 +1,11 @@
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python cache (top-level)
+__pycache__/
+*.py[cod]

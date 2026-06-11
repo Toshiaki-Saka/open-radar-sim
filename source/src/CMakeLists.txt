@@ -1,0 +1,6 @@
+add_subdirectory(dsp)
+add_subdirectory(signal)
+add_subdirectory(scene)
+add_subdirectory(processing)
+add_subdirectory(tracking)
+add_subdirectory(shape)

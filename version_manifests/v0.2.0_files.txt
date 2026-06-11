@@ -1,0 +1,32 @@
+# v0.2.0 = v0.1.0 PLUS the following additions:
+include/radarcore/signal/fmcw_chirp.hpp
+include/radarcore/signal/multichannel.hpp
+src/signal/multichannel.cpp
+include/radarcore/processing/range_doppler.hpp
+include/radarcore/processing/angle_fft.hpp
+include/radarcore/processing/cfar.hpp
+include/radarcore/processing/cluster.hpp
+src/processing/CMakeLists.txt
+src/processing/range_doppler.cpp
+src/processing/angle_fft.cpp
+src/processing/cfar.cpp
+src/processing/cluster.cpp
+apps/cli_fmcw/CMakeLists.txt
+apps/cli_fmcw/main.cpp
+tests/test_fmcw_chirp.cpp
+tests/test_multichannel.cpp
+tests/test_range_doppler.cpp
+tests/test_angle_fft.cpp
+tests/test_cfar.cpp
+tests/test_cluster.cpp
+docs/images/demo_fmcw_rdm.png
+# Modified files:
+CMakeLists.txt                      (project VERSION 0.2.0)
+bindings/c/include/radarcore/radar_c_api.h   (RADAR_VERSION_MINOR 2)
+bindings/c/radar_c_api.cpp                   (kVersionString "0.2.0")
+CHANGELOG.md                                 (added v0.2 section)
+README.md, README.ja.md                      (v0.2 status, FMCW CLI examples)
+examples/python_visualize.py                 (added show_fmcw)
+examples/cli_demo.sh                         (added fmcw step)
+
+# Total: 94 unit tests passing

@@ -1,0 +1,58 @@
+# Files present in v0.1.0
+# (subset of source/ — these were the only files when v0.1 was tagged)
+README.md
+README.ja.md
+CONTRIBUTING.md
+CONTRIBUTING.ja.md
+CHANGELOG.md  (v0.1 entry only)
+CMakeLists.txt  (project VERSION 0.1.0)
+LICENSE
+NOTICE
+.license_header.txt
+.gitignore
+.github/workflows/ci.yml
+cmake/Dependencies.cmake
+docs/architecture.md
+include/radarcore/core/types.hpp
+include/radarcore/dsp/fft.hpp
+include/radarcore/dsp/filter.hpp
+include/radarcore/dsp/window.hpp
+include/radarcore/signal/generator.hpp
+include/radarcore/signal/radar_engine.hpp
+include/radarcore/scene/geometry.hpp
+include/radarcore/scene/intersection.hpp
+include/radarcore/scene/objects.hpp
+include/radarcore/scene/raytracer.hpp
+src/CMakeLists.txt
+src/dsp/CMakeLists.txt
+src/dsp/fft.cpp
+src/dsp/filter.cpp
+src/dsp/window.cpp
+src/signal/CMakeLists.txt
+src/signal/generator.cpp
+src/signal/radar_engine.cpp
+src/scene/CMakeLists.txt
+src/scene/geometry.cpp
+src/scene/intersection.cpp
+src/scene/raytracer.cpp
+bindings/c/CMakeLists.txt
+bindings/c/include/radarcore/radar_c_api.h  (RADAR_VERSION_MINOR 1)
+bindings/c/radar_c_api.cpp                  (kVersionString "0.1.0")
+apps/cli_signal/CMakeLists.txt
+apps/cli_signal/main.cpp
+apps/cli_raytrace/CMakeLists.txt
+apps/cli_raytrace/main.cpp
+tests/CMakeLists.txt
+tests/test_fft.cpp
+tests/test_filter.cpp
+tests/test_window.cpp
+tests/test_generator.cpp
+tests/test_radar_engine.cpp
+tests/test_geometry.cpp
+tests/test_intersection.cpp
+tests/test_raytracer.cpp
+examples/README.md
+examples/cli_demo.sh                        (signal + raytrace only)
+examples/python_visualize.py                (show_spectrum, show_scan only)
+
+# Total: 66 unit tests passing

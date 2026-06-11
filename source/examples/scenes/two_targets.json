@@ -1,0 +1,25 @@
+{
+    // Demo scene used by examples/cli_demo.sh.
+    //
+    //   * Target A starts ahead and to the left, moving across (right-to-left).
+    //   * Target B starts ahead and to the right, closing on the radar.
+    //
+    // Coordinate system: radar at (0, 0) with +x as boresight.
+    "duration":   2.0,
+    "frame_rate": 20,
+
+    "targets": [
+        {
+            "name": "crossing",
+            "x":    20.0,  "y":   8.0,
+            "vx":   -2.0,  "vy":  -4.0,
+            "rcs":   1.0
+        },
+        {
+            "name": "approaching",
+            "x":    25.0,  "y":  -5.0,
+            "vx":   -6.0,  "vy":   1.5,
+            "rcs":   1.0
+        }
+    ]
+}

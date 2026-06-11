@@ -1,0 +1,35 @@
+# v0.3.0 = v0.2.0 PLUS the following additions:
+include/radarcore/tracking/track.hpp
+include/radarcore/tracking/kalman.hpp
+include/radarcore/tracking/hungarian.hpp
+include/radarcore/tracking/tracker.hpp
+src/tracking/CMakeLists.txt
+src/tracking/kalman.cpp
+src/tracking/hungarian.cpp
+src/tracking/tracker.cpp
+include/radarcore/scene/dynamic_scene.hpp
+src/scene/dynamic_scene.cpp
+apps/cli_track/CMakeLists.txt
+apps/cli_track/main.cpp
+examples/scenes/README.md
+examples/scenes/two_targets.json
+tests/test_kalman.cpp
+tests/test_hungarian.cpp
+tests/test_tracker.cpp
+tests/test_dynamic_scene.cpp
+docs/images/demo_tracks.png
+# Modified files:
+CMakeLists.txt                       (project VERSION 0.3.0; cli_track added)
+src/CMakeLists.txt                   (tracking subdir added)
+src/scene/CMakeLists.txt             (dynamic_scene.cpp; depends on signal)
+tests/CMakeLists.txt                 (4 new tests; tracking dep added)
+bindings/c/include/radarcore/radar_c_api.h   (RADAR_VERSION_MINOR 3)
+bindings/c/radar_c_api.cpp                   (kVersionString "0.3.0")
+CHANGELOG.md                                 (added v0.3 section)
+README.md, README.ja.md                      (v0.3 status)
+docs/architecture.md                         (tracking module described)
+examples/python_visualize.py                 (added show_tracks)
+examples/cli_demo.sh                         (added tracking step)
+
+# Eigen 3.4 dependency introduced (only for tracking module)
+# Total: 118 unit tests passing

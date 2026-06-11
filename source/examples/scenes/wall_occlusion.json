@@ -1,0 +1,32 @@
+{
+    // Two targets behind a wall to demonstrate the difference between
+    // the analytical synthesis path (which ignores walls) and the
+    // ray-tracing path (which honours line-of-sight).
+    //
+    //   * Target "visible" sits in the open and is detected by both paths.
+    //   * Target "hidden"  sits behind the wall; only the analytical path
+    //     "sees" it.
+    "duration":   2.0,
+    "frame_rate": 20,
+
+    "targets": [
+        {
+            "name":   "visible",
+            "x":      18.0, "y": -5.0,
+            "vx":     -3.0, "vy":  0.5,
+            "rcs":     1.0, "radius": 0.5
+        },
+        {
+            "name":   "hidden",
+            "x":      22.0, "y":  6.0,
+            "vx":     -3.0, "vy": -0.3,
+            "rcs":     1.0, "radius": 0.5
+        }
+    ],
+
+    "walls": [
+        // A tall wall directly between the radar and the "hidden" target.
+        {"name":"barrier","x1":12.0,"y1":3.0,"x2":12.0,"y2":10.0,
+         "reflectivity":0.6}
+    ]
+}

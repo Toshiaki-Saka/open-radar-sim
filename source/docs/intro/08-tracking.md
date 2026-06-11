@@ -1,0 +1,483 @@
+# 8. マルチターゲット追跡 — カルマンフィルタとデータ関連付け
+
+> CFAR 検出で得られた「散発的な点群」を、時系列にまたがって同一物体の軌跡として
+> つなぎ合わせるのが追跡(トラッキング)です。本章では、等速度カルマンフィルタ・
+> マハラノビス距離ゲーティング・ハンガリアン法 GNN データ関連付け・トラック
+> ライフサイクル管理の理論を、コード実装と対応させながら解説します。
+
+---
+
+## 8.1 なぜ追跡が必要か
+
+CFAR 検出は各フレームで独立に動くため、同一フレームの出力には
+
+- 物体の本当の反射に対応する検出
+- 雑音の誤発火(クラッタ)
+- CFAR サイドローブによる重複検出
+
+が混在しています。また隣接フレーム間では、同じ物体の検出が少しずれた位置に
+現れたり、1 フレームだけ消えたりします。
+
+追跡モジュールは「検出の連続性」を管理し、
+
+- 物体ごとに **永続的な ID** を与える
+- 位置だけでなく **速度** も推定する
+- 一時的に検出が途切れても **状態を外挿**して継続する
+- クラッタや重複は **関連付けなし** として弾く
+
+ことを担当します。
+
+---
+
+## 8.2 等速度カルマンフィルタ
+
+### 8.2.1 状態ベクトルと運動モデル
+
+トラック 1 本の状態を 4 次元ベクトル
+
+$$
+\mathbf{x} = \begin{bmatrix} x \\ y \\ v_x \\ v_y \end{bmatrix}
+$$
+
+で表します。$x, y$ は 2 次元デカルト座標 [m]、$v_x, v_y$ は速度 [m/s] です。
+
+等速度(Constant Velocity, CV)モデルでは、物体は時間 $\Delta t$ の間に
+
+$$
+x_{k+1} = x_k + v_x \cdot \Delta t, \quad
+y_{k+1} = y_k + v_y \cdot \Delta t, \quad
+v_{x,k+1} = v_{x,k}, \quad
+v_{y,k+1} = v_{y,k}
+$$
+
+と移動すると仮定します。行列形式にすると
+
+$$
+\mathbf{x}_{k+1} = F(\Delta t)\,\mathbf{x}_k + \mathbf{w}_k
+$$
+
+ただし **状態遷移行列** $F$ は
+
+$$
+F(\Delta t) =
+\begin{bmatrix}
+1 & 0 & \Delta t & 0 \\
+0 & 1 & 0 & \Delta t \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$$
+
+プロセスノイズ $\mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q)$ は
+実際の運動と等速度仮定のずれ(加速・減速・旋回)をモデル化します。
+
+### 8.2.2 プロセスノイズ行列 Q
+
+「各軸に独立な白色加速度ノイズ」モデルを採用します。
+加速度の連続時間標準偏差を $\sigma_a$ [m/s²] とすると、
+離散時間のプロセスノイズ行列は
+
+$$
+Q(\Delta t) = \sigma_a^2
+\begin{bmatrix}
+\dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0 \\[6pt]
+0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} \\[6pt]
+\dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0 \\[6pt]
+0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2
+\end{bmatrix}
+$$
+
+> **導出の概略**: 加速度 $a(t) \sim \mathcal{N}(0, \sigma_a^2)$ が $[0, \Delta t]$ に
+> 作用するとき、位置誤差は $\int_0^{\Delta t}(\Delta t - \tau)\,a(\tau)\,d\tau$、
+> 速度誤差は $\int_0^{\Delta t} a(\tau)\,d\tau$ であり、両者の分散・共分散を
+> 計算すると上記の構造が得られます。
+
+$\sigma_a$ を大きくするほど Q が大きくなり、フィルタは **観測を強く信頼**(速く反応)
+します。小さいほど **予測を強く信頼**(滑らかになる)。
+
+実装 (`kalman.cpp:47`):
+
+```cpp
+Q(0,0) = dt4/4;  Q(1,1) = dt4/4;
+Q(2,2) = dt2;    Q(3,3) = dt2;
+Q(0,2) = Q(2,0) = dt3/2;
+Q(1,3) = Q(3,1) = dt3/2;
+return sa2 * Q;
+```
+
+### 8.2.3 観測モデル
+
+センサーからはデカルト座標 $(x, y)$ だけが観測されます:
+
+$$
+\mathbf{z}_k = H\,\mathbf{x}_k + \mathbf{v}_k, \quad
+\mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
+$$
+
+**観測行列** $H$ は状態から位置だけを取り出す $2\times4$ 行列:
+
+$$
+H =
+\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0
+\end{bmatrix}
+$$
+
+**観測ノイズ共分散** $R$ は位置測定精度 $\sigma_r$ [m] をパラメータとして
+
+$$
+R = \sigma_r^2 \, I_2
+$$
+
+---
+
+## 8.3 カルマンフィルタのサイクル
+
+各フレームで 2 段階のサイクルを繰り返します。
+
+```
+  フレーム k-1                フレーム k
+  ┌──────────────┐            ┌──────────────┐
+  │  x̂_{k-1|k-1} │   予測     │  x̂_{k|k-1}   │
+  │  P_{k-1|k-1} │ ──────────►│  P_{k|k-1}   │
+  └──────────────┘            └──────┬───────┘
+                                     │  観測 z_k
+                                     ▼
+                              ┌──────────────┐
+                              │  x̂_{k|k}    │
+                              │  P_{k|k}     │
+                              └──────────────┘
+```
+
+### 8.3.1 予測ステップ (Predict)
+
+$$
+\hat{\mathbf{x}}_{k|k-1} = F(\Delta t)\,\hat{\mathbf{x}}_{k-1|k-1}
+$$
+
+$$
+P_{k|k-1} = F(\Delta t)\,P_{k-1|k-1}\,F(\Delta t)^\top + Q(\Delta t)
+$$
+
+実装 (`kalman.cpp:89`):
+
+```cpp
+t.x = F * t.x;
+t.P = F * t.P * F.transpose() + Q;
+```
+
+### 8.3.2 更新ステップ (Update)
+
+新たな観測 $\mathbf{z}_k$ が得られたとき、以下の順で更新します。
+
+**イノベーション(残差)**:
+
+$$
+\mathbf{y} = \mathbf{z}_k - H\,\hat{\mathbf{x}}_{k|k-1}
+$$
+
+**イノベーション共分散**:
+
+$$
+S = H\,P_{k|k-1}\,H^\top + R
+$$
+
+**カルマンゲイン**:
+
+$$
+K = P_{k|k-1}\,H^\top\,S^{-1}
+$$
+
+**状態更新**:
+
+$$
+\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K\,\mathbf{y}
+$$
+
+**共分散更新**:
+
+$$
+P_{k|k} = (I - K H)\,P_{k|k-1}
+$$
+
+カルマンゲイン $K$ は「予測の不確かさ $P_{k|k-1}$ が大きいほど / 観測ノイズ
+$R$ が小さいほど観測を信頼する」という重み付けになっています。
+
+実装 (`kalman.cpp:110`):
+
+```cpp
+const Eigen::Vector2d y = z - H * t.x;
+const Eigen::Matrix2d S = H * t.P * H.transpose() + R;
+const Eigen::Matrix<double, 4, 2> K = t.P * H.transpose() * S.inverse();
+t.x = t.x + K * y;
+t.P = (I - K * H) * t.P;
+```
+
+### 8.3.3 初期化
+
+最初の観測 $\mathbf{z}_0 = (x_0, y_0)$ からトラックを生成するとき:
+
+$$
+\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0 \\ y_0 \\ 0 \\ 0 \end{bmatrix}, \quad
+P_0 =
+\begin{bmatrix}
+\sigma_r^2 & 0 & 0 & 0 \\
+0 & \sigma_r^2 & 0 & 0 \\
+0 & 0 & \sigma_{v,\text{init}}^2 & 0 \\
+0 & 0 & 0 & \sigma_{v,\text{init}}^2
+\end{bmatrix}
+$$
+
+位置の初期不確かさは観測精度 $\sigma_r$ そのもの、速度の初期不確かさは
+大きな値($\sigma_{v,\text{init}} = 10$ m/s)に設定します。
+1 回の観測だけでは速度がわからないためです。
+
+---
+
+## 8.4 データ関連付け (Data Association)
+
+1 フレームに複数の検出と複数のトラックがある場合、「どの検出がどのトラック
+に対応するか」を決める問題が **データ関連付け** です。
+
+### 8.4.1 マハラノビス距離とゲーティング
+
+ユークリッド距離ではなく **マハラノビス距離** を用いることで、
+トラックの位置不確かさ楕円を考慮した関連付けができます。
+
+予測済みトラックと候補検出 $\mathbf{z}$ の間のマハラノビス距離の2乗は
+
+$$
+d^2(\mathbf{z}) = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
+\mathbf{y} = \mathbf{z} - H\,\hat{\mathbf{x}}_{k|k-1}
+$$
+
+ここで $S = H P_{k|k-1} H^\top + R$ はイノベーション共分散です。
+
+**ゲーティング**: $d^2 > \chi^2_\text{gate}$ となる検出はそのトラックに
+関連付けられません。本実装の既定値は
+
+$$
+\chi^2_\text{gate} = 9.21
+$$
+
+これは自由度 2 のカイ二乗分布の 99 パーセンタイルです。つまり「真の関連付けが
+ゲートを通過する確率は 99%」という意味を持ちます。
+
+```
+           予測位置
+              ○     ← トラックの予測位置
+           ┌──┴───┐
+         ┌─┤  楕円  ├─┐
+         │ │  ゲート│ │
+         │ └────────┘ │
+     ×   │      ●    │     ×
+  (弾く) │  (関連付け)│  (弾く)
+         └────────────┘
+```
+
+### 8.4.2 ハンガリアン法による大域最近傍 (GNN) 割り当て
+
+ゲートを通過した検出とトラックの組み合わせを **コスト行列** として表現します。
+行をトラック、列を検出として要素はマハラノビス距離の 2 乗 $d^2$、
+ゲート外の組み合わせは $+\infty$ とします:
+
+$$
+C_{ij} =
+\begin{cases}
+d^2(\mathbf{z}_j;\,\text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate} \\
++\infty & \text{otherwise}
+\end{cases}
+$$
+
+**ハンガリアン法** はこのコスト行列に対して、**総コストを最小化する 1 対 1 の
+割り当て** を $O(n^3)$ で求めます。これが GNN (Global Nearest Neighbour)
+データ関連付けです。
+
+$$
+\text{find } \pi^* = \arg\min_{\pi} \sum_i C_{i,\pi(i)}
+\quad \text{s.t. } \pi \text{ は 1 対 1}
+$$
+
+局所最近傍(各トラックが独立に最も近い検出を取る)と異なり、GNN は
+「近い検出が複数のトラックに使われない」ことを保証します。
+
+実装 (`tracker.cpp:95`):
+
+```cpp
+auto assignment = hungarian_assign(cost, n_tracks, n_meas);
+```
+
+$+\infty$ はコスト行列の「禁止辺」として扱われ、ハンガリアン法の実装内では
+数値的安定のために有限大値(big-M)に置き換えて計算されます
+(`hungarian.hpp` コメント参照)。
+
+---
+
+## 8.5 トラックのライフサイクル
+
+トラックは以下の 4 状態を遷移します。
+
+```
+              新規検出
+                │
+                ▼
+          ┌─────────────┐
+          │  Tentative  │  M-of-N 規則を待つ仮トラック
+          └──────┬──────┘
+      M hits 達成│             N フレーム内に未達成
+                 ├──────────────────────────────► Deleted
+                 ▼
+          ┌─────────────┐
+          │  Confirmed  │  確定済み、積極的に関連付け
+          └──────┬──────┘
+       miss 発生 │             miss == 0 に戻る
+                 ▼           ◄───────────────────┐
+          ┌─────────────┐                        │
+          │   Coasted   │  外挿のみで生存 ────────┘
+          └──────┬──────┘
+  miss ≥ max_misses│
+                   ▼
+              Deleted
+```
+
+### 8.5.1 M-of-N 確定規則
+
+仮トラック (Tentative) は「最初の $N$ フレーム以内に $M$ 回以上関連付けられた」
+ときに確定 (Confirmed) へ昇格します。これが **M-of-N 規則** です。
+
+$$
+\text{Tentative} \to \text{Confirmed} \quad \text{if} \quad
+\text{hits} \ge M \;\land\; \text{frames\_alive} \le N
+$$
+
+$$
+\text{Tentative} \to \text{Deleted} \quad \text{if} \quad
+\text{frames\_alive} > N \;\land\; \text{hits} < M
+$$
+
+既定値: $M = 3$, $N = 5$。雑音の誤発火は 5 フレーム連続して
+3 回以上現れることは稀なため、クラッタに由来する仮トラックのほとんどは
+削除されます。
+
+### 8.5.2 外挿 (Coasting)
+
+確定トラックが 1 フレーム以上関連付けに失敗すると **Coasted** 状態に移行します。
+Coasted 状態でも予測は毎フレーム継続されるため、物体が一時的に遮蔽されたり
+検出が欠落しても、運動モデルに基づいて位置を外挿し続けます。
+
+$$
+\text{Coasted} \to \text{Deleted} \quad \text{if} \quad
+\text{misses} \ge \text{max\_misses}
+$$
+
+既定値: $\text{max\_misses} = 5$。つまり連続 5 フレームの検出欠落で削除。
+
+再び関連付けが成立すれば Confirmed に戻ります。
+
+### 8.5.3 スポーン抑制
+
+ハンガリアン割り当て後、未割り当ての検出からは新規仮トラックが生成されます。
+ただし、**既存の非削除トラックの半径 $r_\text{spawn}$ 以内にある検出はスキップ**
+します。
+
+$$
+\|\mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\|_2 < r_\text{spawn}
+\;\Rightarrow\; \text{新規トラック生成をスキップ}
+$$
+
+既定値: $r_\text{spawn} = 1.5$ m。これにより、CFAR サイドローブが強反射源の
+周辺に複数の誤検出を生じさせても、重複トラックが次々と生成されることを防ぎます。
+
+---
+
+## 8.6 1 フレームの処理フロー
+
+`Tracker::step()` が呼ばれると、以下の 4 ステップが順に実行されます。
+
+```
+入力: 検出点群 z_1 … z_M
+         │
+         ▼
+ ① predict(now)
+    ────────────────────────────────────────────────────────────────
+    全トラックに対して x̂ = F x̂, P = F P Fᵀ + Q を適用
+    Δt = now − last_time
+         │
+         ▼
+ ② associate_and_update(measurements, now)
+    ────────────────────────────────────────────────────────────────
+    コスト行列 C を構築(マハラノビス^2, ゲート外は+∞)
+    hungarian_assign で最適割り当て π* を計算
+    割り当て成立  → カルマン update, hits++, misses=0
+    割り当てなし  → misses++
+    戻り値: 未割り当ての検出インデックスリスト
+         │
+         ▼
+ ③ spawn_new_tracks(unassigned, now)
+    ────────────────────────────────────────────────────────────────
+    未割り当て検出ごとに:
+      既存トラックから r_spawn 以上離れていれば新規 Tentative を生成
+         │
+         ▼
+ ④ prune()
+    ────────────────────────────────────────────────────────────────
+    Tentative: M 達成 → Confirmed / N 超過未達 → Deleted
+    Confirmed: misses > 0 → Coasted
+    Coasted:   misses=0 → Confirmed / misses≥max → Deleted
+    Deleted トラックをベクタから除去
+
+         │
+         ▼
+出力: confirmed_tracks() — Confirmed / Coasted のトラック群
+       [id, x, y, vx, vy, P, state]
+```
+
+---
+
+## 8.7 パラメータ一覧
+
+| パラメータ | シンボル | 既定値 | 意味 |
+|------------|----------|--------|------|
+| `measurement_noise_std` | $\sigma_r$ | 0.5 m | 観測ノイズ標準偏差 |
+| `process_noise_std` | $\sigma_a$ | 1.0 m/s² | プロセスノイズ(加速度 σ) |
+| `gate_chi2` | $\chi^2_\text{gate}$ | 9.21 | マハラノビス^2 ゲートしきい値 |
+| `spawn_min_distance_m` | $r_\text{spawn}$ | 1.5 m | スポーン抑制半径 |
+| `min_hits_to_confirm` | $M$ | 3 | M-of-N 規則の M |
+| `n_window_for_confirm` | $N$ | 5 | M-of-N 規則の N(ウィンドウ幅) |
+| `max_misses_before_delete` | — | 5 | 削除までの連続ミス回数 |
+
+---
+
+## 8.8 コードとの対応
+
+| 概念 | C++ シンボル | ソースファイル |
+|------|-------------|---------------|
+| 状態ベクトル / 共分散 | `Track::x`, `Track::P` | `include/radarcore/tracking/track.hpp` |
+| 状態遷移行列 $F$ | `KalmanCV::transition` | `src/tracking/kalman.cpp:40` |
+| プロセスノイズ $Q$ | `KalmanCV::process_noise` | `src/tracking/kalman.cpp:47` |
+| 予測ステップ | `KalmanCV::predict` | `src/tracking/kalman.cpp:89` |
+| 更新ステップ | `KalmanCV::update` | `src/tracking/kalman.cpp:110` |
+| マハラノビス距離 | `KalmanCV::mahalanobis_sq` | `src/tracking/kalman.cpp:103` |
+| ハンガリアン割り当て | `hungarian_assign` | `src/tracking/hungarian.cpp` |
+| トラックライフサイクル | `Tracker::prune` | `src/tracking/tracker.cpp:168` |
+| 1 フレーム処理 | `Tracker::step` | `src/tracking/tracker.cpp:35` |
+
+---
+
+## 8.9 まとめ
+
+- **カルマンフィルタ(CV モデル)** が各トラックの位置・速度を逐次推定する。
+  予測ステップで $Q(\Delta t)$ によるノイズを加算し、更新ステップで
+  カルマンゲイン $K$ によって観測と予測を最適混合する
+- **マハラノビスゲーティング** が不確かさ楕円を考慮して明らかに無関係な
+  検出を事前に除外する
+- **ハンガリアン法 GNN** がゲートを通過した全組み合わせに対して
+  総コスト最小の 1 対 1 割り当てを求める
+- **M-of-N 規則** でクラッタ由来の仮トラックを抑制し、
+  **外挿(Coasting)** で一時的な検出欠落を吸収する
+- **スポーン抑制** で CFAR サイドローブによる重複トラックを防ぐ
+
+---
+
+[← 前: 07. パイプライン全体図](07-pipeline-overview.md) ・ [↑ 目次](../README.md)
