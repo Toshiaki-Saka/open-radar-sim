@@ -70,10 +70,22 @@ struct Track {
     int misses{0};          ///< consecutive missed frames since last update
     int frames_alive{0};    ///< total frames since spawn
 
+    /// De-aliased radial (Doppler) velocity [m/s], positive = approaching.
+    /// Populated only when the tracker has Doppler de-aliasing enabled and
+    /// the associated measurement carried a radial velocity (see
+    /// TrackerConfig::max_unambiguous_velocity_mps). Unlike the Cartesian
+    /// velocity, this is unwrapped past the folding limit using the track's
+    /// predicted range-rate as the reference.
+    double radial_velocity_mps{0.0};
+    bool   has_radial_velocity{false};
+
     [[nodiscard]] double position_x() const noexcept { return x(0); }
     [[nodiscard]] double position_y() const noexcept { return x(1); }
     [[nodiscard]] double velocity_x() const noexcept { return x(2); }
     [[nodiscard]] double velocity_y() const noexcept { return x(3); }
+    [[nodiscard]] double radial_velocity() const noexcept {
+        return radial_velocity_mps;
+    }
 };
 
 }  // namespace radarcore::tracking

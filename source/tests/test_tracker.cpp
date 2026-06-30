@@ -15,6 +15,7 @@
 
 #include <gtest/gtest.h>
 
+#include "radarcore/signal/doppler_ambiguity.hpp"
 #include "radarcore/tracking/tracker.hpp"
 
 using namespace radarcore::tracking;
@@ -149,4 +150,50 @@ TEST(Tracker, SpawnSuppressionKeepsSidelobesOut) {
         tr.step(ms, t);
     }
     EXPECT_EQ(tr.confirmed_tracks().size(), 1u);
+}
+
+TEST(Tracker, DopplerFoldingResolvedByRangeRate) {
+    // A target recedes along +x at 25 m/s. Its true radial velocity is
+    // -25 m/s (receding => negative Doppler with "approaching positive"
+    // convention), which exceeds the ±16 m/s unambiguous limit and folds to
+    // +7 m/s — i.e. it would look like a slow approaching target. The tracker
+    // must recover -25 m/s from the (unambiguous) position-derived range-rate.
+    constexpr double v_max   = 16.0;
+    constexpr double vx_true = 25.0;   // recession speed along +x
+    const double folded = radarcore::signal::fold_velocity(-vx_true, v_max);
+    ASSERT_NEAR(folded, 7.0, 1e-9);    // sanity: the aliased measurement
+
+    auto cfg = default_cfg();
+    cfg.max_unambiguous_velocity_mps = v_max;
+    Tracker tr(cfg);
+
+    constexpr double dt = 0.05;
+    constexpr double x0 = 12.0;
+    for (int k = 0; k < 25; ++k) {
+        const double t = k * dt;
+        Measurement m{x0 + vx_true * t, 0.0, folded, /*has_radial=*/true};
+        tr.step(std::span<const Measurement>(&m, 1), t);
+    }
+
+    auto cs = tr.confirmed_tracks();
+    ASSERT_EQ(cs.size(), 1u);
+    EXPECT_NEAR(cs[0].velocity_x(), vx_true, 1.0);
+    EXPECT_TRUE(cs[0].has_radial_velocity);
+    // De-aliased radial velocity snaps back to the true -25 m/s.
+    EXPECT_NEAR(cs[0].radial_velocity(), -vx_true, 1e-6);
+}
+
+TEST(Tracker, DopplerDealiasingDisabledByDefault) {
+    // With max_unambiguous_velocity_mps left at 0, the tracker ignores the
+    // radial-velocity field entirely.
+    Tracker tr(default_cfg());
+    constexpr double dt = 0.05;
+    for (int k = 0; k < 10; ++k) {
+        const double t = k * dt;
+        Measurement m{5.0 * t, 0.0, /*radial=*/7.0, /*has_radial=*/true};
+        tr.step(std::span<const Measurement>(&m, 1), t);
+    }
+    auto cs = tr.confirmed_tracks();
+    ASSERT_EQ(cs.size(), 1u);
+    EXPECT_FALSE(cs[0].has_radial_velocity);
 }

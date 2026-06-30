@@ -18,6 +18,7 @@ add_executable(radarcore_tests
     test_kalman.cpp
     test_hungarian.cpp
     test_tracker.cpp
+    test_doppler_ambiguity.cpp
     test_dynamic_scene.cpp
     test_scene_to_targets.cpp
     test_shape.cpp

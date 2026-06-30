@@ -29,8 +29,7 @@ open-radar-sim/
 │   ├── tools/viz/          Python 可視化ツール
 │   └── tests/              GoogleTest ユニットテスト
 ├── build_and_run.ps1       ビルド + 全デモ実行 + 可視化 (Windows 一括)
-├── RELEASE_HISTORY.md      開発経緯メモ
-└── 車載レーダーシステム_Tracker加筆版.pptx  参照スライド
+└── RELEASE_HISTORY.md      開発経緯メモ
 ```
 
 ## クイックスタート (Windows)

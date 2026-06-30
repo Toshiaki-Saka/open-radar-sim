@@ -148,27 +148,74 @@ Args parse(int argc, char* argv[]) {
     return a;
 }
 
+constexpr double deg2rad(double d) noexcept { return d * kPi / 180.0; }
+
 // --------------------------------------------------------------------------
-// シーン: 等速直線運動する数台の車両。
+// シーン: 前方を移動する数台の車両。
 // 1 台の車両は複数の点反射体(コーナーや車輪などの強い散乱中心に相当)で
 // 表現する。レーダーから L 字状に並んだ反射点として観測される。
+//
+// 運動モデルは 2 種類:
+//   Linear : 等速直線運動 (cx0,cy0 から vx,vy で移動)
+//   Orbit  : 周回(円弧)運動 (中心 ox,oy / 半径 radius / 角速度 omega)
+// 長時間(例 100 フレーム=10 s)走らせてもターゲットが視野(~38 m)に
+// 留まるよう、既定シーンは緩やかな Orbit を用いる。
 // --------------------------------------------------------------------------
+enum class Motion { Linear, Orbit };
+
 struct VehicleSpec {
-    double cx0, cy0;       ///< t=0 の中心位置 [m]
-    double vx, vy;         ///< 速度 [m/s]
-    double length, width;
-    double heading;        ///< [rad]
-    int    reflectors;     ///< 配置する点反射体の数
+    Motion motion = Motion::Linear;
+    // Linear 用
+    double cx0 = 0.0, cy0 = 0.0;   ///< t=0 の中心位置 [m]
+    double vx  = 0.0, vy  = 0.0;   ///< 速度 [m/s]
+    double heading = 0.0;          ///< 機首方位 [rad] (Linear のみ)
+    // Orbit 用 (motion==Orbit のとき有効)
+    double ox = 0.0, oy = 0.0;     ///< 周回中心 [m]
+    double radius = 0.0;           ///< 周回半径 [m]
+    double phase0 = 0.0;           ///< t=0 の位相角 [rad]
+    double omega  = 0.0;           ///< 角速度 [rad/s] (符号で回転方向)
+    // 形状
+    double length = 4.5, width = 1.9;
+    int    reflectors = 12;        ///< 配置する点反射体の数
 };
 
+/// 時刻 t における車両の中心位置・速度・機首方位。
+struct VehicleState { double cx, cy, vx, vy, heading; };
+
+/// 運動モデルに従って時刻 t の状態を求める。Orbit では速度は円の接線方向
+/// (= 進行方向)となり、中心がレーダー原点からずれているため径方向速度
+/// (ドップラー)が 0 にならない。
+VehicleState vehicle_state(const VehicleSpec& v, double t) {
+    if (v.motion == Motion::Orbit) {
+        const double a  = v.phase0 + v.omega * t;
+        const double cx = v.ox + v.radius * std::cos(a);
+        const double cy = v.oy + v.radius * std::sin(a);
+        const double vx = -v.radius * v.omega * std::sin(a);
+        const double vy =  v.radius * v.omega * std::cos(a);
+        return { cx, cy, vx, vy, std::atan2(vy, vx) };  // 機首は進行方向
+    }
+    return { v.cx0 + v.vx * t, v.cy0 + v.vy * t, v.vx, v.vy, v.heading };
+}
+
 std::vector<VehicleSpec> default_scene() {
+    // 2 台を緩やかな円弧上で前方を横切らせる。dt=0.1 で 100 フレーム(=10 s)
+    // 走らせても両車とも range ~5–28 m / 方位 ±32° 以内に留まり、互いの
+    // 間隔も常に ~4 m 以上空くため追跡 ID が混ざらない。omega=±6°/s。
     return {
-        // 反対車線を接近してくる車
-        VehicleSpec{ 30.0,  4.0, -8.0, 0.0, 4.6, 1.9,  kPi,  12},
-        // 同方向にゆっくり進む車(自車正面)
-        VehicleSpec{ 18.0, -0.5,  2.0, 0.0, 4.2, 1.8,  0.0,  12},
-        // 斜めに進むトラック(右後方)
-        VehicleSpec{ 25.0, -9.0, -3.0, 1.2, 8.0, 2.4,  2.7,  14},
+        // 接近しながら前方を左へ流れるセダン (range 約 28→8 m, 接近=負ドップラー)
+        VehicleSpec{
+            .motion = Motion::Orbit,
+            .ox = 18.0, .oy = -20.0, .radius = 20.0,
+            .phase0 = deg2rad(60.0), .omega = deg2rad(6.0),
+            .length = 4.6, .width = 1.9, .reflectors = 12,
+        },
+        // 前方左から右へ遠ざかるトラック (range 約 5→18 m, 後退=正ドップラー)
+        VehicleSpec{
+            .motion = Motion::Orbit,
+            .ox = 9.0, .oy = 15.0, .radius = 13.0,
+            .phase0 = deg2rad(250.0), .omega = deg2rad(6.0),
+            .length = 8.0, .width = 2.4, .reflectors = 14,
+        },
     };
 }
 
@@ -177,10 +224,11 @@ std::vector<VehicleSpec> default_scene() {
 /// L 字状に見えるようにする。
 void add_vehicle_reflectors(std::vector<signal::TargetSpec>& targets,
                             const VehicleSpec& v, double t) {
-    const double cx = v.cx0 + v.vx * t;
-    const double cy = v.cy0 + v.vy * t;
-    const double c  = std::cos(v.heading);
-    const double s  = std::sin(v.heading);
+    const VehicleState st = vehicle_state(v, t);
+    const double cx = st.cx;
+    const double cy = st.cy;
+    const double c  = std::cos(st.heading);
+    const double s  = std::sin(st.heading);
     const double fx = c,  fy = s;     // 長さ方向の単位ベクトル
     const double lx = -s, ly = c;     // 幅方向の単位ベクトル
     const double hl = 0.5 * v.length;
@@ -197,7 +245,7 @@ void add_vehicle_reflectors(std::vector<signal::TargetSpec>& targets,
         t_.azimuth_rad  = std::atan2(y, x);
         const double r  = std::max(t_.range_m, 1e-6);
         // 径方向速度 = 速度ベクトルを視線方向へ射影。
-        t_.velocity_mps = (v.vx * x + v.vy * y) / r;
+        t_.velocity_mps = (st.vx * x + st.vy * y) / r;
         t_.rcs_m2       = 0.6;
         targets.push_back(t_);
     };

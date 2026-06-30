@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 // ==========================================================================
-// tracking/hungarian.cpp — ハンガリアン法の実装
+// tracking/hungarian.cpp — 線形割当問題(LAP)の最適ソルバ実装
 // ==========================================================================
-// tracking/hungarian.hpp の実装。Jonker-Volgenant 法によりコスト行列の
-// 最適割り当てを求める。禁止辺は有限の big-M 値として扱う。
+// tracking/hungarian.hpp の実装。Jonker-Volgenant (JV) 法によりコスト行列の
+// 最適割り当てを求める(JV とハンガリアン法/Kuhn-Munkres は別アルゴリズム。
+// 関数名 hungarian_assign は歴史的経緯で、実体は JV)。
+// 禁止辺は有限の big-M 値として扱う。
 // ==========================================================================
 
 #include "radarcore/tracking/hungarian.hpp"

@@ -30,7 +30,7 @@
 | [`reference/signal-synthesis.md`](reference/signal-synthesis.md) | `signal` モジュール — IQ 信号波の合成 |
 | [`reference/detection-pipeline.md`](reference/detection-pipeline.md) | `processing` モジュール — Range-Doppler FFT・CFAR・角度推定 |
 | [`reference/object-shape.md`](reference/object-shape.md) | `shape` モジュール — クラスタリング・L字フィット・形状追跡 |
-| [`reference/tracking.md`](reference/tracking.md) | `tracking` モジュール — KalmanCV・ハンガリアン法・Tracker 全属性 |
+| [`reference/tracking.md`](reference/tracking.md) | `tracking` モジュール — KalmanCV・Jonker-Volgenant 割り当て・Tracker 全属性 |
 | [`reference/raytracing.md`](reference/raytracing.md) | `scene` モジュール — 別解析手法としての2次元レイトレーシング |
 | [`reference/tools-visualization.md`](reference/tools-visualization.md) | Python 可視化ツール (`tools/viz/render.py`) |
 | [`reference/glossary.md`](reference/glossary.md) | 用語集 |

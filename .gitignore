@@ -9,3 +9,9 @@ Thumbs.db
 # Python cache (top-level)
 __pycache__/
 *.py[cod]
+
+# Reference slides (not for version control)
+*.pptx
+
+# Personal study / review memo (kept local, not part of the public deliverable)
+radar_fusa_corrections.md

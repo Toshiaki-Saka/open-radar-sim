@@ -17,7 +17,7 @@
 | 帯域幅 | Bandwidth (B) | チャープで掃引する周波数幅。距離分解能を決める。 |
 | IF | Intermediate Frequency | 中間周波数。デチャープ後のベースバンド信号帯域。 |
 | ADC | Analog-to-Digital Converter | アナログ/ディジタル変換器。 |
-| IQ 信号 | In-phase / Quadrature | 反射波の振幅・周波数・位相変化を表す複素信号。I・Q 両方を使うと FFT 後のゲインが増し検知精度が向上する。 |
+| IQ 信号 | In-phase / Quadrature | 反射波の振幅・周波数・位相変化を表す複素信号。I・Q 両方を使う本質は **ビート/ドップラー周波数の符号(向き)を一意化** できること。実信号(I のみ)はスペクトルがエルミート対称になり正負周波数を分離できず、接近/離反を判別できない。複素化で符号付きドップラーが得られ、非曖昧帯域も倍化する。約 3 dB のコヒーレント利得は副次効果。 |
 | MMIC | Monolithic Microwave IC | ミリ波集積回路。送受信の RF フロントエンド。 |
 
 ## アンテナ・MIMO 関連
@@ -88,7 +88,7 @@
 | マハラノビス距離 | Mahalanobis distance | 共分散を考慮した統計的距離。ゲート判定に使う。 |
 | データ関連付け | Data association | 検出点と既存トラックの対応づけ。 |
 | GNN | Global Nearest Neighbor | 大域最近傍。総コスト最小の 1 対 1 割り当て。 |
-| ハンガリアン法 | Hungarian / Jonker-Volgenant | 割り当て問題を解くアルゴリズム。 |
+| 線形割当 (LAP) | Linear Assignment Problem | 総コスト最小の 1 対 1 割り当てを求める問題。最適解法に **ハンガリアン法(Kuhn-Munkres)** と **Jonker-Volgenant 法(JV)** があり、両者は別アルゴリズム(本リポジトリの `hungarian_assign` は実体は JV)。 |
 | M-of-N 確定 | M-of-N confirmation | 直近 N 回中 M 回ヒットしたトラックを確定する規則。 |
 | Coast | Coasting | 更新を逃したトラックを予測のみで継続する状態。 |
 | スポーン抑制 | Spawn suppression | 既存トラック近傍の検出からの新規生成を抑える処理。 |

@@ -21,9 +21,11 @@
 #include "radarcore/tracking/tracker.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 #include <vector>
 
+#include "radarcore/signal/doppler_ambiguity.hpp"
 #include "radarcore/tracking/hungarian.hpp"
 
 namespace radarcore::tracking {
@@ -113,10 +115,31 @@ Tracker::associate_and_update(std::span<const Measurement> measurements,
             ++tr.misses;
             continue;
         }
-        Eigen::Vector2d z(measurements[static_cast<std::size_t>(j)].x_m,
-                          measurements[static_cast<std::size_t>(j)].y_m);
+        const auto& m = measurements[static_cast<std::size_t>(j)];
+        Eigen::Vector2d z(m.x_m, m.y_m);
         kf_.update(tr, z, now);
         meas_used[static_cast<std::size_t>(j)] = 1;
+
+        // Doppler de-aliasing (range-rate consistency). The Cartesian state
+        // tracks the *unambiguous* motion (position differences never fold),
+        // so the track's predicted range-rate is a reliable reference for
+        // unwrapping the folded radial velocity reported by the Doppler FFT.
+        if (cfg_.max_unambiguous_velocity_mps > 0.0 && m.has_radial_velocity) {
+            const double px = tr.position_x();
+            const double py = tr.position_y();
+            const double r  = std::hypot(px, py);
+            if (r > 1e-6) {
+                // Range-rate dR/dt = (r . v) / |r|; approaching (R shrinking)
+                // is a positive Doppler, hence the sign flip.
+                const double range_rate =
+                    (px * tr.velocity_x() + py * tr.velocity_y()) / r;
+                const double predicted_doppler = -range_rate;
+                tr.radial_velocity_mps = signal::dealias_velocity(
+                    m.radial_velocity_mps, predicted_doppler,
+                    cfg_.max_unambiguous_velocity_mps);
+                tr.has_radial_velocity = true;
+            }
+        }
     }
 
     std::vector<int> unassigned;

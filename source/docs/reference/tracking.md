@@ -532,7 +532,7 @@ C[i][j] = mahalanobis_sq(track[i], z[j])  if d² <= gate_chi2
 
 行数 = トラック数 ($m$)、列数 = 検出数 ($n$)。
 
-**ステップ 2 — ハンガリアン割り当て**:
+**ステップ 2 — Jonker-Volgenant (JV) 割り当て**:
 
 ```cpp
 auto assignment = hungarian_assign(cost, n_tracks, n_meas);
@@ -550,7 +550,7 @@ for each track i:
         mark z[j] as used
 ```
 
-コスト行列が `+inf` の組み合わせは、ハンガリアン法が big-M に置き換えた上で
+コスト行列が `+inf` の組み合わせは、JV ソルバが big-M に置き換えた上で
 割り当てを返す場合があります。このため**割り当て結果を再度コストで確認**し、
 `+inf` のものは miss として扱います(`tracker.cpp:109`)。
 

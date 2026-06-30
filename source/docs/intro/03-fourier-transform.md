@@ -51,6 +51,63 @@ $$
 
 中の角括弧で囲んだものを **フーリエ変換 $F(\omega)$** と呼びます。
 
+### 補足: $L \to \infty$ が同時に行う「3 つのこと」
+
+上の書き換えはサラッと進みましたが、$L \to \infty$(周期 $T \to \infty$)の極限では
+**3 つの飛躍** が同時に起きています。ここを分けて見ておくと、級数 → 変換の
+つながりが腑に落ちます。
+
+**① 離散的な角周波数 $\omega_n$ が連続変数 $\omega$ に化ける**
+
+フーリエ級数の周波数は $\omega_n = 2\pi n / T$ という **飛び飛びの値** しか取れず、
+隣り合う間隔は $\Delta\omega = \omega_{n+1} - \omega_n = 2\pi/T$ です。$T$ を
+大きくすると $\Delta\omega \to 0$ となり、離散点が詰まって連続変数 $\omega$ に
+なります。
+
+![T を大きくすると周波数スペクトルの線間隔 Δω=2π/T が詰まっていく](assets/ft-limit-spectral-lines.png)
+
+> 図 3-1: $T$ を大きくするほどスペクトル線の間隔 $\Delta\omega=2\pi/T$ が縮み、
+> 離散スペクトルが連続スペクトルに近づく。
+
+**② $\sum$(離散和)が $\int$(連続積分)に化ける — 正体はリーマン和**
+
+$\dfrac{1}{T} = \dfrac{\Delta\omega}{2\pi}$ と書けるので、級数の和は
+$\sum_n g(\omega_n)\,\Delta\omega$ の形をしています。これは **幅 $\Delta\omega$ の
+短冊を足す リーマン和** そのもので、$\Delta\omega \to 0$ の極限で積分になります。
+
+$$
+\sum_{n=-\infty}^{\infty} g(\omega_n)\,\Delta\omega
+\;\xrightarrow{\;\Delta\omega \to 0\;}\;
+\int_{-\infty}^{\infty} g(\omega)\,d\omega
+$$
+
+![離散和(短冊の和)が極限で連続積分になる](assets/ft-limit-riemann-sum.png)
+
+> 図 3-2: 左=有限 $T$ での離散和(幅 $\Delta\omega$ の短冊)、右=極限での積分。
+> $\sum(\Delta\omega/2\pi) \to (1/2\pi)\int d\omega$ はリーマン和の極限(=積分の定義)。
+
+**③ 積分区間 $[-T/2,\ T/2]$ が $(-\infty,\ \infty)$ に広がる**
+
+フーリエ級数は「周期 $T$ の関数」を 1 周期 $[-T/2, T/2]$ で積分します。$T$ を
+伸ばすと「次の周期のコピー」が遠ざかり、極限では孤立した **一発の信号
+(非周期関数)** になります。このとき積分区間も自動的に全実数 $(-\infty,\infty)$ に
+広がります。
+
+![T→∞ で周期コピーが分離し、孤立した単発パルスになる](assets/ft-limit-period-extends.png)
+
+> 図 3-3: $T$ を伸ばすとコピーが分離し($T=6 \to 14 \to \infty$)、最後は
+> 非周期な単発パルスになる。積分窓 $[-T/2,T/2]$ も $(-\infty,\infty)$ に拡張される。
+
+$$
+\int_{-T/2}^{T/2} f(\tau)\,e^{-j\omega\tau}\,d\tau
+\;\xrightarrow{\;T \to \infty\;}\;
+\int_{-\infty}^{\infty} f(\tau)\,e^{-j\omega\tau}\,d\tau \;=\; F(\omega)
+$$
+
+> **まとめ**:「$T \to \infty$」とは、①周波数の離散点が連続化し、②和がリーマン和
+> 経由で積分に化け、③時間方向の積分区間が全実数に広がる——この **3 つを同時に
+> 行う極限操作** のことです。
+
 ---
 
 ## 3.3 フーリエ変換の定義

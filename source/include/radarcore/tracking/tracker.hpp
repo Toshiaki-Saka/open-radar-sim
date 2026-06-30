@@ -47,6 +47,13 @@ namespace radarcore::tracking {
 struct Measurement {
     double x_m{};
     double y_m{};
+
+    /// Folded (aliased) radial velocity from the Doppler FFT [m/s],
+    /// positive = approaching. Only consulted when `has_radial_velocity`
+    /// is true and the tracker has de-aliasing enabled
+    /// (TrackerConfig::max_unambiguous_velocity_mps > 0).
+    double radial_velocity_mps{0.0};
+    bool   has_radial_velocity{false};
 };
 
 /// Tunables for the GNN tracker.
@@ -74,6 +81,14 @@ struct TrackerConfig {
     /// Coast budget: a confirmed track survives this many consecutive
     /// missed updates before it is deleted.
     int    max_misses_before_delete{5};
+
+    /// One-sided maximum unambiguous radial speed [m/s], typically
+    /// FmcwChirp::max_velocity_mps(). When > 0 and a measurement carries a
+    /// radial velocity, the tracker resolves Doppler folding by matching the
+    /// (folded) measured velocity against each track's predicted range-rate
+    /// — which is derived from the unambiguous position history and so does
+    /// not fold. Set to 0 to disable Doppler de-aliasing (the default).
+    double max_unambiguous_velocity_mps{0.0};
 };
 
 /// Multi-target tracker using a Kalman CV motion model and Hungarian-based
