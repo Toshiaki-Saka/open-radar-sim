@@ -1,7 +1,11 @@
 # Scene description files
 
-The `radar_track_cli` tool consumes a small JSON dialect for scene
-descriptions. This document is the spec.
+This document specifies a small JSON dialect for scene descriptions.
+
+> **Note:** the `radar_track_cli` / `radar_compare_cli` tools referenced below
+> are from an earlier (v0.3) design and are **not currently built**. No shipped
+> CLI consumes this format yet; `scene::parse_scene_json` is the loader that
+> `scene::DynamicScene` uses. The schema is retained as the intended format.
 
 ## Coordinate system
 
@@ -56,8 +60,8 @@ them first.
 
 In v0.3 every target moves with constant velocity:
 
-    x(t) = x0 + vx * t
-    y(t) = y0 + vy * t
+    $$x(t) = x_0 + v_x t$$
+    $$y(t) = y_0 + v_y t$$
 
 Higher-order motion (acceleration, turning) is on the v0.4+ roadmap.
 

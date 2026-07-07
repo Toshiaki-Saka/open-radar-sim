@@ -54,13 +54,13 @@ param (
     [int]   $RaytraceBounce = 1,        # 最大バウンス数
 
     # ---- デモ E : radar_pipeline_cli ------------------------------------------
-    [int]   $PipelineFrames  = 20,      # シミュレーションフレーム数
+    [int]   $PipelineFrames  = 100,     # シミュレーションフレーム数
     [double]$PipelineDt      = 0.1,     # フレーム間隔 [s]
     [int]   $PipelineNchirp  = 128,     # 1 フレームのチャープ数
     [int]   $PipelineNsample = 512,     # 1 チャープのサンプル数
     [int]   $PipelineNrx     = 4,       # 受信チャネル数
-    [double]$PipelineNoise   = 1.5,     # IQ 白色雑音 σ（大きいほどクラッタ多）
-    [double]$PipelineCfarThr = 1.7,     # CFAR しきい係数
+    [double]$PipelineNoise   = 1.0,     # IQ 白色雑音 σ（大きいほどクラッタ多）
+    [double]$PipelineCfarThr = 2.2,     # CFAR しきい係数（大きいほど検出を絞りクラッタを抑制）
     [int]   $PipelineSeed    = 1,       # 乱数シード
     [switch]$PipelineSaveRdmap,         # Range-Doppler マップ CSV も保存
 
@@ -75,11 +75,40 @@ $ErrorActionPreference = 'Stop'
 # ---------------------------------------------------------------------------
 # パス定義
 # ---------------------------------------------------------------------------
+# 生成される成果物のディレクトリ構成（すべて source/build/ 配下）:
+#
+#   source/build/                         ← $BuildDir  (CMake の生成物ルート)
+#   ├─ bin/<Release|Debug>/*.exe          ← $BinDir    ステップ1でビルドする 5 本の CLI exe
+#   │     radar_signal_cli / radar_2dfft_cli / radar_angle_cli /
+#   │     radar_raytrace_cli / radar_pipeline_cli
+#   └─ demo_outputs/                      ← $OutDir    全デモの成果物ルート
+#      ├─ spectrum_raw.json               デモA: 生FFTスペクトル（可視化の入力データ）
+#      ├─ 2dfft.json                      デモB: Range-Doppler データ（同上）
+#      ├─ angle.json                      デモC: 角度推定データ（同上）
+#      ├─ scan.json                       デモD: レイトレーシングデータ（同上）
+#      ├─ demoA_spectrum_raw.png          デモA: 生FFTスペクトル図
+#      ├─ demoB_rdmap.png                 デモB: 2次元FFT / Range-Doppler マップ図
+#      ├─ demoC_angle.png                 デモC: 角度推定（ULA 位相差法）図
+#      ├─ demoD_scan.png                  デモD: 2D レイトレーシング図
+#      ├─ meta.json                       デモE: チャープ/アレイ設定とフレーム一覧
+#      ├─ frame_XXX_cloud.csv             デモE: フレームごとの CFAR 点群
+#      ├─ frame_XXX_boxes.csv             デモE: フレームごとの確定オブジェクト矩形
+#      ├─ frame_XXX_rdmap.csv             デモE: Range-Doppler マップ（-PipelineSaveRdmap 指定時のみ）
+#      └─ plots/                          ← $PlotDir   デモE の描画・動画の出力先
+#         ├─ frame_XXX.png                デモE: フレームごとの図（点群+矩形+ID/サイズ）
+#         ├─ rdmap_XXX.png                デモE: Range-Doppler 画像（rdmap CSV がある場合）
+#         ├─ pipeline.gif                 デモE: 全フレーム連結アニメ（-Movie 指定時のみ）
+#         └─ pipeline.mp4                 デモE: 同上 MP4（-Movie 指定時 & ffmpeg がある場合）
+#
+# 注:
+#   - JSON/CSV は各 CLI exe が、PNG/動画は Python(matplotlib/render.py)が生成します。
+#   - デモ A〜D の PNG は $OutDir 直下、デモ E の PNG/動画は $PlotDir 配下です。
+#   - -CleanBuild 指定時は $BuildDir ごと削除されるため、上記成果物もすべて消えます。
 $RepoRoot  = $PSScriptRoot
 $SourceDir = Join-Path $RepoRoot 'source'
 $BuildDir  = Join-Path $SourceDir 'build'
-$OutDir    = Join-Path $BuildDir 'demo_outputs'
-$PlotDir   = Join-Path $OutDir 'plots'
+$OutDir    = Join-Path $BuildDir 'demo_outputs'   # デモ A〜E の JSON/CSV と デモ A〜D の PNG
+$PlotDir   = Join-Path $OutDir 'plots'            # デモ E のフレーム PNG / 動画
 
 # -SkipBuild 時は既存ビルドのフォルダを自動検出（Release → Debug の順）
 function Resolve-BinDir([string]$BuildType, [bool]$SkipBuild) {

@@ -74,7 +74,7 @@ double v_mps = processing::doppler_bin_to_velocity_mps(doppler_bin, axes);
 #include "radarcore/processing/cfar.hpp"
 
 processing::CfarConfig cfar;
-cfar.threshold_factor = 1.7;     // 雑音床の何倍を超えたら検出か
+cfar.threshold_factor = 1.7;     // 雑音床の何倍を超えたら検出か（構造体既定は 4.0）
 cfar.train_doppler    = 4;       // トレーニングセル数(両側)
 cfar.train_range      = 8;
 cfar.guard_doppler    = 2;       // ガードセル数(両側)
@@ -103,8 +103,11 @@ std::vector<processing::CfarDetection> dets =
 | 強い目標の脇のサイドローブを拾わない | `guard_*` を増やす |
 | 雑音床の推定を安定化 | `train_*` を増やす |
 
-本リポジトリ既定の `threshold_factor = 1.7` は、**散発クラッタが多めに出る** 設定
-で、後段のクラスタリングがクラッタを取り除く構成にしています。
+`CfarConfig` の構造体既定は `threshold_factor = 4.0` ですが、`radar_pipeline_cli` は
+`--cfar-thr`(CLI 既定 1.7)でこれを上書きして渡します。この 1.7 は **散発クラッタが
+多めに出る** 教材向けの設定で、後段のクラスタリングがクラッタを取り除く構成を見せる
+ためのものです。よりクラッタを抑えたい場合は `--cfar-thr` を上げます(見せ方重視の
+`build_and_run.ps1` は既定で 2.2 を渡し、確定トラックだけがきれいに残るようにしています)。
 
 ---
 

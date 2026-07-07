@@ -106,7 +106,7 @@ struct Track {
 #### `frames_alive` の更新規則
 
 `predict()` が呼ばれるたびに `++frames_alive` します
-(`tracker.cpp:54`)。最初のフレームで `spawn_new_tracks` が
+(`tracker.cpp:55`)。最初のフレームで `spawn_new_tracks` が
 `frames_alive = 1` に設定します。
 
 M-of-N ウィンドウ超過の判定に使います:
@@ -571,7 +571,7 @@ for each track i:
 スポーン抑制は Tentative を含む**全非削除トラック**を対象とします。
 これにより、同一フレームで複数の CFAR サイドローブ検出が来ても、
 最初の 1 つでスポーンされた Tentative トラックが残りを抑制します
-(`tracker.cpp:140`)。
+(`tracker.cpp:169`)。
 
 ### 6.5 `prune()`
 
@@ -596,7 +596,7 @@ tracks_.erase(remove_if(...Deleted...), tracks_.end())
 
 **Tentative の確定判定**: `frames_alive >= N` のチェックが先に来るように
 見えますが、実装は `hits >= M` を先に評価します。つまり `frames_alive >= N`
-であっても `hits >= M` なら Confirmed に昇格します(`tracker.cpp:173`)。
+であっても `hits >= M` なら Confirmed に昇格します(`tracker.cpp:197`)。
 
 ### 6.6 `step(measurements, now)`
 

@@ -1,7 +1,7 @@
 # open-radar-sim
 
 > 1本のサイン波から多目標トラッカーまでを段階的に学べる、教育用FMCWレーダーシミュレータ
-> ─ Modern C++20 と Python バインディングで実装。
+> ─ Modern C++20 実装(Python バインディングは予約)。
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)]()
@@ -20,26 +20,26 @@
           │
           ▼
   ┌────────────────────┐
-  │  レイトレーシング    │  ← apps/cli_raytrace
+  │  レイトレーシング    │  ← apps/cli_raytrace(Demo D)
   │  シーン生成器       │
   └────────────────────┘
           │  ターゲットごとの (range, angle, RCS, doppler)
           ▼
   ┌────────────────────┐
   │  FMCW IQ           │
-  │  信号合成          │  ← libradar_signal
+  │  信号合成          │  ← libradarcore_signal
   └────────────────────┘
           │  4ch IQ サンプル [Nrx][Nchirp][Nsample]
           ▼
   ┌────────────────────┐
-  │  Range/Doppler/    │  ← libradar_dsp + libradar_processing
+  │  Range/Doppler/    │  ← libradarcore_dsp + libradarcore_processing
   │  Angle FFT, CFAR   │
   └────────────────────┘
           │  検出リスト
           ▼
   ┌────────────────────┐
-  │  トラッキング       │  ← libradar_tracking (v0.3 以降)
-  │  (Kalman, JPDA等)  │
+  │  クラスタリング・    │  ← libradarcore_shape(Demo E)
+  │  L字フィット・追跡   │
   └────────────────────┘
           │
           ▼
@@ -70,7 +70,8 @@
 - **レイトレース駆動 シーン→IQ クローズドループ**
   (壁による遮蔽が end-to-end で観察可能)
 - C ABI共有ライブラリ + CLIツール
-  (signal / raytrace / fmcw / track / compare)
+  (`radar_signal_cli` / `radar_2dfft_cli` / `radar_angle_cli` /
+   `radar_raytrace_cli` / `radar_pipeline_cli`)
 - GoogleTest によるユニットテスト(126件)
 - Linux / Windows / macOS 対応の CMake ビルド
 
@@ -105,15 +106,16 @@ ctest --test-dir build --output-on-failure
 
 ### サンプル実行
 
-本リポジトリの **本流デモ** は `radar_pipeline_cli` 1 本に集約されている。
-信号波合成 → FFT → CFAR → 点群 → クラスタリング → L字フィット → 形状追跡 を
-一気に通し、フレームごとの CSV を書き出す。
+本リポジトリには 5 つのデモ **A–E** があります(下の実行結果プレビュー参照)。中核は
+Demo E の **本流フルパイプライン** `radar_pipeline_cli`(信号波合成 → FFT → CFAR →
+点群 → クラスタリング → L字フィット → 形状追跡)で、フレームごとの CSV を書き出します。
+5 デモをまとめてビルド・実行するには `build_and_run.ps1` を使います。
 
 ```bash
-# 本流パイプライン: 信号合成 → 形状追跡(CSV をフレームごとに出力)
+# 本流パイプライン(Demo E): 信号合成 → 形状追跡(CSV をフレームごとに出力)
 ./build/bin/radar_pipeline_cli --frames 20 --out build/demo_outputs
 
-# 別解析手法: 2次元レイトレーシング
+# 2次元レイトレーシング(Demo D)
 ./build/bin/radar_raytrace_cli --fov 90 --rays 121 --bounce 1 --json > scan.json
 ```
 
@@ -127,18 +129,17 @@ python tools/viz/render.py --in build/demo_outputs --movie
 
 #### 実行結果プレビュー
 
-| 1D FFT スペクトル                              | 2D レイトレーシングスキャン         |
-|-----------------------------------------------|-------------------------------------|
-| ![spectrum](docs/images/demo_spectrum_raw.png) | ![scan](docs/images/demo_scan.png) |
+| デモ A: 周波数ミキシング(生FFTスペクトル)    | デモ B: 2次元FFT(Range-Doppler マップ) |
+|------------------------------------------------|------------------------------------------|
+| ![spectrum](docs/images/demoA_spectrum_raw.png) | ![rdmap](docs/images/demoB_rdmap.png) |
 
-| FMCW Range-Doppler マップ(rx統合、dB表示)  | トラッキングデモ(2秒、20fps)       |
-|----------------------------------------------|-------------------------------------|
-| ![rdm](docs/images/demo_fmcw_rdm.png)        | ![tracks](docs/images/demo_tracks.png) |
+| デモ C: 角度推定(ULA 位相差法)               | デモ D: 2D レイトレーシング              |
+|------------------------------------------------|------------------------------------------|
+| ![angle](docs/images/demoC_angle.png)          | ![scan](docs/images/demoD_scan.png) |
 
-ソース比較 — 同じシーンを2つの異なるシーン→IQ経路で。左: 解析合成(壁を無視)、
-右: レイトレース駆動(壁による遮蔽を反映):
-
-![compare](docs/images/demo_compare.png)
+| デモ E: FMCW フルパイプライン(IQ合成 → FFT → CFAR → クラスタリング → 形状追跡、100フレーム) |
+|--------------------------------------------------------------------------------------------|
+| ![tracking](docs/images/demoE_tracking.gif) |
 
 ## ディレクトリ構成
 
@@ -154,8 +155,11 @@ open-radar-sim/
 │   └── shape/                  点群クラスタリング、L字フィット、形状追跡
 ├── src/                        実装
 ├── apps/
-│   ├── cli_pipeline/           ★ 本流デモ(信号合成→FFT→CFAR→点群→形状追跡)
-│   └── cli_raytrace/           別解析手法(2次元レイトレーシング)
+│   ├── cli_signal/             Demo A: 生 FFT スペクトル
+│   ├── cli_2dfft/              Demo B: 2次元FFT(Range-Doppler)
+│   ├── cli_angle/              Demo C: 角度推定(ULA 位相差法)
+│   ├── cli_raytrace/           Demo D: 2次元レイトレーシング
+│   └── cli_pipeline/           Demo E: ★本流フルパイプライン
 ├── bindings/c/                 安定した C ABI
 ├── bindings/python/            pybind11 バインディング (予約)
 ├── tests/                      GoogleTest

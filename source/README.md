@@ -138,13 +138,17 @@ ctest --test-dir build --output-on-failure
 
 ## Demo output preview
 
-| Demo A: Frequency mixing (raw FFT spectrum) | Demo D: 2D Ray-tracing scan |
-|---------------------------------------------|-----------------------------|
-| ![spectrum](docs/images/demo_spectrum_raw.png) | ![scan](docs/images/demo_scan.png) |
+| Demo A: Frequency mixing (raw FFT spectrum) | Demo B: 2D FFT (Range-Doppler map) |
+|---------------------------------------------|------------------------------------|
+| ![spectrum](docs/images/demoA_spectrum_raw.png) | ![rdmap](docs/images/demoB_rdmap.png) |
 
-| Demo A: IQ mixing + LPF |
-|-------------------------|
-| ![iq_lpf](docs/images/demo_spectrum_iq_lpf.png) |
+| Demo C: Angle estimation (ULA phase difference) | Demo D: 2D Ray-tracing scan |
+|-------------------------------------------------|-----------------------------|
+| ![angle](docs/images/demoC_angle.png) | ![scan](docs/images/demoD_scan.png) |
+
+| Demo E: FMCW full pipeline (IQ synth → FFT → CFAR → clustering → shape tracking) |
+|---------------------------------------------------------------------------------|
+| ![tracking](docs/images/demoE_tracking.gif) |
 
 ---
 

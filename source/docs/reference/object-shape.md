@@ -147,24 +147,25 @@ CLI や形状トラッカーはこれを呼ぶだけで「点群 → 物体形�
 
 ---
 
-## 4. CLI デモ(`radar_shape_cli`)
+## 4. CLI デモ(Demo E: `radar_pipeline_cli`)
 
-`apps/cli_shape` は、このモジュールのエンドツーエンドのデモである。
-~640 点規模の合成ポイントクラウド(複数車両の L 字反射 + クラッタ + ノイズ)を
-毎フレーム生成し、抽出 → 追跡を回して、GUI 風のテキストまたは JSON を出力する。
+このモジュール(クラスタリング → L字フィット → 形状追跡)を含むエンドツーエンドの
+デモは **Demo E** の `apps/cli_pipeline`(`radar_pipeline_cli`)である。合成ポイント
+クラウド(複数車両の L 字反射 + クラッタ + ノイズ)を毎フレーム生成し、抽出 → 追跡を
+回して、フレームごとに `frame_XXX_cloud.csv` / `frame_XXX_boxes.csv` / `meta.json` を
+書き出す。
 
 ```sh
-# 人間が読みやすい形式
-radar_shape_cli --frames 20
+# フレームごとの CSV を出力(build/demo_outputs/ 配下)
+radar_pipeline_cli --frames 20 --out build/demo_outputs
 
-# JSON 出力
-radar_shape_cli --frames 20 --json
-
-# 点群サイズ・ノイズ・クラッタ比率の調整
-radar_shape_cli --points 640 --jitter 0.08 --clutter 0.15
+# Range-Doppler マップ CSV も併せて出力
+radar_pipeline_cli --frames 20 --save-rdmap --out build/demo_outputs
 ```
 
-出力例(1 物体分):
+確定オブジェクトは `frame_XXX_boxes.csv` の 1 行
+(`id, state, cx, cy, vx, vy, length, width, heading_rad, ref_corner, ref_x, ref_y, support`)
+として出力される。下は 1 物体分を読みやすく並べた例:
 
 ```
   ID    1 (180)
