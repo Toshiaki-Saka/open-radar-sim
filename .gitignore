@@ -1,17 +1,87 @@
+# =============================================================================
+# .gitignore for open-radar-sim
+# =============================================================================
+
+# Build directories
+build/
+build-*/
+out/
+cmake-build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# Visual Studio / MSBuild
+*.sln
+*.vcxproj
+*.vcxproj.user
+*.vcxproj.filters
+*.dir/
+.vs/
+x64/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
 # IDE
-.vscode/
 .idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Compiled binaries
+*.o
+*.obj
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.lib
+*.a
+*.pdb
+*.ilk
+*.exp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+venv/
+.venv/
+env/
+
+# Test / coverage
+*.gcda
+*.gcno
+*.gcov
+coverage/
+*.profraw
+*.profdata
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Python cache (top-level)
-__pycache__/
-*.py[cod]
+# Editor backups
+*.bak
+*.orig
 
-# Reference slides (not for version control)
+# Defensive: never track presentation/office binaries in the repository
+# (customer-confidential pptx/office files must never enter version control)
 *.pptx
-
-# Personal study / review memo (kept local, not part of the public deliverable)
-radar_fusa_corrections.md
+*.ppt
+*.docx
+*.xlsx

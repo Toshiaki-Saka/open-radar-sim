@@ -1,130 +1,129 @@
 <#
 .SYNOPSIS
-    open-radar-sim — ビルド・シミュレーション・デモ表示 一括スクリプト
+    open-radar-sim — build / simulate / demo-display all-in-one script
 
 .DESCRIPTION
-    3 本の exe をそれぞれパラメータ付きでビルド・実行し、結果を可視化します。
+    Builds and runs 3 exe files each with their own parameters, then visualizes the results.
 
-    実行するデモ:
-      [A] radar_signal_cli   — 生 FFT スペクトル (ミキシング → 差周波数 + 和周波数)
-      [B] radar_2dfft_cli    — 2次元FFT (Range-Doppler マップ)
-      [C] radar_angle_cli    — 角度推定 (ULA 位相差法)
-      [D] radar_raytrace_cli — 2D レイトレーシング
-      [E] radar_pipeline_cli — FMCW フルパイプライン（IQ 合成→FFT→CFAR→形状追跡）
+    Demos to run:
+      [A] radar_signal_cli   — raw FFT spectrum (mixing -> difference frequency + sum frequency)
+      [B] radar_2dfft_cli    — 2D FFT (Range-Doppler map)
+      [C] radar_angle_cli    — angle estimation (ULA phase-difference method)
+      [D] radar_raytrace_cli — 2D ray tracing
+      [E] radar_pipeline_cli — FMCW full pipeline (IQ synthesis -> FFT -> CFAR -> shape tracking)
 
 .EXAMPLE
-    # デフォルト設定でビルドから全デモ実行・グラフ表示まで
+    # Build and run all demos with default settings, all the way to showing the graphs
     .\build_and_run.ps1
 
 .EXAMPLE
-    # ビルドをスキップして、パイプラインフレーム数だけ変えて再実行
+    # Skip the build and re-run changing only the number of pipeline frames
     .\build_and_run.ps1 -SkipBuild -PipelineFrames 40
 
 .EXAMPLE
-    # デバッグビルド、レイ数を増やして実行、PNG を自動で開く
+    # Debug build, run with more rays, and open the PNGs automatically
     .\build_and_run.ps1 -BuildType Debug -RaytraceRays 361 -ShowPlots
 #>
 
 [CmdletBinding()]
 param (
-    # ---- ビルド ---------------------------------------------------------------
+    # ---- Build ---------------------------------------------------------------
     [ValidateSet('Release','Debug')]
-    [string]$BuildType    = 'Release',   # cmake ビルド構成
-    [switch]$SkipBuild,                  # cmake をスキップ（ビルド済みの場合）
-    [switch]$CleanBuild,                 # build/ を削除してクリーンビルド
+    [string]$BuildType    = 'Release',   # cmake build configuration
+    [switch]$SkipBuild,                  # skip cmake (when already built)
+    [switch]$CleanBuild,                 # delete build/ and do a clean build
 
-    # ---- デモ選択 -------------------------------------------------------------
+    # ---- Demo selection -------------------------------------------------------
     [ValidateRange(1,5)]
-    [int[]]$Demo = @(),                  # 実行するデモ番号 (1=A, 2=B, 3=C, 4=D, 5=E); 省略時は全デモ
+    [int[]]$Demo = @(),                  # demo numbers to run (1=A, 2=B, 3=C, 4=D, 5=E); when omitted, all demos
 
-    # ---- デモ A : radar_signal_cli ---------------------------------------------
-    [int]   $SignalWindow  = 4096,       # FFT ウィンドウサイズ（サンプル数）
-    [int]   $SignalSampleRateKHz = 1000, # サンプルレート [kHz]
+    # ---- Demo A : radar_signal_cli ---------------------------------------------
+    [int]   $SignalWindow  = 4096,       # FFT window size (number of samples)
+    [int]   $SignalSampleRateKHz = 1000, # sample rate [kHz]
 
-    # ---- デモ B : radar_2dfft_cli --------------------------------------------
-    [int]   $TwodNchirp  = 64,          # チャープ数
-    [int]   $TwodNsample = 512,         # 1チャープのサンプル数
+    # ---- Demo B : radar_2dfft_cli --------------------------------------------
+    [int]   $TwodNchirp  = 64,          # number of chirps
+    [int]   $TwodNsample = 512,         # number of samples per chirp
 
-    # ---- デモ C : radar_angle_cli (角度推定) ------------------------------------
-    # (パラメータなし — ターゲット・アンテナ設定は main.cpp 内で固定)
+    # ---- Demo C : radar_angle_cli (angle estimation) ------------------------------------
+    # (no parameters — target/antenna settings are fixed inside main.cpp)
 
-    # ---- デモ D : radar_raytrace_cli ------------------------------------------
-    [double]$RaytraceFov   = 90.0,      # 視野角 [deg]
-    [int]   $RaytraceRays  = 121,       # レイ本数
-    [int]   $RaytraceBounce = 1,        # 最大バウンス数
+    # ---- Demo D : radar_raytrace_cli ------------------------------------------
+    [double]$RaytraceFov   = 90.0,      # field of view [deg]
+    [int]   $RaytraceRays  = 121,       # number of rays
+    [int]   $RaytraceBounce = 1,        # maximum number of bounces
 
-    # ---- デモ E : radar_pipeline_cli ------------------------------------------
-    [int]   $PipelineFrames  = 100,     # シミュレーションフレーム数
-    [double]$PipelineDt      = 0.1,     # フレーム間隔 [s]
-    [int]   $PipelineNchirp  = 128,     # 1 フレームのチャープ数
-    [int]   $PipelineNsample = 512,     # 1 チャープのサンプル数
-    [int]   $PipelineNrx     = 4,       # 受信チャネル数
-    [double]$PipelineNoise   = 1.0,     # IQ 白色雑音 σ（大きいほどクラッタ多）
-    [double]$PipelineCfarThr = 2.2,     # CFAR しきい係数（大きいほど検出を絞りクラッタを抑制）
-    [int]   $PipelineSeed    = 1,       # 乱数シード
-    [switch]$PipelineSaveRdmap,         # Range-Doppler マップ CSV も保存
+    # ---- Demo E : radar_pipeline_cli ------------------------------------------
+    [int]   $PipelineFrames  = 100,     # number of simulation frames
+    [double]$PipelineDt      = 0.1,     # frame interval [s]
+    [int]   $PipelineNchirp  = 128,     # number of chirps per frame
+    [int]   $PipelineNsample = 512,     # number of samples per chirp
+    [int]   $PipelineNrx     = 4,       # number of receive channels
+    [double]$PipelineNoise   = 1.0,     # IQ white-noise sigma (larger = more clutter)
+    [double]$PipelineCfarThr = 2.2,     # CFAR threshold factor (larger = fewer detections, suppresses clutter)
+    [int]   $PipelineSeed    = 1,       # random seed
+    [switch]$PipelineSaveRdmap,         # also save the Range-Doppler map CSV
 
-    # ---- 表示 -----------------------------------------------------------------
-    [switch]$ShowPlots,                  # 生成した PNG を既定のビューアで開く
-    [switch]$Movie                       # パイプライン結果を MP4/GIF にまとめる
+    # ---- Display -----------------------------------------------------------------
+    [switch]$ShowPlots,                  # open the generated PNGs in the default viewer
+    [switch]$Movie                       # combine the pipeline results into an MP4/GIF
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # ---------------------------------------------------------------------------
-# パス定義
+# Path definitions
 # ---------------------------------------------------------------------------
-# 生成される成果物のディレクトリ構成（すべて source/build/ 配下）:
+# Directory layout of the generated artifacts (all under build/):
 #
-#   source/build/                         ← $BuildDir  (CMake の生成物ルート)
-#   ├─ bin/<Release|Debug>/*.exe          ← $BinDir    ステップ1でビルドする 5 本の CLI exe
+#   build/                                <- $BuildDir  (CMake generated-output root)
+#   ├─ bin/<Release|Debug>/*.exe          <- $BinDir    the 5 CLI exe files built in step 1
 #   │     radar_signal_cli / radar_2dfft_cli / radar_angle_cli /
 #   │     radar_raytrace_cli / radar_pipeline_cli
-#   └─ demo_outputs/                      ← $OutDir    全デモの成果物ルート
-#      ├─ spectrum_raw.json               デモA: 生FFTスペクトル（可視化の入力データ）
-#      ├─ 2dfft.json                      デモB: Range-Doppler データ（同上）
-#      ├─ angle.json                      デモC: 角度推定データ（同上）
-#      ├─ scan.json                       デモD: レイトレーシングデータ（同上）
-#      ├─ demoA_spectrum_raw.png          デモA: 生FFTスペクトル図
-#      ├─ demoB_rdmap.png                 デモB: 2次元FFT / Range-Doppler マップ図
-#      ├─ demoC_angle.png                 デモC: 角度推定（ULA 位相差法）図
-#      ├─ demoD_scan.png                  デモD: 2D レイトレーシング図
-#      ├─ meta.json                       デモE: チャープ/アレイ設定とフレーム一覧
-#      ├─ frame_XXX_cloud.csv             デモE: フレームごとの CFAR 点群
-#      ├─ frame_XXX_boxes.csv             デモE: フレームごとの確定オブジェクト矩形
-#      ├─ frame_XXX_rdmap.csv             デモE: Range-Doppler マップ（-PipelineSaveRdmap 指定時のみ）
-#      └─ plots/                          ← $PlotDir   デモE の描画・動画の出力先
-#         ├─ frame_XXX.png                デモE: フレームごとの図（点群+矩形+ID/サイズ）
-#         ├─ rdmap_XXX.png                デモE: Range-Doppler 画像（rdmap CSV がある場合）
-#         ├─ pipeline.gif                 デモE: 全フレーム連結アニメ（-Movie 指定時のみ）
-#         └─ pipeline.mp4                 デモE: 同上 MP4（-Movie 指定時 & ffmpeg がある場合）
+#   └─ demo_outputs/                      <- $OutDir    root of all demo artifacts
+#      ├─ spectrum_raw.json               Demo A: raw FFT spectrum (input data for visualization)
+#      ├─ 2dfft.json                      Demo B: Range-Doppler data (same as above)
+#      ├─ angle.json                      Demo C: angle-estimation data (same as above)
+#      ├─ scan.json                       Demo D: ray-tracing data (same as above)
+#      ├─ demoA_spectrum_raw.png          Demo A: raw FFT spectrum figure
+#      ├─ demoB_rdmap.png                 Demo B: 2D FFT / Range-Doppler map figure
+#      ├─ demoC_angle.png                 Demo C: angle estimation (ULA phase-difference method) figure
+#      ├─ demoD_scan.png                  Demo D: 2D ray tracing figure
+#      ├─ meta.json                       Demo E: chirp/array settings and frame list
+#      ├─ frame_XXX_cloud.csv             Demo E: per-frame CFAR point cloud
+#      ├─ frame_XXX_boxes.csv             Demo E: per-frame confirmed object rectangles
+#      ├─ frame_XXX_rdmap.csv             Demo E: Range-Doppler map (only when -PipelineSaveRdmap is given)
+#      └─ plots/                          <- $PlotDir   output destination for Demo E rendering / movies
+#         ├─ frame_XXX.png                Demo E: per-frame figure (point cloud + rectangles + ID/size)
+#         ├─ rdmap_XXX.png                Demo E: Range-Doppler image (when rdmap CSV exists)
+#         ├─ pipeline.gif                 Demo E: all-frames concatenated animation (only when -Movie is given)
+#         └─ pipeline.mp4                 Demo E: same as above in MP4 (when -Movie is given & ffmpeg is available)
 #
-# 注:
-#   - JSON/CSV は各 CLI exe が、PNG/動画は Python(matplotlib/render.py)が生成します。
-#   - デモ A〜D の PNG は $OutDir 直下、デモ E の PNG/動画は $PlotDir 配下です。
-#   - -CleanBuild 指定時は $BuildDir ごと削除されるため、上記成果物もすべて消えます。
+# Notes:
+#   - JSON/CSV are generated by each CLI exe; PNG/movies are generated by Python (matplotlib/render.py).
+#   - Demo A-D PNGs are directly under $OutDir; Demo E PNGs/movies are under $PlotDir.
+#   - When -CleanBuild is given, the entire $BuildDir is deleted, so all of the above artifacts are removed too.
 $RepoRoot  = $PSScriptRoot
-$SourceDir = Join-Path $RepoRoot 'source'
-$BuildDir  = Join-Path $SourceDir 'build'
-$OutDir    = Join-Path $BuildDir 'demo_outputs'   # デモ A〜E の JSON/CSV と デモ A〜D の PNG
-$PlotDir   = Join-Path $OutDir 'plots'            # デモ E のフレーム PNG / 動画
+$BuildDir  = Join-Path $RepoRoot 'build'
+$OutDir    = Join-Path $BuildDir 'demo_outputs'   # JSON/CSV for Demos A-E and PNGs for Demos A-D
+$PlotDir   = Join-Path $OutDir 'plots'            # Demo E frame PNGs / movies
 
-# -SkipBuild 時は既存ビルドのフォルダを自動検出（Release → Debug の順）
+# When -SkipBuild is set, auto-detect the existing build folder (Release, then Debug)
 function Resolve-BinDir([string]$BuildType, [bool]$SkipBuild) {
     $explicit = Join-Path $BuildDir "bin\$BuildType"
-    if (-not $SkipBuild) { return $explicit }   # ビルド時は指定構成に従う
+    if (-not $SkipBuild) { return $explicit }   # when building, follow the specified configuration
 
     if (Test-Path (Join-Path $explicit 'radar_signal_cli.exe')) { return $explicit }
 
     foreach ($fallback in @('Release','Debug')) {
         $dir = Join-Path $BuildDir "bin\$fallback"
         if (Test-Path (Join-Path $dir 'radar_signal_cli.exe')) {
-            Write-Host "  [info] $BuildType の exe が見つからないため $fallback を使用します" -ForegroundColor DarkYellow
+            Write-Host "  [info] $BuildType exe not found, using $fallback instead" -ForegroundColor DarkYellow
             return $dir
         }
     }
-    return $explicit   # 見つからなくても後続のエラーに任せる
+    return $explicit   # even if not found, leave it to the subsequent error
 }
 
 $BinDir    = Resolve-BinDir $BuildType $SkipBuild.IsPresent
@@ -135,7 +134,7 @@ $ExeRaytrace = Join-Path $BinDir 'radar_raytrace_cli.exe'
 $ExePipeline = Join-Path $BinDir 'radar_pipeline_cli.exe'
 
 # ---------------------------------------------------------------------------
-# ヘルパ関数
+# Helper functions
 # ---------------------------------------------------------------------------
 function Write-Header([string]$Text) {
     Write-Host ''
@@ -152,7 +151,7 @@ function Invoke-Exe([string]$Exe, [string[]]$ArgList) {
     Write-Step "$([System.IO.Path]::GetFileName($Exe)) $($ArgList -join ' ')"
     & $Exe @ArgList
     if ($LASTEXITCODE -ne 0) {
-        throw "$Exe が終了コード $LASTEXITCODE で失敗しました。"
+        throw "$Exe failed with exit code $LASTEXITCODE."
     }
 }
 
@@ -167,21 +166,21 @@ function Should-RunDemo([int]$n) {
 }
 
 # ---------------------------------------------------------------------------
-# ステップ 0: クリーンビルド（要求時）
+# Step 0: Clean build (when requested)
 # ---------------------------------------------------------------------------
 if ($CleanBuild -and (Test-Path $BuildDir)) {
-    Write-Header 'クリーンビルド: build/ を削除します'
+    Write-Header 'Clean build: deleting build/'
     Remove-Item -Recurse -Force $BuildDir
-    Write-Host "  削除完了: $BuildDir"
+    Write-Host "  Deletion complete: $BuildDir"
 }
 
 # ---------------------------------------------------------------------------
-# ステップ 1: CMake ビルド
+# Step 1: CMake build
 # ---------------------------------------------------------------------------
 if (-not $SkipBuild) {
-    Write-Header "ステップ 1: CMake ビルド ($BuildType)"
+    Write-Header "Step 1: CMake build ($BuildType)"
 
-    Push-Location $SourceDir
+    Push-Location $RepoRoot
     try {
         if (-not (Test-Path $BuildDir)) {
             Write-Step 'cmake configure'
@@ -191,7 +190,7 @@ if (-not $SkipBuild) {
                   -DRADARCORE_BUILD_TESTS=OFF `
                   -DRADARCORE_BUILD_C_API=OFF
         } else {
-            Write-Step 'cmake configure (既存 build/ を再利用)'
+            Write-Step 'cmake configure (reusing existing build/)'
             cmake -B build -DCMAKE_BUILD_TYPE=$BuildType
         }
 
@@ -201,68 +200,68 @@ if (-not $SkipBuild) {
         Pop-Location
     }
 
-    # exe の存在確認
+    # Verify the exe files exist
     foreach ($exe in @($ExeSignal, $Exe2dFFT, $ExeAngle, $ExeRaytrace, $ExePipeline)) {
         if (-not (Test-Path $exe)) {
-            throw "ビルド後に exe が見つかりません: $exe"
+            throw "exe not found after build: $exe"
         }
     }
-    Write-Host '  ビルド完了' -ForegroundColor Green
+    Write-Host '  Build complete' -ForegroundColor Green
 } else {
-    Write-Host '  -SkipBuild が指定されたためビルドをスキップします' -ForegroundColor DarkGray
+    Write-Host '  -SkipBuild was specified, skipping the build' -ForegroundColor DarkGray
     foreach ($exe in @($ExeSignal, $Exe2dFFT, $ExeAngle, $ExeRaytrace, $ExePipeline)) {
         if (-not (Test-Path $exe)) {
-            throw "exe が見つかりません（先にビルドしてください）: $exe"
+            throw "exe not found (please build first): $exe"
         }
     }
 }
 
-# 出力ディレクトリ作成
+# Create output directories
 New-Item -ItemType Directory -Force -Path $OutDir  | Out-Null
 New-Item -ItemType Directory -Force -Path $PlotDir | Out-Null
 
 # ---------------------------------------------------------------------------
-# ステップ 2: デモ A — radar_signal_cli（生 FFT スペクトル）
+# Step 2: Demo A — radar_signal_cli (raw FFT spectrum)
 # ---------------------------------------------------------------------------
 if (Should-RunDemo 1) {
-Write-Header 'ステップ 2 [デモ A] radar_signal_cli — IQ ミキシング（差周波数・和周波数）'
-Write-Host "  受信信号  : 150 Hz  |  LO (ミキサ): 200 Hz"
-Write-Host "  期待ピーク: |200-150|=50 Hz  /  200+150=350 Hz"
-Write-Host "  サンプルレート: 2 kHz (period=0.0005 s)  ウィンドウ: $SignalWindow サンプル"
+Write-Header 'Step 2 [Demo A] radar_signal_cli — IQ mixing (difference frequency / sum frequency)'
+Write-Host "  Receive signal : 150 Hz  |  LO (mixer): 200 Hz"
+Write-Host "  Expected peaks : |200-150|=50 Hz  /  200+150=350 Hz"
+Write-Host "  Sample rate: 2 kHz (period=0.0005 s)  window: $SignalWindow samples"
 
 $sigRawJson = Join-Path $OutDir 'spectrum_raw.json'
 
-# テキスト出力（コンソール確認）
+# Text output (console check)
 Invoke-Exe $ExeSignal @('--sig', 150, '--base', 200, '--period', 0.0005, '--window', $SignalWindow)
 
-# JSON 出力（可視化用）
-Write-Step "JSON 保存 -> $sigRawJson"
+# JSON output (for visualization)
+Write-Step "Saving JSON -> $sigRawJson"
 & $ExeSignal --sig 150 --base 200 --period 0.0005 --window $SignalWindow `
     --json | Out-File -Encoding utf8 $sigRawJson
-} # /デモ A
+} # /Demo A
 
 # ---------------------------------------------------------------------------
-# ステップ 3: デモ B — radar_2dfft_cli（2次元 FFT / Range-Doppler マップ）
+# Step 3: Demo B — radar_2dfft_cli (2D FFT / Range-Doppler map)
 # ---------------------------------------------------------------------------
 if (Should-RunDemo 2) {
-Write-Header 'ステップ 3 [デモ B] radar_2dfft_cli — 2次元FFT (Range-Doppler マップ)'
+Write-Header 'Step 3 [Demo B] radar_2dfft_cli — 2D FFT (Range-Doppler map)'
 Write-Host "  77 GHz / BW=1 GHz / 64 chirps x 512 samples"
-Write-Host "  Target-A: 15 m  +8 m/s (接近)  |  Target-B: 15 m  -5 m/s (遠ざかる)  ← 同一距離!"
+Write-Host "  Target-A: 15 m  +8 m/s (approaching)  |  Target-B: 15 m  -5 m/s (receding)  <- same range!"
 
 $twodJson = Join-Path $OutDir '2dfft.json'
 
 Invoke-Exe $Exe2dFFT @('--nchirp', $TwodNchirp, '--nsample', $TwodNsample)
 
-Write-Step "JSON 保存 -> $twodJson"
+Write-Step "Saving JSON -> $twodJson"
 & $Exe2dFFT --nchirp $TwodNchirp --nsample $TwodNsample `
     --json | Out-File -Encoding utf8 $twodJson
-} # /デモ B
+} # /Demo B
 
 # ---------------------------------------------------------------------------
-# ステップ 4: デモ C — radar_angle_cli（角度推定: ULA 位相差法）
+# Step 4: Demo C — radar_angle_cli (angle estimation: ULA phase-difference method)
 # ---------------------------------------------------------------------------
 if (Should-RunDemo 3) {
-Write-Header 'ステップ 4 [デモ C] radar_angle_cli — 角度推定 (ULA 位相差法)'
+Write-Header 'Step 4 [Demo C] radar_angle_cli — angle estimation (ULA phase-difference method)'
 Write-Host "  77 GHz  1TX / 2RX  d=0.000625 m  (d/lambda=0.1604)"
 Write-Host "  Target-1: 10 m  45 deg  |  Target-2: 20 m  60 deg"
 
@@ -270,36 +269,36 @@ $angleJson = Join-Path $OutDir 'angle.json'
 
 Invoke-Exe $ExeAngle @()
 
-Write-Step "JSON 保存 -> $angleJson"
+Write-Step "Saving JSON -> $angleJson"
 & $ExeAngle --json | Out-File -Encoding utf8 $angleJson
-} # /デモ C
+} # /Demo C
 
 # ---------------------------------------------------------------------------
-# ステップ 5: デモ D — radar_raytrace_cli（2D レイトレーシング）
+# Step 5: Demo D — radar_raytrace_cli (2D ray tracing)
 # ---------------------------------------------------------------------------
 if (Should-RunDemo 4) {
-Write-Header 'ステップ 5 [デモ D] radar_raytrace_cli — 2D レイトレーシング'
-Write-Host "  FOV    : $RaytraceFov deg"
-Write-Host "  レイ数 : $RaytraceRays"
-Write-Host "  バウンス: $RaytraceBounce"
+Write-Header 'Step 5 [Demo D] radar_raytrace_cli — 2D ray tracing'
+Write-Host "  FOV     : $RaytraceFov deg"
+Write-Host "  Rays    : $RaytraceRays"
+Write-Host "  Bounces : $RaytraceBounce"
 
 $scanJson = Join-Path $OutDir 'scan.json'
 
 Invoke-Exe $ExeRaytrace @('--fov', $RaytraceFov, '--rays', $RaytraceRays, '--bounce', $RaytraceBounce)
 
-Write-Step "JSON 保存 -> $scanJson"
+Write-Step "Saving JSON -> $scanJson"
 & $ExeRaytrace --fov $RaytraceFov --rays $RaytraceRays --bounce $RaytraceBounce `
     --json | Out-File -Encoding utf8 $scanJson
-} # /デモ D
+} # /Demo D
 
 # ---------------------------------------------------------------------------
-# ステップ 6: デモ E — radar_pipeline_cli（FMCW フルパイプライン）
+# Step 6: Demo E — radar_pipeline_cli (FMCW full pipeline)
 # ---------------------------------------------------------------------------
 if (Should-RunDemo 5) {
-Write-Header 'ステップ 6 [デモ E] radar_pipeline_cli — FMCW フルパイプライン'
-Write-Host "  フレーム数: $PipelineFrames  dt=$PipelineDt s"
-Write-Host "  チャープ  : $PipelineNchirp chirps x $PipelineNsample samples  Nrx=$PipelineNrx"
-Write-Host "  ノイズ σ  : $PipelineNoise  CFAR しきい: $PipelineCfarThr"
+Write-Header 'Step 6 [Demo E] radar_pipeline_cli — FMCW full pipeline'
+Write-Host "  Frames    : $PipelineFrames  dt=$PipelineDt s"
+Write-Host "  Chirps    : $PipelineNchirp chirps x $PipelineNsample samples  Nrx=$PipelineNrx"
+Write-Host "  Noise sigma: $PipelineNoise  CFAR threshold: $PipelineCfarThr"
 
 $pipeArgs = @(
     '--frames',   $PipelineFrames,
@@ -314,23 +313,23 @@ $pipeArgs = @(
 )
 if ($PipelineSaveRdmap) { $pipeArgs += '--save-rdmap' }
 
-Push-Location $SourceDir
+Push-Location $RepoRoot
 try {
     Invoke-Exe $ExePipeline $pipeArgs
 } finally {
     Pop-Location
 }
-} # /デモ E
+} # /Demo E
 
 # ---------------------------------------------------------------------------
-# ステップ 7: Python 可視化
+# Step 7: Python visualization
 # ---------------------------------------------------------------------------
-Write-Header 'ステップ 7: Python 可視化'
+Write-Header 'Step 7: Python visualization'
 
-$pyRender = Join-Path $SourceDir 'tools\viz\render.py'
+$pyRender = Join-Path $RepoRoot 'tools\viz\render.py'
 
-# --- 信号 / レイトレーシングの PNG 生成（非インタラクティブ） ---
-Write-Step '信号・レイトレーシング PNG を生成'
+# --- Generate signal / ray-tracing PNGs (non-interactive) ---
+Write-Step 'Generating signal / ray-tracing PNGs'
 $vizScript = @'
 import matplotlib
 matplotlib.use('Agg')
@@ -483,13 +482,13 @@ if ($vizDemos -ne '') {
     python -c $vizScript $OutDir $vizDemos
 }
 
-# --- パイプライン結果の PNG + 動画 生成 ---
+# --- Generate pipeline-result PNGs + movie ---
 if (Should-RunDemo 5) {
-    Write-Step 'パイプライン フレーム PNG を生成'
+    Write-Step 'Generating pipeline frame PNGs'
     $renderArgs = @('--in', $OutDir, '--out', $PlotDir)
     if ($Movie) { $renderArgs += '--movie' }
 
-    Push-Location $SourceDir
+    Push-Location $RepoRoot
     try {
         python $pyRender @renderArgs
     } finally {
@@ -498,22 +497,22 @@ if (Should-RunDemo 5) {
 }
 
 # ---------------------------------------------------------------------------
-# ステップ 8: 結果サマリ & PNG を開く
+# Step 8: Result summary & open PNGs
 # ---------------------------------------------------------------------------
-Write-Header '完了 — 出力ファイル一覧'
+Write-Header 'Done — output file list'
 
 $outputFiles = @()
-if (Should-RunDemo 1) { $outputFiles += @{ Tag = 'デモ A'; Path = Join-Path $OutDir 'demoA_spectrum_raw.png';   Desc = '生 FFT スペクトル' } }
-if (Should-RunDemo 2) { $outputFiles += @{ Tag = 'デモ B'; Path = Join-Path $OutDir 'demoB_rdmap.png';          Desc = '2次元FFT Range-Dopplerマップ' } }
-if (Should-RunDemo 3) { $outputFiles += @{ Tag = 'デモ C'; Path = Join-Path $OutDir 'demoC_angle.png';          Desc = '角度推定 (ULA 位相差法)' } }
-if (Should-RunDemo 4) { $outputFiles += @{ Tag = 'デモ D'; Path = Join-Path $OutDir 'demoD_scan.png';           Desc = '2D レイトレーシング' } }
+if (Should-RunDemo 1) { $outputFiles += @{ Tag = 'Demo A'; Path = Join-Path $OutDir 'demoA_spectrum_raw.png';   Desc = 'raw FFT spectrum' } }
+if (Should-RunDemo 2) { $outputFiles += @{ Tag = 'Demo B'; Path = Join-Path $OutDir 'demoB_rdmap.png';          Desc = '2D FFT Range-Doppler map' } }
+if (Should-RunDemo 3) { $outputFiles += @{ Tag = 'Demo C'; Path = Join-Path $OutDir 'demoC_angle.png';          Desc = 'angle estimation (ULA phase-difference method)' } }
+if (Should-RunDemo 4) { $outputFiles += @{ Tag = 'Demo D'; Path = Join-Path $OutDir 'demoD_scan.png';           Desc = '2D ray tracing' } }
 if (Should-RunDemo 5) {
-    $outputFiles += @{ Tag = 'デモ E'; Path = Join-Path $PlotDir 'frame_000.png'; Desc = 'パイプライン frame 000' }
-    $outputFiles += @{ Tag = 'デモ E'; Path = Join-Path $PlotDir "frame_$('{0:D3}' -f ($PipelineFrames - 1)).png"; Desc = "パイプライン frame $($PipelineFrames - 1) (最終)" }
+    $outputFiles += @{ Tag = 'Demo E'; Path = Join-Path $PlotDir 'frame_000.png'; Desc = 'pipeline frame 000' }
+    $outputFiles += @{ Tag = 'Demo E'; Path = Join-Path $PlotDir "frame_$('{0:D3}' -f ($PipelineFrames - 1)).png"; Desc = "pipeline frame $($PipelineFrames - 1) (final)" }
 }
 if ($Movie) {
-    $outputFiles += @{ Tag = 'デモ E'; Path = Join-Path $PlotDir 'pipeline.mp4'; Desc = 'パイプライン動画 (MP4)' }
-    $outputFiles += @{ Tag = 'デモ E'; Path = Join-Path $PlotDir 'pipeline.gif'; Desc = 'パイプライン動画 (GIF)' }
+    $outputFiles += @{ Tag = 'Demo E'; Path = Join-Path $PlotDir 'pipeline.mp4'; Desc = 'pipeline movie (MP4)' }
+    $outputFiles += @{ Tag = 'Demo E'; Path = Join-Path $PlotDir 'pipeline.gif'; Desc = 'pipeline movie (GIF)' }
 }
 
 foreach ($f in $outputFiles) {
@@ -524,12 +523,12 @@ foreach ($f in $outputFiles) {
 }
 
 Write-Host ''
-Write-Host '  全フレーム PNG: ' -NoNewline
+Write-Host '  All frame PNGs: ' -NoNewline
 Write-Host $PlotDir -ForegroundColor Cyan
 
 if ($ShowPlots) {
     Write-Host ''
-    Write-Step 'PNG を既定のビューアで開きます'
+    Write-Step 'Opening PNGs in the default viewer'
     foreach ($f in $outputFiles) {
         if ((Test-Path $f.Path) -and $f.Path.EndsWith('.png')) {
             Start-Process $f.Path
@@ -539,4 +538,4 @@ if ($ShowPlots) {
 }
 
 Write-Host ''
-Write-Host '  デモ完了。' -ForegroundColor Green
+Write-Host '  Demos complete.' -ForegroundColor Green
