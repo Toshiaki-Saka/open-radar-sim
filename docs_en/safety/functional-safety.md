@@ -224,6 +224,145 @@ from the safety requirements of the higher-level system (automatic emergency
 braking, etc.) (an assumed value; the actual value is fixed by the Item
 definition and vehicle dynamics).
 
+### 3.4 Premises and Rationale for the FTTI Definitions
+
+This document defines each FTTI under the following premises (driving situation,
+representative speed, lane geometry, and vehicle-dynamics model). Under each
+premise, "what that FTTI physically protects" is shown as the margin secured by
+the longitudinal, lateral, and event-fixed models, grounding the value. The
+speeds and accelerations used here are illustrative assumptions; in practice
+they must be fixed by the Item definition and a vehicle-dynamics analysis. The
+radar-specific FTTIs in §3.2 (e.g. the ≈ 200 ms perception coast) rest on the
+same "perception-coast rate limit" premise developed below.
+
+**Premises used for the definition**
+
+Representative speeds:
+
+| Driving situation | Speed |
+|---|---|
+| Highway | 100 km/h = 27.8 m/s |
+| Curve | 80 km/h = 22.2 m/s |
+| Urban | 40 km/h = 11.1 m/s |
+| Launch / low speed | 20 km/h = 5.6 m/s |
+| Congestion following | 30 km/h = 8.3 m/s |
+
+Lane geometry: lane width 3.5 m, vehicle width 1.8 m → lateral margin on one
+side ≈ 0.85 m (until lane departure).
+
+Three rationale models (the margin secured under the premises):
+
+- **Longitudinal**: $\Delta v = a \cdot FTTI$ (velocity change accrued before intervention). For loss-of-function cases, $\Delta x = V \cdot FTTI$ (unbraked distance until transition to backup).
+- **Lateral**: $\Delta y = \tfrac{1}{2}\, a_y \cdot FTTI^2$ (lateral deviation at the moment of intervention), $v_{lat} = a_y \cdot FTTI$ (lateral-velocity build-up). Representative $a_y = 3\ \mathrm{m/s^2}$ (0.3g), grip ceiling ≈ 8 m/s².
+- **Event-fixed**: pyrotechnic deployment window, heat-propagation time, etc. Independent of vehicle speed.
+
+#### Steering
+
+| Function | Assumed speed | Model | FTTI | Secured margin / rationale | Assessment |
+|---|---|---|---|---|---|
+| EPS unintended steering torque | 100 km/h | Lateral | 100 ms | Δy ≈ 1.5 cm, v_lat ≈ 0.3 m/s (≈ 2% of the 0.85 m lateral margin) | Valid, conservative. The value is set by yaw-rate controllability, not lateral deviation |
+| EPS loss of steering assist | 40 km/h | Effort | 500 ms | At low-speed turning, steering continues mechanically; only effort increases | Valid (consistent with ASIL A) |
+| EPS steering lock / seizure | 100 km/h | Lateral (on demand) | 100 ms | Not an immediate hazard when going straight; manifests when corrective steering is demanded | To confirm. Demand-triggered; 100 ms is tight and scenario-dependent |
+| SBW command / actuation mismatch | 80 km/h | Lateral | 150 ms | Δy ≈ 3.4 cm, v_lat ≈ 0.45 m/s | Valid |
+
+#### Braking
+
+| Function | Assumed speed | Model | FTTI | Secured margin / rationale | Assessment |
+|---|---|---|---|---|---|
+| Unintended hard braking | 100 km/h | Longitudinal (following traffic) | 150 ms | At a = 6 m/s², Δv ≈ 0.9 m/s (≈ 3 km/h). Limits jerk / rear-gap closure | Valid |
+| Loss of braking force | 100 km/h | Longitudinal (loss) | 300 ms | Unbraked travel Δx ≈ 8.3 m (≈ 17% of the ~50 m total stopping distance) = transition-to-backup window | Valid (longer than malfunction = correct asymmetry) |
+| Left-right braking imbalance (pull) | 100 km/h wet | Lateral | 200 ms | Braking yaw. On low μ the effective a_y is small; 200 ms limits v_lat | Valid |
+| EPB inadvertent actuation | 100 km/h | Lateral / longitudinal | 150 ms | Rear-axle lock → spin risk. Immediately dangerous at high speed → short FTTI appropriate | Valid |
+| ESC failure to act | Low-μ avoidance | Lateral (stability) | 200 ms | On low μ, spin onset is a few hundred ms; 200 ms intervenes | Valid (B) |
+
+#### Powertrain / Driveline
+
+| Function | Assumed speed | Model | FTTI | Secured margin / rationale | Assessment |
+|---|---|---|---|---|---|
+| Unintended acceleration (excess torque) | 20 km/h | Longitudinal | 150 ms | At a = 6 m/s², Δv ≈ 0.9 m/s, Δx < 10 cm. Suppresses a lunge near people/objects | Valid |
+| Loss of drive torque | 100 km/h merging | Longitudinal (loss) | 500 ms | Only loss of acceleration → slow to become hazardous | Valid (B, longer is justified) |
+| SBW wrong range selection | Launch | Longitudinal (direction) | 250 ms | Forward/reverse error. Δx < 10 cm suppresses launch in the wrong direction | Valid |
+| Regen braking unintended deceleration | 100 km/h following | Longitudinal | 200 ms | Regen ceiling ≈ 0.25g, Δv ≈ 0.5 m/s | Valid (gentler than erroneous hydraulic braking → C) |
+
+#### EV-Specific Systems
+
+| Function | Assumed speed | Model | FTTI | Secured margin / rationale | Assessment |
+|---|---|---|---|---|---|
+| BMS overcharge / thermal runaway undetected | Charging / driving | Thermal event | 1 s | Heat propagation is on the order of seconds → 1 s to detect and cut off | Valid (longest; severity D) |
+| BMS unnecessary shutdown while driving | 100 km/h | Longitudinal (sudden loss) | 200 ms | Sudden loss of drive while driving → 200 ms | Valid |
+| Inverter unintended torque | While driving | Longitudinal / lateral | 100 ms | Abnormal torque directly coupled to the driveline → as fast as steering | Valid (D) |
+| Charging insulation drop / shock undetected | Charging connection | Electrical event | 500 ms | Stationary, human present; cut off before a shock path forms | Valid (B) |
+
+#### ADAS
+
+| Function | Assumed speed | Model | FTTI | Secured margin / rationale | Assessment |
+|---|---|---|---|---|---|
+| AEB false activation | 100 km/h following | Longitudinal (following traffic) | 150 ms | Erroneous hard braking = same type as unintended hard braking | Valid |
+| AEB failure to act when needed | Stationary object ahead | Longitudinal (non-actuation) | 300 ms | Allowable window for braking-onset delay. Also noted under SOTIF | Valid (B) |
+| ACC unintended acceleration | Congestion 30 km/h | Longitudinal (proximity) | 200 ms | Small headway; at a = 2 m/s², Δv ≈ 0.4 m/s | Valid |
+| LKAS unintended steering intervention | 100 km/h | Lateral (low authority) | 150 ms | Torque-limited, driver override possible → longer than EPS is justified | Valid |
+| BSM / RCTA false / missed warning | Lane change / reversing | Informational | 300 ms | Erroneous information display, not direct control → longer | Valid (B) |
+
+#### Automated Driving (AD / L3+)
+
+| Function | Assumed speed | Model | FTTI | Secured margin / rationale | Assessment |
+|---|---|---|---|---|---|
+| Unintended accel/decel / steering | 100 km/h | Lateral / longitudinal | 100 ms | Direct vehicle motion → shortest class | Valid (D) |
+| MRM failure | During degraded transition | Composite | 200 ms | Execution window for the degraded maneuver | Valid (D) |
+| TOR failure | ODD boundary | Handover | 1 s | Includes the driver-recovery margin → on the order of seconds | Valid (longer due to human factors) |
+
+#### Camera / Radar (Sensors)
+
+| Function | Assumed speed | Model | FTTI | Secured margin / rationale | Assessment |
+|---|---|---|---|---|---|
+| Signal loss / freeze (HW fault) | 100 km/h | Perception coast | 200 ms | Driving on stale data Δx ≈ 5.6 m → degrade before erroneous action | Valid (D) |
+| Camera lens occlusion undetected | — | Perception | 300 ms | Occlusion detection → function inhibit, slightly longer | Valid |
+| Radar range/velocity estimation error | ACC following | Perception → longitudinal | 200 ms | Erroneous ranging → detect before erroneous accel/decel | Valid |
+| Radar misalignment undetected | After aging / impact | Slow degradation | 500 ms | Gradual drift → long detection window | Valid |
+
+#### Passive Safety
+
+| Function | Assumed speed | Model | FTTI | Secured margin / rationale | Assessment |
+|---|---|---|---|---|---|
+| Airbag unnecessary deployment | Normal driving | Pyrotechnic window | 10 ms | Suppress within the fire-decision-to-ignition window. Speed-independent | Valid (shortest, definition-driven) |
+| Airbag non-deployment in a crash | Frontal collision | Pyrotechnic window | 20 ms | Must deploy before occupant forward motion (≈ 30–50 ms) | Valid |
+| Pretensioner false activation | Normal driving | Pyrotechnic window | 20 ms | As above; rate-limited by the pyrotechnic window | Valid |
+
+#### Body / Chassis
+
+| Function | Assumed speed | Model | FTTI | Secured margin / rationale | Assessment |
+|---|---|---|---|---|---|
+| Headlights turning off while driving | Night 100 km/h | Visibility | 1 s | Loss of sight distance → collision with unseen objects is on the sight-distance timescale → seconds | Valid (C, longer) |
+| Door unlock while driving | While driving | Fall-out | 500 ms | Re-lock before the door opens and the occupant leans out | Valid (B) |
+| Active suspension abnormal ride height / damping | High-speed curve | Attitude (gradual) | 200 ms | Attitude / tire-load changes are slower than direct steering → 200 ms | Valid |
+| Torque vectoring misdistribution | High-speed curve | Lateral (yaw) | 150 ms | Excess yaw → before destabilization. On a curve some lateral margin is already consumed | Valid |
+
+#### Summary
+
+FTTI falls into three rate limits:
+
+- **Vehicle-motion limited** (lateral / longitudinal, order of 10² ms): most of steering, braking, driveline, and sensor coast
+- **Perception coast** (≈ 200–300 ms): set by how far the vehicle can drive on stale data
+- **Event-fixed**: pyrotechnics (10–20 ms) and thermal/electrical events (500 ms – 1 s). Independent of vehicle speed
+
+Internal-consistency checkpoints:
+
+- The **malfunction < non-actuation asymmetry** is consistent across braking and AEB (150 ms vs 300 ms). Physically the correct direction.
+- **FTTI and ASIL are independent**. As BMS thermal runaway (D, 1 s) and the inverter (D, 100 ms) show, even at high severity the FTTI is set by how fast the event evolves. This separation appears correctly.
+- The **FTTI for lateral hazards** is set not by "lateral deviation at the moment of intervention" but by "controllability that suppresses yaw-rate / lateral-velocity build-up." All deviations stay within a few percent of the lane margin, i.e. conservative by an order of magnitude.
+
+The one item to confirm: **EPS steering lock / seizure, 100 ms**. Because it is
+demand-triggered — not an immediate hazard when going straight, but manifesting
+"the moment corrective steering is next required" — 100 ms depends on operational
+assumptions more than on physics. Fixing the assumed time to the next steering
+demand (e.g. the correction period for curve / lane keeping) and grounding it
+there would place this row on the same footing as the others.
+
+> From educational values to grounded values. Adding a one-line note to each row
+> stating the "Δv / Δy / event progression allowed before intervention" would make
+> the definition rationale above self-contained within the document, upgrading
+> the values from "assumptions" to figures traceable from the premises.
+
 ---
 
 ## 4. Safety Goals
