@@ -21,9 +21,7 @@
 第2章の複素フーリエ級数を再掲します。
 
 $$
-f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{j n \omega_0 x},
-\qquad
-c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\thinspace  e^{-j n \omega_0 x}\thinspace  dx
+f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{j n \omega_0 x}, \qquad c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\thinspace  e^{-j n \omega_0 x}\thinspace  dx
 $$
 
 ここで $\omega_0 = \pi/L$ は **隣り合う周波数成分の間隔** です。$L$ を大きく
@@ -37,16 +35,14 @@ $n\omega_0$ は **連続的な変数 $\omega$** に変わります。和は積�
 $\omega_0 = \pi/L$ なので $\Delta\omega := \omega_0$ と置けば、
 
 $$
-f(x) = \sum_{n=-\infty}^{\infty} \underbrace{\frac{1}{2L}\int_{-L}^{L} f(\xi)\thinspace  e^{-j n \omega_0 \xi}\thinspace  d\xi}_{c_n}\thinspace  e^{j n \omega_0 x}
-     = \sum_{n=-\infty}^{\infty} \frac{\Delta\omega}{2\pi}\left[\int_{-L}^{L} f(\xi)\thinspace  e^{-j n \omega_0 \xi}\thinspace  d\xi\right] e^{j n \omega_0 x}
+f(x) = \sum_{n=-\infty}^{\infty} \underbrace{\frac{1}{2L}\int_{-L}^{L} f(\xi)\thinspace  e^{-j n \omega_0 \xi}\thinspace  d\xi}_{c_n}\thinspace  e^{j n \omega_0 x} = \sum_{n=-\infty}^{\infty} \frac{\Delta\omega}{2\pi}\left[\int_{-L}^{L} f(\xi)\thinspace  e^{-j n \omega_0 \xi}\thinspace  d\xi\right] e^{j n \omega_0 x}
 $$
 
 $L \to \infty$ で $\Delta\omega \to 0$、$n\omega_0 \to \omega$ となり、和は
 $\omega$ についての積分になります:
 
 $$
-f(x) \thickspace \to\thickspace  \frac{1}{2\pi}\int_{-\infty}^{\infty}
-\underbrace{\left[\int_{-\infty}^{\infty} f(\xi)\thinspace  e^{-j \omega \xi}\thinspace  d\xi\right]}_{=: F(\omega)} e^{j\omega x}\thinspace  d\omega
+f(x) \thickspace \to\thickspace  \frac{1}{2\pi}\int_{-\infty}^{\infty} \underbrace{\left[\int_{-\infty}^{\infty} f(\xi)\thinspace  e^{-j \omega \xi}\thinspace  d\xi\right]}_{=: F(\omega)} e^{j\omega x}\thinspace  d\omega
 $$
 
 中の角括弧で囲んだものを **フーリエ変換 $F(\omega)$** と呼びます。
@@ -76,9 +72,7 @@ $\sum_n g(\omega_n)\thinspace \Delta\omega$ の形をしています。これは
 短冊を足す リーマン和** そのもので、$\Delta\omega \to 0$ の極限で積分になります。
 
 $$
-\sum_{n=-\infty}^{\infty} g(\omega_n)\thinspace \Delta\omega
-\thickspace \xrightarrow{\thickspace \Delta\omega \to 0\thickspace }\thickspace 
-\int_{-\infty}^{\infty} g(\omega)\thinspace d\omega
+\sum_{n=-\infty}^{\infty} g(\omega_n)\thinspace \Delta\omega \thickspace \xrightarrow{\thickspace \Delta\omega \to 0\thickspace }\thickspace \int_{-\infty}^{\infty} g(\omega)\thinspace d\omega
 $$
 
 ![離散和(短冊の和)が極限で連続積分になる](assets/ft-limit-riemann-sum.png)
@@ -99,9 +93,7 @@ $$
 > 非周期な単発パルスになる。積分窓 $[-T/2,T/2]$ も $(-\infty,\infty)$ に拡張される。
 
 $$
-\int_{-T/2}^{T/2} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau
-\thickspace \xrightarrow{\thickspace T \to \infty\thickspace }\thickspace 
-\int_{-\infty}^{\infty} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau \thickspace =\thickspace  F(\omega)
+\int_{-T/2}^{T/2} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau \thickspace \xrightarrow{\thickspace T \to \infty\thickspace }\thickspace \int_{-\infty}^{\infty} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau \thickspace =\thickspace  F(\omega)
 $$
 
 > **まとめ**:「$T \to \infty$」とは、①周波数の離散点が連続化し、②和がリーマン和
@@ -113,17 +105,11 @@ $$
 ## 3.3 フーリエ変換の定義
 
 $$
-\boxed{\thickspace 
-F(\omega) \thickspace =\thickspace  \int_{-\infty}^{\infty} f(t)\thinspace  e^{-j\omega t}\thinspace  dt
-\thickspace }
-\quad\text{(フーリエ変換)}
+\boxed{\thickspace F(\omega) \thickspace =\thickspace  \int_{-\infty}^{\infty} f(t)\thinspace  e^{-j\omega t}\thinspace  dt \thickspace } \quad\text{(フーリエ変換)}
 $$
 
 $$
-\boxed{\thickspace 
-f(t) \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\thinspace  e^{j\omega t}\thinspace  d\omega
-\thickspace }
-\quad\text{(逆フーリエ変換)}
+\boxed{\thickspace f(t) \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\thinspace  e^{j\omega t}\thinspace  d\omega \thickspace } \quad\text{(逆フーリエ変換)}
 $$
 
 (変数は時間を意識して $x$ から $t$ に変えています。レーダーでは時間信号を扱うのが
@@ -133,9 +119,7 @@ $$
 $\omega = 2\pi f$ の関係があり、$f$ を変数に取った定義(対称形)もよく使われます。
 
 $$
-F(f) = \int_{-\infty}^{\infty} g(t)\thinspace  e^{-j 2\pi f t}\thinspace  dt,
-\qquad
-g(t) = \int_{-\infty}^{\infty} F(f)\thinspace  e^{+j 2\pi f t}\thinspace  df
+F(f) = \int_{-\infty}^{\infty} g(t)\thinspace  e^{-j 2\pi f t}\thinspace  dt, \qquad g(t) = \int_{-\infty}^{\infty} F(f)\thinspace  e^{+j 2\pi f t}\thinspace  df
 $$
 
 本ドキュメントでは角周波数版を主に使い、必要に応じて $2\pi$ を補います。
@@ -184,8 +168,7 @@ $$
 $f(t)$ が幅 $T$ の矩形パルス($-T/2 \le t \le T/2$ で $1$、それ以外で $0$)なら
 
 $$
-F(\omega) \thickspace =\thickspace  T \cdot \mathrm{sinc}\negthinspace \left(\frac{\omega T}{2\pi}\right),
-\qquad \mathrm{sinc}(x) := \frac{\sin(\pi x)}{\pi x}
+F(\omega) \thickspace =\thickspace  T \cdot \mathrm{sinc}\negthinspace \left(\frac{\omega T}{2\pi}\right), \qquad \mathrm{sinc}(x) := \frac{\sin(\pi x)}{\pi x}
 $$
 
 ```

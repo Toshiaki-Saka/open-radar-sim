@@ -127,10 +127,7 @@ $$
 where the **beat frequency** is
 
 $$
-\boxed{\thickspace 
-f_\text{beat} \thickspace =\thickspace  \underbrace{\frac{2\thinspace \mu\thinspace  R}{c}}_{\text{range term}\ (=\mu\tau)} \thickspace +\thickspace 
-\underbrace{\frac{2 v}{\lambda}}_{\text{Doppler term}}
-\thickspace }
+\boxed{\thickspace f_\text{beat} \thickspace =\thickspace  \underbrace{\frac{2\thinspace \mu\thinspace  R}{c}}_{\text{range term}\ (=\mu\tau)} \thickspace +\thickspace \underbrace{\frac{2 v}{\lambda}}_{\text{Doppler term}} \thickspace }
 $$
 
 In other words, "the beat frequency of a single chirp is the sum of a **range term** ($\mu\tau = 2\mu R/c$)
@@ -148,16 +145,7 @@ $\text{IQ}[rx][c][s]$ for a single point reflector (range $R$, velocity $v$, azi
 amplitude $A$) becomes the **product of the following three phases**.
 
 $$
-\boxed{\thickspace 
-\text{IQ}[rx][c][s] \thickspace =\thickspace 
-A \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[\thinspace 
-  f_\text{beat} \cdot s\thinspace  T_s
-\thickspace +\thickspace 
-  f_\text{Doppler} \cdot c\thinspace  T_c^\text{period}
-\thickspace +\thickspace 
-  \tfrac{d}{\lambda}\sin\theta \cdot rx
-\thinspace \big]\thinspace \Big\}
-\thickspace }
+\boxed{\thickspace \text{IQ}[rx][c][s] \thickspace =\thickspace A \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[\thinspace f_\text{beat} \cdot s\thinspace  T_s \thickspace +\thickspace f_\text{Doppler} \cdot c\thinspace  T_c^\text{period} \thickspace +\thickspace \tfrac{d}{\lambda}\sin\theta \cdot rx \thinspace \big]\thinspace \Big\} \thickspace }
 $$
 
 - $f_\text{beat} = 2\mu R / c$ … the frequency along the sample axis (**range → beat frequency**)
@@ -188,9 +176,7 @@ When the target moves, $\phi$ **changes from chirp to chirp (along the chirp-ind
 Expanding with the angle-addition formula:
 
 $$
-A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right)
-= A\left[\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\cos\phi
-\thickspace +\thickspace  \cos\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\sin\phi\thinspace \right]
+A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right) = A\left[\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\cos\phi \thickspace +\thickspace  \cos\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\sin\phi\thinspace \right]
 $$
 
 Here, taking the **Range FFT (the sample = fast-time axis)** makes the $\sin/\cos(2\pi S\tfrac{2d}{c}t)$
@@ -209,11 +195,7 @@ For example, if the phase advances by 60° ($\pi/3$) per chirp, the real sum $\c
 Range-FFT coefficients is:
 
 $$
-\begin{aligned}
-\phi=0:\quad & AB\thinspace (\cos 0 + \sin 0) = AB  \cr 
-\phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\thinspace AB  \cr 
-\phi=\tfrac{2\pi}{3}:\quad & AB\left(\cos\tfrac{2\pi}{3} + \sin\tfrac{2\pi}{3}\right) = 0.366\thinspace AB
-\end{aligned}
+\begin{aligned} \phi=0:\quad & AB\thinspace (\cos 0 + \sin 0) = AB  \cr \phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\thinspace AB  \cr \phi=\tfrac{2\pi}{3}:\quad & AB\left(\cos\tfrac{2\pi}{3} + \sin\tfrac{2\pi}{3}\right) = 0.366\thinspace AB \end{aligned}
 $$
 
 These lie on a **single sinusoid over the chirp index**, $\cos\phi+\sin\phi=\sqrt{2}\thinspace \sin\negthinspace \left(\phi+\tfrac{\pi}{4}\right)$.
@@ -237,10 +219,7 @@ reason the Doppler FFT of Chapter 5 can extract velocity.
 When multiple reflectors are present at once, you simply **sum the equation above over all reflectors**.
 
 $$
-\text{IQ}[rx][c][s] \thickspace =\thickspace  \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[
-  f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx
-\big]\thinspace \Big\}
-\thickspace +\thickspace  n[rx][c][s]
+\text{IQ}[rx][c][s] \thickspace =\thickspace  \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[ f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx \big]\thinspace \Big\} \thickspace +\thickspace  n[rx][c][s]
 $$
 
 Finally, adding **complex Gaussian noise** as $n[\cdot]$ produces an approximation of a real received
@@ -321,18 +300,11 @@ $N_c=128$).
 **From bin number to physical quantity (reading off)**
 
 $$
-R \thickspace =\thickspace  k_\text{range}\thinspace \cdot\thinspace \Delta R,
-\qquad
-\Delta R \thickspace =\thickspace  \frac{f_s}{N_s}\cdot\frac{c}{2\mu}
-\thickspace =\thickspace  \frac{R_\text{max}}{N_s/2}
-\thickspace \approx\thickspace  0.146\ \text{m/bin}
+R \thickspace =\thickspace  k_\text{range}\thinspace \cdot\thinspace \Delta R, \qquad \Delta R \thickspace =\thickspace  \frac{f_s}{N_s}\cdot\frac{c}{2\mu} \thickspace =\thickspace  \frac{R_\text{max}}{N_s/2} \thickspace \approx\thickspace  0.146\ \text{m/bin}
 $$
 
 $$
-v \thickspace =\thickspace  m_\text{doppler}\thinspace \cdot\thinspace \Delta v,
-\qquad
-\Delta v \thickspace =\thickspace  \frac{\lambda}{2\thinspace N_c\thinspace T_c^\text{period}}
-\thickspace \approx\thickspace  0.252\ \text{m/s/bin}
+v \thickspace =\thickspace  m_\text{doppler}\thinspace \cdot\thinspace \Delta v, \qquad \Delta v \thickspace =\thickspace  \frac{\lambda}{2\thinspace N_c\thinspace T_c^\text{period}} \thickspace \approx\thickspace  0.252\ \text{m/s/bin}
 $$
 
 - $k_\text{range}$ … the Range-FFT bin number ($0 \le k_\text{range} < N_s/2 = 256$, the positive-frequency side)
@@ -344,9 +316,7 @@ $$
 **From physical quantity to bin number (back-calculation)**
 
 $$
-k_\text{range} = \mathrm{round}\negthinspace \Big(\frac{R}{R_\text{max}}\cdot\frac{N_s}{2}\Big),
-\qquad
-m_\text{doppler} = \mathrm{round}\negthinspace \Big(\frac{v}{\Delta v}\Big)
+k_\text{range} = \mathrm{round}\negthinspace \Big(\frac{R}{R_\text{max}}\cdot\frac{N_s}{2}\Big), \qquad m_\text{doppler} = \mathrm{round}\negthinspace \Big(\frac{v}{\Delta v}\Big)
 $$
 
 **Example**: The beat frequency, Doppler frequency, and peak location for several reflectors:
@@ -450,9 +420,7 @@ $$
 **5. Measurable Doppler velocity**
 
 $$
-\Delta f = -\frac{2\thinspace \Delta v}{c}\thinspace f_0
-\thickspace \thickspace \Rightarrow\thickspace \thickspace 
-\Delta v = -\frac{c\thinspace \Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
+\Delta f = -\frac{2\thinspace \Delta v}{c}\thinspace f_0 \thickspace \thickspace \Rightarrow\thickspace \thickspace \Delta v = -\frac{c\thinspace \Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
 $$
 
 **6. Number of Doppler samples**
@@ -464,8 +432,7 @@ $$
 **7. Doppler velocity resolution**
 
 $$
-\frac{\text{Doppler range}}{\text{number of Doppler samples}}
-= \frac{19.7 \times 2}{400} = 0.10\ [\text{m/s}] = 0.35\ [\text{km/h}]
+\frac{\text{Doppler range}}{\text{number of Doppler samples}} = \frac{19.7 \times 2}{400} = 0.10\ [\text{m/s}] = 0.35\ [\text{km/h}]
 $$
 
 > The reason "range resolution × N" gives the maximum detection range in Exercise 2 is that the IF

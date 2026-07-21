@@ -45,9 +45,7 @@ There are two conventions for representing a point $A$ on a plane.
 The two convert into each other by the following formulas.
 
 $$
-x = r\cos\theta, \quad y = r\sin\theta,
-\qquad
-r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
+x = r\cos\theta, \quad y = r\sin\theta, \qquad r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
 $$
 
 ![Cartesian and polar coordinates of the point A=(1,1) (r=√2, θ=π/4)](assets/complex-plane-coordinates.png)
@@ -61,10 +59,7 @@ In Cartesian coordinates, rotating a point $(x,y)$ about the origin by an angle 
 new point
 
 $$
-\begin{pmatrix} x'  \cr  y' \end{pmatrix}
-=
-\underbrace{\begin{pmatrix} \cos\phi & -\sin\phi  \cr  \sin\phi & \cos\phi \end{pmatrix}}_{\text{rotation matrix}}
-\begin{pmatrix} x  \cr  y \end{pmatrix}
+\begin{pmatrix} x'  \cr  y' \end{pmatrix} = \underbrace{\begin{pmatrix} \cos\phi & -\sin\phi  \cr  \sin\phi & \cos\phi \end{pmatrix}}_{\text{rotation matrix}} \begin{pmatrix} x  \cr  y \end{pmatrix}
 $$
 
 which is written as a **matrix multiplication**. In polar coordinates, on the other hand,
@@ -130,8 +125,7 @@ convention.
 From Euler's formula, we can also express $\cos$ and $\sin$ the other way around:
 
 $$
-\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad
-\sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}
+\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad \sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}
 $$
 
 The idea of the next section is that substituting these into the Chapter 1 Fourier series should
@@ -165,21 +159,14 @@ each chirp" or "advances with each antenna," this is precisely the rotation bein
 We substitute Euler's formula into the Chapter 1 formula.
 
 $$
-\begin{aligned}
-a_n\cos(nx) + b_n\sin(nx)
-&= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j}  \cr 
-&= \underbrace{\frac{a_n - j b_n}{2}}_{=:\thinspace c_n}\thinspace  e^{jnx}
- + \underbrace{\frac{a_n + j b_n}{2}}_{=:\thinspace c_{-n}}\thinspace  e^{-jnx}
-\end{aligned}
+\begin{aligned} a_n\cos(nx) + b_n\sin(nx) &= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j}  \cr &= \underbrace{\frac{a_n - j b_n}{2}}_{=:\thinspace c_n}\thinspace  e^{jnx} + \underbrace{\frac{a_n + j b_n}{2}}_{=:\thinspace c_{-n}}\thinspace  e^{-jnx} \end{aligned}
 $$
 
 In other words, if we combine the coefficients $a_n, b_n$ into a single complex coefficient $c_n$
 and **extend $n$ to the negative integers**, the whole series can be rewritten as follows.
 
 $$
-\boxed{\thickspace 
-f(x) \thickspace =\thickspace  \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{jnx}
-\thickspace }
+\boxed{\thickspace f(x) \thickspace =\thickspace  \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{jnx} \thickspace }
 $$
 
 **The two families of $\cos$ and $\sin$ have been unified into the single family $e^{jnx}$.**
@@ -189,22 +176,14 @@ $$
 Orthogonality also has a complex version. The inner product of $e^{jnx}$ and $e^{jmx}$ is
 
 $$
-\int_{-\pi}^{\pi} e^{jnx}\thinspace  \overline{e^{jmx}}\thinspace  dx
-= \int_{-\pi}^{\pi} e^{j(n-m)x}\thinspace  dx
-=
-\begin{cases}
-2\pi & n = m  \cr 
-0   & n \neq m
-\end{cases}
+\int_{-\pi}^{\pi} e^{jnx}\thinspace  \overline{e^{jmx}}\thinspace  dx = \int_{-\pi}^{\pi} e^{j(n-m)x}\thinspace  dx = \begin{cases} 2\pi & n = m  \cr 0   & n \neq m \end{cases}
 $$
 
 ($\overline{\thinspace \cdot\thinspace }$ denotes the complex conjugate; $\overline{e^{jmx}} = e^{-jmx}$.)
 Multiplying both sides by $e^{-jmx}$ and integrating extracts the coefficient $c_m$ directly.
 
 $$
-\boxed{\thickspace 
-c_n \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\thinspace  e^{-jnx}\thinspace  dx
-\thickspace }
+\boxed{\thickspace c_n \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\thinspace  e^{-jnx}\thinspace  dx \thickspace }
 $$
 
 This is the **formula for the complex Fourier coefficients**. The two formulas we had in
@@ -215,9 +194,7 @@ Chapter 1 have been consolidated into one.
 Taking the period to be $2L$ and the fundamental angular frequency to be $\omega_0 = \pi/L$,
 
 $$
-f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{j n \omega_0 x},
-\qquad
-c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\thinspace  e^{-j n \omega_0 x}\thinspace  dx
+f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{j n \omega_0 x}, \qquad c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\thinspace  e^{-j n \omega_0 x}\thinspace  dx
 $$
 
 This is the final form of the **complex Fourier series**.
@@ -233,17 +210,14 @@ fundamental angular frequency $\omega_0 = 2\pi/T$).
 Computing $c_n$ by integration by parts (the second term vanishes since $\sin\pi n = 0$):
 
 $$
-c_n = \frac{1}{T}\int_{-T/2}^{T/2}\frac{2}{T}t\thinspace e^{-j n \omega_0 t}\thinspace dt
-     = -\frac{1}{j\pi n}\cos\pi n
-     = \frac{(-1)^{n+1}}{j\pi n}
+c_n = \frac{1}{T}\int_{-T/2}^{T/2}\frac{2}{T}t\thinspace e^{-j n \omega_0 t}\thinspace dt = -\frac{1}{j\pi n}\cos\pi n = \frac{(-1)^{n+1}}{j\pi n}
 $$
 
 Adding together the $n$ and $-n$ terms and using $e^{j\alpha}-e^{-j\alpha} = 2j\sin\alpha$, the
 complex exponentials return cleanly to a sine:
 
 $$
-f(t) = \sum_{n=-\infty}^{\infty}\frac{(-1)^{n+1}}{j\pi n}e^{j n\omega_0 t}
-     = \sum_{n=1}^{\infty}\frac{2}{\pi n}(-1)^{n+1}\sin\negthinspace \left(\frac{2\pi n t}{T}\right)
+f(t) = \sum_{n=-\infty}^{\infty}\frac{(-1)^{n+1}}{j\pi n}e^{j n\omega_0 t} = \sum_{n=1}^{\infty}\frac{2}{\pi n}(-1)^{n+1}\sin\negthinspace \left(\frac{2\pi n t}{T}\right)
 $$
 
 This matches the result of §1.7.1.
@@ -251,20 +225,13 @@ This matches the result of §1.7.1.
 **Square wave** $f(t) = +1\thinspace (0\le t\le \tfrac{T}{2}),\ -1\thinspace (-\tfrac{T}{2}\le t\le 0)$.
 
 $$
-c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right)
-     = -\frac{1}{j\pi n}\big(\cos\pi n - 1\big)
-     =
-\begin{cases}
-\dfrac{2}{j\pi n} & n\ \text{odd}  \cr 
-0 & n\ \text{even}
-\end{cases}
+c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right) = -\frac{1}{j\pi n}\big(\cos\pi n - 1\big) = \begin{cases} \dfrac{2}{j\pi n} & n\ \text{odd}  \cr 0 & n\ \text{even} \end{cases}
 $$
 
 Combining $\pm n$ in the same way gives a sine series in which only the odd orders remain:
 
 $$
-f(t) = \sum_{n=-\infty}^{\infty}\frac{2}{j\pi n}e^{j n\omega_0 t}
-     = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\sin\negthinspace \left(\frac{2\pi (2n-1) t}{T}\right)
+f(t) = \sum_{n=-\infty}^{\infty}\frac{2}{j\pi n}e^{j n\omega_0 t} = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\sin\negthinspace \left(\frac{2\pi (2n-1) t}{T}\right)
 $$
 
 This matches the result of §1.7.2 (and §1.6). **Whether in the real form or the complex form, the

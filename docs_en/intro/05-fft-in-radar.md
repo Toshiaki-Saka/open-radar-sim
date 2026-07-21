@@ -213,8 +213,7 @@ velocity exceeds $\pm V_\text{max}$ — the measured value is **folded back** in
 $2 V_\text{max}$. This is Doppler velocity aliasing.
 
 $$
-v_\text{meas} = v_\text{true} - 2 V_\text{max}\cdot
-\mathrm{round}\negthinspace \Big(\frac{v_\text{true}}{2 V_\text{max}}\Big)
+v_\text{meas} = v_\text{true} - 2 V_\text{max}\cdot \mathrm{round}\negthinspace \Big(\frac{v_\text{true}}{2 V_\text{max}}\Big)
 $$
 
 In this repository's default configuration, $V_\text{max} \approx \pm 16.1$ m/s (≈ ±58 km/h). For example,
@@ -231,8 +230,7 @@ If you transmit **two kinds** of waveform with different chirp periods $T_c$, th
 differ for each:
 
 $$
-V_\text{max}^{(1)} = \frac{\lambda}{4 T_c^{(1)}}, \qquad
-V_\text{max}^{(2)} = \frac{\lambda}{4 T_c^{(2)}}
+V_\text{max}^{(1)} = \frac{\lambda}{4 T_c^{(1)}}, \qquad V_\text{max}^{(2)} = \frac{\lambda}{4 T_c^{(2)}}
 $$
 
 For a true velocity, the two measurements $v_1, v_2$ are consistent, but a folded (false) velocity is
@@ -241,8 +239,7 @@ one that **best matches $v_2$ when viewed in the other window $2 V_\text{max}^{(
 true value:
 
 $$
-v_\text{true} = \arg\min_{v\thinspace \in\thinspace \{\thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \}}
-\big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
+v_\text{true} = \arg\min_{v\thinspace \in\thinspace \{\thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \}} \big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
 $$
 
 This resolves the ambiguity **in a single frame, immediately**, without synthesis (no tracker needed),
@@ -264,9 +261,7 @@ derived from position differences, has no $\pm\pi$ constraint and **does not fol
 the reference to choose the wrap-around branch $k$:
 
 $$
-k = \mathrm{round}\negthinspace \Big(\frac{v_\text{ref} - v_\text{meas}}{2 V_\text{max}}\Big),
-\qquad
-v_\text{true} \approx v_\text{meas} + k\cdot 2 V_\text{max}
+k = \mathrm{round}\negthinspace \Big(\frac{v_\text{ref} - v_\text{meas}}{2 V_\text{max}}\Big), \qquad v_\text{true} \approx v_\text{meas} + k\cdot 2 V_\text{max}
 $$
 
 While this requires only a single waveform, it cannot resolve the ambiguity until the track is
@@ -378,9 +373,7 @@ object is determined by its angle of arrival $\theta$ (the equations below are f
 explanation and are not the actual algorithm itself):
 
 $$
-v_d = |v|\thinspace \sin\theta
-\quad\Rightarrow\quad
-\theta_\text{doppler} = \arcsin\negthinspace \Big(\frac{v_d}{|v|}\Big)
+v_d = |v|\thinspace \sin\theta \quad\Rightarrow\quad \theta_\text{doppler} = \arcsin\negthinspace \Big(\frac{v_d}{|v|}\Big)
 $$
 
 - $v_{d1} = |v|\sin\theta_1 > 0$ (a stationary object toward the front)
@@ -399,8 +392,7 @@ resolution). So the algorithm compares the two and estimates and corrects their 
 **mounting-angle offset**:
 
 $$
-\Delta\theta_\text{mount} \thickspace =\thickspace  \theta_\text{fft} - \theta_\text{doppler}
-\qquad(\text{for a stationary object})
+\Delta\theta_\text{mount} \thickspace =\thickspace  \theta_\text{fft} - \theta_\text{doppler} \qquad(\text{for a stationary object})
 $$
 
 This correction requires the **ego speed and yaw rate** (vehicle input signals) and **identification of
@@ -421,10 +413,7 @@ ego vehicle travels at speed $V_s$, the radial (Doppler) velocity of stationary 
 **sinusoid** (velocity profile) versus azimuth $\theta$:
 
 $$
-\boxed{\thickspace 
-V_r(\theta) \thickspace =\thickspace  V_s \cdot \cos(\theta + \alpha)
-\thickspace }
-\qquad(V_s:\ \text{ego speed},\ \ \alpha:\ \text{sensor mounting angle})
+\boxed{\thickspace V_r(\theta) \thickspace =\thickspace  V_s \cdot \cos(\theta + \alpha) \thickspace } \qquad(V_s:\ \text{ego speed},\ \ \alpha:\ \text{sensor mounting angle})
 $$
 
 If you plot the detections on the radial-velocity ↔ azimuth plane, **all stationary objects fall on

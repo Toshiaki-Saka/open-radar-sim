@@ -60,10 +60,7 @@ $$
 等速度(Constant Velocity, CV)モデルでは、物体は時間 $\Delta t$ の間に
 
 $$
-x_{k+1} = x_k + v_x \cdot \Delta t, \quad
-y_{k+1} = y_k + v_y \cdot \Delta t, \quad
-v_{x,k+1} = v_{x,k}, \quad
-v_{y,k+1} = v_{y,k}
+x_{k+1} = x_k + v_x \cdot \Delta t, \quad y_{k+1} = y_k + v_y \cdot \Delta t, \quad v_{x,k+1} = v_{x,k}, \quad v_{y,k+1} = v_{y,k}
 $$
 
 と移動すると仮定します。行列形式にすると
@@ -75,13 +72,7 @@ $$
 ただし **状態遷移行列** $F$ は
 
 $$
-F(\Delta t) =
-\begin{bmatrix}
-1 & 0 & \Delta t & 0  \cr 
-0 & 1 & 0 & \Delta t  \cr 
-0 & 0 & 1 & 0  \cr 
-0 & 0 & 0 & 1
-\end{bmatrix}
+F(\Delta t) = \begin{bmatrix} 1 & 0 & \Delta t & 0  \cr 0 & 1 & 0 & \Delta t  \cr 0 & 0 & 1 & 0  \cr 0 & 0 & 0 & 1 \end{bmatrix}
 $$
 
 プロセスノイズ $\mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q)$ は
@@ -100,13 +91,7 @@ $$
 離散時間のプロセスノイズ行列は
 
 $$
-Q(\Delta t) = \sigma_a^2
-\begin{bmatrix}
-\dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr [6pt]
-0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr [6pt]
-\dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [6pt]
-0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2
-\end{bmatrix}
+Q(\Delta t) = \sigma_a^2 \begin{bmatrix} \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr [6pt] 0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr [6pt] \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [6pt] 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}
 $$
 
 > **導出の概略**: 加速度 $a(t) \sim \mathcal{N}(0, \sigma_a^2)$ が $[0, \Delta t]$ に
@@ -133,18 +118,13 @@ return sa2 * Q;
 **デカルト点群 $(x, y)$** を観測として受け取ります:
 
 $$
-\mathbf{z}_k = H\thinspace \mathbf{x}_k + \mathbf{v}_k, \quad
-\mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
+\mathbf{z}_k = H\thinspace \mathbf{x}_k + \mathbf{v}_k, \quad \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
 $$
 
 **観測行列** $H$ は状態から位置だけを取り出す $2\times4$ 行列:
 
 $$
-H =
-\begin{bmatrix}
-1 & 0 & 0 & 0  \cr 
-0 & 1 & 0 & 0
-\end{bmatrix}
+H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr 0 & 1 & 0 & 0 \end{bmatrix}
 $$
 
 **観測ノイズ共分散** $R$ は位置測定精度 $\sigma_r$ [m] をパラメータとして
@@ -279,14 +259,7 @@ t.P = (I - K * H) * t.P;
 最初の観測 $\mathbf{z}_0 = (x_0, y_0)$ からトラックを生成するとき:
 
 $$
-\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}, \quad
-P_0 =
-\begin{bmatrix}
-\sigma_r^2 & 0 & 0 & 0  \cr 
-0 & \sigma_r^2 & 0 & 0  \cr 
-0 & 0 & \sigma_{v,\text{init}}^2 & 0  \cr 
-0 & 0 & 0 & \sigma_{v,\text{init}}^2
-\end{bmatrix}
+\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}, \quad P_0 = \begin{bmatrix} \sigma_r^2 & 0 & 0 & 0  \cr 0 & \sigma_r^2 & 0 & 0  \cr 0 & 0 & \sigma_{v,\text{init}}^2 & 0  \cr 0 & 0 & 0 & \sigma_{v,\text{init}}^2 \end{bmatrix}
 $$
 
 位置の初期不確かさは観測精度 $\sigma_r$ そのもの、速度の初期不確かさは
@@ -308,8 +281,7 @@ $$
 予測済みトラックと候補検出 $\mathbf{z}$ の間のマハラノビス距離の2乗は
 
 $$
-d^2(\mathbf{z}) = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
-\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
+d^2(\mathbf{z}) = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad \mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
 $$
 
 ここで $S = H P_{k|k-1} H^\top + R$ はイノベーション共分散です。
@@ -343,11 +315,7 @@ $$
 ゲート外の組み合わせは $+\infty$ とします:
 
 $$
-C_{ij} =
-\begin{cases}
-d^2(\mathbf{z}_j;\thinspace \text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate}  \cr 
-+\infty & \text{otherwise}
-\end{cases}
+C_{ij} = \begin{cases} d^2(\mathbf{z}_j;\thinspace \text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate}  \cr +\infty & \text{otherwise} \end{cases}
 $$
 
 **Jonker-Volgenant (JV) 法** はこのコスト行列に対して、**総コストを最小化する
@@ -362,8 +330,7 @@ $$
 > 歴史的経緯で `hungarian` を冠していますが、実体は JV です。
 
 $$
-\text{find } \pi^{\ast} = \arg\min_{\pi} \sum_i C_{i,\pi(i)}
-\quad \text{s.t. } \pi \text{ は 1 対 1}
+\text{find } \pi^{\ast} = \arg\min_{\pi} \sum_i C_{i,\pi(i)} \quad \text{s.t. } \pi \text{ は 1 対 1}
 $$
 
 局所最近傍(各トラックが独立に最も近い検出を取る)と異なり、GNN は
@@ -421,8 +388,7 @@ $$
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \quad \text{if} \quad
-\text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
 $$
 
 既定値: $M = 3$, $N = 5$。雑音の誤発火が 5 フレーム中 3 回以上関連付けられることは
@@ -435,8 +401,7 @@ Coasted 状態でも予測は毎フレーム継続されるため、物体が一
 検出が欠落しても、運動モデルに基づいて位置を外挿し続けます。
 
 $$
-\text{Coasted} \to \text{Deleted} \quad \text{if} \quad
-\text{misses} \ge \text{max\_misses}
+\text{Coasted} \to \text{Deleted} \quad \text{if} \quad \text{misses} \ge \text{max\_misses}
 $$
 
 既定値: $\text{max\_misses} = 5$。つまり連続 5 フレームの検出欠落で削除。
@@ -450,8 +415,7 @@ JV 割り当て後、未割り当ての検出からは新規仮トラックが�
 します。
 
 $$
-\|\mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\|_2 < r_\text{spawn}
-\thickspace \Rightarrow\thickspace  \text{新規トラック生成をスキップ}
+\|\mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\|_2 < r_\text{spawn} \thickspace \Rightarrow\thickspace  \text{新規トラック生成をスキップ}
 $$
 
 既定値: $r_\text{spawn} = 1.5$ m。これにより、CFAR サイドローブが強反射源の
@@ -684,8 +648,7 @@ $$
   視線速度は方位角 $\theta$ に対して正弦状に分布する:
 
 $$
-V_r(\theta) = V_s \cdot \cos(\theta + \alpha)
-\qquad (V_s:\ \text{センサ速度},\ \ \alpha:\ \text{センサ取付角})
+V_r(\theta) = V_s \cdot \cos(\theta + \alpha) \qquad (V_s:\ \text{センサ速度},\ \ \alpha:\ \text{センサ取付角})
 $$
 
   視線速度 × 方位角の平面では、**静止点はすべてこの 1 本の正弦曲線(速度プロファイル)上

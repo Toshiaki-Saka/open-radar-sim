@@ -63,10 +63,7 @@ In the Constant Velocity (CV) model, the object is assumed to move over a time i
 $\Delta t$ as
 
 $$
-x_{k+1} = x_k + v_x \cdot \Delta t, \quad
-y_{k+1} = y_k + v_y \cdot \Delta t, \quad
-v_{x,k+1} = v_{x,k}, \quad
-v_{y,k+1} = v_{y,k}
+x_{k+1} = x_k + v_x \cdot \Delta t, \quad y_{k+1} = y_k + v_y \cdot \Delta t, \quad v_{x,k+1} = v_{x,k}, \quad v_{y,k+1} = v_{y,k}
 $$
 
 In matrix form,
@@ -78,13 +75,7 @@ $$
 where the **state transition matrix** $F$ is
 
 $$
-F(\Delta t) =
-\begin{bmatrix}
-1 & 0 & \Delta t & 0  \cr 
-0 & 1 & 0 & \Delta t  \cr 
-0 & 0 & 1 & 0  \cr 
-0 & 0 & 0 & 1
-\end{bmatrix}
+F(\Delta t) = \begin{bmatrix} 1 & 0 & \Delta t & 0  \cr 0 & 1 & 0 & \Delta t  \cr 0 & 0 & 1 & 0  \cr 0 & 0 & 0 & 1 \end{bmatrix}
 $$
 
 The process noise $\mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q)$ models the discrepancy
@@ -104,13 +95,7 @@ continuous-time standard deviation of the acceleration be $\sigma_a$ [m/s²]. Th
 discrete-time process noise matrix is
 
 $$
-Q(\Delta t) = \sigma_a^2
-\begin{bmatrix}
-\dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr [6pt]
-0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr [6pt]
-\dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [6pt]
-0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2
-\end{bmatrix}
+Q(\Delta t) = \sigma_a^2 \begin{bmatrix} \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr [6pt] 0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr [6pt] \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [6pt] 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}
 $$
 
 > **Outline of the derivation**: When an acceleration $a(t) \sim \mathcal{N}(0, \sigma_a^2)$
@@ -139,19 +124,14 @@ This repository's tracker receives, as its measurements, the **Cartesian point c
 $(x, y)$** output by the detection and clustering stages upstream:
 
 $$
-\mathbf{z}_k = H\thinspace \mathbf{x}_k + \mathbf{v}_k, \quad
-\mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
+\mathbf{z}_k = H\thinspace \mathbf{x}_k + \mathbf{v}_k, \quad \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
 $$
 
 The **measurement matrix** $H$ is the $2\times4$ matrix that extracts only position from
 the state:
 
 $$
-H =
-\begin{bmatrix}
-1 & 0 & 0 & 0  \cr 
-0 & 1 & 0 & 0
-\end{bmatrix}
+H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr 0 & 1 & 0 & 0 \end{bmatrix}
 $$
 
 The **measurement noise covariance** $R$, parameterized by the positional measurement
@@ -298,14 +278,7 @@ t.P = (I - K * H) * t.P;
 When creating a track from the first measurement $\mathbf{z}_0 = (x_0, y_0)$:
 
 $$
-\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}, \quad
-P_0 =
-\begin{bmatrix}
-\sigma_r^2 & 0 & 0 & 0  \cr 
-0 & \sigma_r^2 & 0 & 0  \cr 
-0 & 0 & \sigma_{v,\text{init}}^2 & 0  \cr 
-0 & 0 & 0 & \sigma_{v,\text{init}}^2
-\end{bmatrix}
+\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}, \quad P_0 = \begin{bmatrix} \sigma_r^2 & 0 & 0 & 0  \cr 0 & \sigma_r^2 & 0 & 0  \cr 0 & 0 & \sigma_{v,\text{init}}^2 & 0  \cr 0 & 0 & 0 & \sigma_{v,\text{init}}^2 \end{bmatrix}
 $$
 
 The initial positional uncertainty is set to the measurement accuracy $\sigma_r$ itself,
@@ -329,8 +302,7 @@ The squared Mahalanobis distance between a predicted track and a candidate detec
 $\mathbf{z}$ is
 
 $$
-d^2(\mathbf{z}) = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
-\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
+d^2(\mathbf{z}) = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad \mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
 $$
 
 where $S = H P_{k|k-1} H^\top + R$ is the innovation covariance.
@@ -365,11 +337,7 @@ Taking rows as tracks and columns as detections, the entries are the squared Mah
 distance $d^2$, with out-of-gate combinations set to $+\infty$:
 
 $$
-C_{ij} =
-\begin{cases}
-d^2(\mathbf{z}_j;\thinspace \text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate}  \cr 
-+\infty & \text{otherwise}
-\end{cases}
+C_{ij} = \begin{cases} d^2(\mathbf{z}_j;\thinspace \text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate}  \cr +\infty & \text{otherwise} \end{cases}
 $$
 
 For this cost matrix, the **Jonker-Volgenant (JV) method** finds, in polynomial time, the
@@ -385,8 +353,7 @@ Neighbour) data association.
 > named `hungarian` for historical reasons, but under the hood it is JV.
 
 $$
-\text{find } \pi^{\ast} = \arg\min_{\pi} \sum_i C_{i,\pi(i)}
-\quad \text{s.t. } \pi \text{ is one-to-one}
+\text{find } \pi^{\ast} = \arg\min_{\pi} \sum_i C_{i,\pi(i)} \quad \text{s.t. } \pi \text{ is one-to-one}
 $$
 
 Unlike local nearest neighbour (where each track independently takes its closest
@@ -444,8 +411,7 @@ $$
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \quad \text{if} \quad
-\text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
 $$
 
 Defaults: $M = 3$, $N = 5$. Since it is rare for a noise misfire to be associated 3 or
@@ -459,8 +425,7 @@ keeps extrapolating its position based on the motion model even if the object is
 temporarily occluded or the detection drops out.
 
 $$
-\text{Coasted} \to \text{Deleted} \quad \text{if} \quad
-\text{misses} \ge \text{max\_misses}
+\text{Coasted} \to \text{Deleted} \quad \text{if} \quad \text{misses} \ge \text{max\_misses}
 $$
 
 Default: $\text{max\_misses} = 5$. That is, the track is deleted after 5 consecutive frames
@@ -475,8 +440,7 @@ However, **any detection within a radius $r_\text{spawn}$ of an existing non-del
 is skipped**.
 
 $$
-\|\mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\|_2 < r_\text{spawn}
-\thickspace \Rightarrow\thickspace  \text{skip creating a new track}
+\|\mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\|_2 < r_\text{spawn} \thickspace \Rightarrow\thickspace  \text{skip creating a new track}
 $$
 
 Default: $r_\text{spawn} = 1.5$ m. This prevents duplicate tracks from being spawned one
@@ -742,8 +706,7 @@ new track**," and "**reject as clutter**."
   sinusoidally with respect to the azimuth $\theta$:
 
 $$
-V_r(\theta) = V_s \cdot \cos(\theta + \alpha)
-\qquad (V_s:\ \text{sensor speed},\ \ \alpha:\ \text{sensor mounting angle})
+V_r(\theta) = V_s \cdot \cos(\theta + \alpha) \qquad (V_s:\ \text{sensor speed},\ \ \alpha:\ \text{sensor mounting angle})
 $$
 
   In the radial-velocity × azimuth plane, **all stationary points line up on this single

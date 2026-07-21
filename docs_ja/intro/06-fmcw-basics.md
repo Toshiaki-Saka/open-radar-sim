@@ -126,10 +126,7 @@ $$
 ここで **ビート周波数** は
 
 $$
-\boxed{\thickspace 
-f_\text{beat} \thickspace =\thickspace  \underbrace{\frac{2\thinspace \mu\thinspace  R}{c}}_{\text{距離項}\ (=\mu\tau)} \thickspace +\thickspace 
-\underbrace{\frac{2 v}{\lambda}}_{\text{ドップラー項}}
-\thickspace }
+\boxed{\thickspace f_\text{beat} \thickspace =\thickspace  \underbrace{\frac{2\thinspace \mu\thinspace  R}{c}}_{\text{距離項}\ (=\mu\tau)} \thickspace +\thickspace \underbrace{\frac{2 v}{\lambda}}_{\text{ドップラー項}} \thickspace }
 $$
 
 つまり「1 本のチャープのビート周波数は **距離項**($\mu\tau = 2\mu R/c$)と
@@ -148,16 +145,7 @@ $$
 次の **3 つの位相の積** になります。
 
 $$
-\boxed{\thickspace 
-\text{IQ}[rx][c][s] \thickspace =\thickspace 
-A \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[\thinspace 
-  f_\text{beat} \cdot s\thinspace  T_s
-\thickspace +\thickspace 
-  f_\text{Doppler} \cdot c\thinspace  T_c^\text{period}
-\thickspace +\thickspace 
-  \tfrac{d}{\lambda}\sin\theta \cdot rx
-\thinspace \big]\thinspace \Big\}
-\thickspace }
+\boxed{\thickspace \text{IQ}[rx][c][s] \thickspace =\thickspace A \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[\thinspace f_\text{beat} \cdot s\thinspace  T_s \thickspace +\thickspace f_\text{Doppler} \cdot c\thinspace  T_c^\text{period} \thickspace +\thickspace \tfrac{d}{\lambda}\sin\theta \cdot rx \thinspace \big]\thinspace \Big\} \thickspace }
 $$
 
 - $f_\text{beat} = 2\mu R / c$ … サンプル方向の周波数(**距離 → ビート周波数**)
@@ -188,9 +176,7 @@ $$
 加法定理で展開すると:
 
 $$
-A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right)
-= A\left[\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\cos\phi
-\thickspace +\thickspace  \cos\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\sin\phi\thinspace \right]
+A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right) = A\left[\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\cos\phi \thickspace +\thickspace  \cos\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\sin\phi\thinspace \right]
 $$
 
 ここで **Range FFT(サンプル=高速時間方向)** を打つと、$\sin/\cos(2\pi S\tfrac{2d}{c}t)$
@@ -208,11 +194,7 @@ $$
 実数和 $\cos\phi+\sin\phi$ は:
 
 $$
-\begin{aligned}
-\phi=0:\quad & AB\thinspace (\cos 0 + \sin 0) = AB  \cr 
-\phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\thinspace AB  \cr 
-\phi=\tfrac{2\pi}{3}:\quad & AB\left(\cos\tfrac{2\pi}{3} + \sin\tfrac{2\pi}{3}\right) = 0.366\thinspace AB
-\end{aligned}
+\begin{aligned} \phi=0:\quad & AB\thinspace (\cos 0 + \sin 0) = AB  \cr \phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\thinspace AB  \cr \phi=\tfrac{2\pi}{3}:\quad & AB\left(\cos\tfrac{2\pi}{3} + \sin\tfrac{2\pi}{3}\right) = 0.366\thinspace AB \end{aligned}
 $$
 
 これらは $\cos\phi+\sin\phi=\sqrt{2}\thinspace \sin\negthinspace \left(\phi+\tfrac{\pi}{4}\right)$ という
@@ -238,10 +220,7 @@ $f_\text{Doppler}\cdot c\thinspace T_c^\text{period}$ 項の正体であり、�
 だけです。
 
 $$
-\text{IQ}[rx][c][s] \thickspace =\thickspace  \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[
-  f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx
-\big]\thinspace \Big\}
-\thickspace +\thickspace  n[rx][c][s]
+\text{IQ}[rx][c][s] \thickspace =\thickspace  \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[ f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx \big]\thinspace \Big\} \thickspace +\thickspace  n[rx][c][s]
 $$
 
 最後に $n[\cdot]$ として **複素ガウス雑音** を加えれば、現実の受信信号波の
@@ -321,18 +300,11 @@ IqCube synth.synthesise(std::span<const TargetSpec> targets) const {
 **ビン番号から物理量へ(読み取り)**
 
 $$
-R \thickspace =\thickspace  k_\text{range}\thinspace \cdot\thinspace \Delta R,
-\qquad
-\Delta R \thickspace =\thickspace  \frac{f_s}{N_s}\cdot\frac{c}{2\mu}
-\thickspace =\thickspace  \frac{R_\text{max}}{N_s/2}
-\thickspace \approx\thickspace  0.146\ \text{m/bin}
+R \thickspace =\thickspace  k_\text{range}\thinspace \cdot\thinspace \Delta R, \qquad \Delta R \thickspace =\thickspace  \frac{f_s}{N_s}\cdot\frac{c}{2\mu} \thickspace =\thickspace  \frac{R_\text{max}}{N_s/2} \thickspace \approx\thickspace  0.146\ \text{m/bin}
 $$
 
 $$
-v \thickspace =\thickspace  m_\text{doppler}\thinspace \cdot\thinspace \Delta v,
-\qquad
-\Delta v \thickspace =\thickspace  \frac{\lambda}{2\thinspace N_c\thinspace T_c^\text{period}}
-\thickspace \approx\thickspace  0.252\ \text{m/s/bin}
+v \thickspace =\thickspace  m_\text{doppler}\thinspace \cdot\thinspace \Delta v, \qquad \Delta v \thickspace =\thickspace  \frac{\lambda}{2\thinspace N_c\thinspace T_c^\text{period}} \thickspace \approx\thickspace  0.252\ \text{m/s/bin}
 $$
 
 - $k_\text{range}$ … Range FFT のビン番号($0 \le k_\text{range} < N_s/2 = 256$、正の周波数側)
@@ -344,9 +316,7 @@ $$
 **物理量からビン番号へ(逆算)**
 
 $$
-k_\text{range} = \mathrm{round}\negthinspace \Big(\frac{R}{R_\text{max}}\cdot\frac{N_s}{2}\Big),
-\qquad
-m_\text{doppler} = \mathrm{round}\negthinspace \Big(\frac{v}{\Delta v}\Big)
+k_\text{range} = \mathrm{round}\negthinspace \Big(\frac{R}{R_\text{max}}\cdot\frac{N_s}{2}\Big), \qquad m_\text{doppler} = \mathrm{round}\negthinspace \Big(\frac{v}{\Delta v}\Big)
 $$
 
 **例**: いくつかの反射体に対するビート周波数・ドップラー周波数とピーク位置:
@@ -451,9 +421,7 @@ $$
 **5. 測定可能なドップラー速度**
 
 $$
-\Delta f = -\frac{2\thinspace \Delta v}{c}\thinspace f_0
-\thickspace \thickspace \Rightarrow\thickspace \thickspace 
-\Delta v = -\frac{c\thinspace \Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
+\Delta f = -\frac{2\thinspace \Delta v}{c}\thinspace f_0 \thickspace \thickspace \Rightarrow\thickspace \thickspace \Delta v = -\frac{c\thinspace \Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
 $$
 
 **6. ドップラーサンプル数**
@@ -465,8 +433,7 @@ $$
 **7. ドップラー速度分解能**
 
 $$
-\frac{\text{ドップラーレンジ}}{\text{ドップラーサンプル数}}
-= \frac{19.7 \times 2}{400} = 0.10\ [\text{m/s}] = 0.35\ [\text{km/h}]
+\frac{\text{ドップラーレンジ}}{\text{ドップラーサンプル数}} = \frac{19.7 \times 2}{400} = 0.10\ [\text{m/s}] = 0.35\ [\text{km/h}]
 $$
 
 > 演習2の「距離分解能 × N」が最大検知距離になるのは、ADC のサンプルレートで

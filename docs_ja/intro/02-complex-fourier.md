@@ -41,9 +41,7 @@ $$
 両者は次式で行き来できます。
 
 $$
-x = r\cos\theta, \quad y = r\sin\theta,
-\qquad
-r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
+x = r\cos\theta, \quad y = r\sin\theta, \qquad r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
 $$
 
 ![点 A=(1,1) の直交座標と極座標(r=√2, θ=π/4)](assets/complex-plane-coordinates.png)
@@ -56,10 +54,7 @@ $$
 直交座標で点 $(x,y)$ を原点まわりに角度 $\phi$ だけ回すと、新しい点は
 
 $$
-\begin{pmatrix} x'  \cr  y' \end{pmatrix}
-=
-\underbrace{\begin{pmatrix} \cos\phi & -\sin\phi  \cr  \sin\phi & \cos\phi \end{pmatrix}}_{\text{回転行列}}
-\begin{pmatrix} x  \cr  y \end{pmatrix}
+\begin{pmatrix} x'  \cr  y' \end{pmatrix} = \underbrace{\begin{pmatrix} \cos\phi & -\sin\phi  \cr  \sin\phi & \cos\phi \end{pmatrix}}_{\text{回転行列}} \begin{pmatrix} x  \cr  y \end{pmatrix}
 $$
 
 と **行列の掛け算** で書けます。一方、極座標なら回転は偏角に足すだけ:
@@ -118,8 +113,7 @@ $i$ ではなく $j$ を使う慣習で、本ドキュメントもそれに倣�
 オイラーの公式から、$\cos$ と $\sin$ を逆に表すこともできます:
 
 $$
-\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad
-\sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}
+\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad \sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}
 $$
 
 これを第1章のフーリエ級数に代入すれば、すべて $e^{j n x}$ の形にまとまるはず、
@@ -153,21 +147,14 @@ FMCW レーダーで「位相がチャープごとに進む」「アンテナご
 第1章の式にオイラーの公式を代入します。
 
 $$
-\begin{aligned}
-a_n\cos(nx) + b_n\sin(nx)
-&= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j}  \cr 
-&= \underbrace{\frac{a_n - j b_n}{2}}_{=:\thinspace c_n}\thinspace  e^{jnx}
- + \underbrace{\frac{a_n + j b_n}{2}}_{=:\thinspace c_{-n}}\thinspace  e^{-jnx}
-\end{aligned}
+\begin{aligned} a_n\cos(nx) + b_n\sin(nx) &= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j}  \cr &= \underbrace{\frac{a_n - j b_n}{2}}_{=:\thinspace c_n}\thinspace  e^{jnx} + \underbrace{\frac{a_n + j b_n}{2}}_{=:\thinspace c_{-n}}\thinspace  e^{-jnx} \end{aligned}
 $$
 
 つまり係数 $a_n, b_n$ をひとつの複素係数 $c_n$ にまとめ、$n$ を **負の整数まで
 拡張** すれば、級数全体は次のように書き直せます。
 
 $$
-\boxed{\thickspace 
-f(x) \thickspace =\thickspace  \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{jnx}
-\thickspace }
+\boxed{\thickspace f(x) \thickspace =\thickspace  \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{jnx} \thickspace }
 $$
 
 **$\cos$ と $\sin$ の 2 系統が、$e^{jnx}$ という 1 系統に統一されました**。
@@ -177,22 +164,14 @@ $$
 直交性も複素数版になります。$e^{jnx}$ と $e^{jmx}$ の内積は
 
 $$
-\int_{-\pi}^{\pi} e^{jnx}\thinspace  \overline{e^{jmx}}\thinspace  dx
-= \int_{-\pi}^{\pi} e^{j(n-m)x}\thinspace  dx
-=
-\begin{cases}
-2\pi & n = m  \cr 
-0   & n \neq m
-\end{cases}
+\int_{-\pi}^{\pi} e^{jnx}\thinspace  \overline{e^{jmx}}\thinspace  dx = \int_{-\pi}^{\pi} e^{j(n-m)x}\thinspace  dx = \begin{cases} 2\pi & n = m  \cr 0   & n \neq m \end{cases}
 $$
 
 ($\overline{\thinspace \cdot\thinspace }$ は複素共役。$\overline{e^{jmx}} = e^{-jmx}$。)
 両辺に $e^{-jmx}$ を掛けて積分すれば、係数 $c_m$ がそのまま取り出せます。
 
 $$
-\boxed{\thickspace 
-c_n \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\thinspace  e^{-jnx}\thinspace  dx
-\thickspace }
+\boxed{\thickspace c_n \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\thinspace  e^{-jnx}\thinspace  dx \thickspace }
 $$
 
 これが **複素フーリエ係数の公式**。第1章で 2 本あった式が 1 本にまとまりました。
@@ -202,9 +181,7 @@ $$
 周期を $2L$ とし、基本角周波数 $\omega_0 = \pi/L$ とすると
 
 $$
-f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{j n \omega_0 x},
-\qquad
-c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\thinspace  e^{-j n \omega_0 x}\thinspace  dx
+f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{j n \omega_0 x}, \qquad c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\thinspace  e^{-j n \omega_0 x}\thinspace  dx
 $$
 
 これが **複素フーリエ級数** の最終形です。
@@ -219,17 +196,14 @@ $$
 部分積分で $c_n$ を計算すると(第2項は $\sin\pi n = 0$ で消える):
 
 $$
-c_n = \frac{1}{T}\int_{-T/2}^{T/2}\frac{2}{T}t\thinspace e^{-j n \omega_0 t}\thinspace dt
-     = -\frac{1}{j\pi n}\cos\pi n
-     = \frac{(-1)^{n+1}}{j\pi n}
+c_n = \frac{1}{T}\int_{-T/2}^{T/2}\frac{2}{T}t\thinspace e^{-j n \omega_0 t}\thinspace dt = -\frac{1}{j\pi n}\cos\pi n = \frac{(-1)^{n+1}}{j\pi n}
 $$
 
 $n$ と $-n$ の項を足し合わせ、$e^{j\alpha}-e^{-j\alpha} = 2j\sin\alpha$ を使うと、
 複素指数がきれいに正弦に戻ります:
 
 $$
-f(t) = \sum_{n=-\infty}^{\infty}\frac{(-1)^{n+1}}{j\pi n}e^{j n\omega_0 t}
-     = \sum_{n=1}^{\infty}\frac{2}{\pi n}(-1)^{n+1}\sin\negthinspace \left(\frac{2\pi n t}{T}\right)
+f(t) = \sum_{n=-\infty}^{\infty}\frac{(-1)^{n+1}}{j\pi n}e^{j n\omega_0 t} = \sum_{n=1}^{\infty}\frac{2}{\pi n}(-1)^{n+1}\sin\negthinspace \left(\frac{2\pi n t}{T}\right)
 $$
 
 これは §1.7.1 の結果と一致します。
@@ -237,20 +211,13 @@ $$
 **矩形波** $f(t) = +1\thinspace (0\le t\le \tfrac{T}{2}),\ -1\thinspace (-\tfrac{T}{2}\le t\le 0)$。
 
 $$
-c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right)
-     = -\frac{1}{j\pi n}\big(\cos\pi n - 1\big)
-     =
-\begin{cases}
-\dfrac{2}{j\pi n} & n\ \text{が奇数}  \cr 
-0 & n\ \text{が偶数}
-\end{cases}
+c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right) = -\frac{1}{j\pi n}\big(\cos\pi n - 1\big) = \begin{cases} \dfrac{2}{j\pi n} & n\ \text{が奇数}  \cr 0 & n\ \text{が偶数} \end{cases}
 $$
 
 同じく $\pm n$ をまとめると、奇数次だけが残る正弦級数になります:
 
 $$
-f(t) = \sum_{n=-\infty}^{\infty}\frac{2}{j\pi n}e^{j n\omega_0 t}
-     = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\sin\negthinspace \left(\frac{2\pi (2n-1) t}{T}\right)
+f(t) = \sum_{n=-\infty}^{\infty}\frac{2}{j\pi n}e^{j n\omega_0 t} = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\sin\negthinspace \left(\frac{2\pi (2n-1) t}{T}\right)
 $$
 
 これは §1.7.2(および §1.6)の結果と一致します。**実数型でも複素型でも、

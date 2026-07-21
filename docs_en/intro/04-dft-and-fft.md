@@ -29,10 +29,7 @@ interval**.
 For a complex sample sequence $x[n]$ of length $N$ (in time, $n = 0,\ldots,N-1$),
 
 $$
-\boxed{\thickspace 
-X[k] \thickspace =\thickspace  \sum_{n=0}^{N-1} x[n]\thinspace  e^{-j 2\pi k n / N}
-\quad (k = 0, 1, \ldots, N-1)
-\thickspace }
+\boxed{\thickspace X[k] \thickspace =\thickspace  \sum_{n=0}^{N-1} x[n]\thinspace  e^{-j 2\pi k n / N} \quad (k = 0, 1, \ldots, N-1) \thickspace }
 $$
 
 This is the **Discrete Fourier Transform (DFT)**. $X[k]$ is also a complex sequence of length
@@ -179,8 +176,7 @@ Next we split $X(k) = \sum_{n} x(n)\thinspace W^{nk}$ into the **even indices $n
 indices $n = 2r+1$**:
 
 $$
-X(k) = \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the even points}}
-      \thickspace +\thickspace  W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the odd points}}
+X(k) = \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the even points}} \thickspace +\thickspace  W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the odd points}}
 $$
 
 In other words, **$N$-point DFT = ($N/2$-point DFT of the even points) $+\ W^k \times$ ($N/2$-point

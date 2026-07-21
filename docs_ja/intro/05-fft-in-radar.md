@@ -206,8 +206,7 @@ $\pm V_\text{max}$ を超えると、測定値は幅 $2 V_\text{max}$ の窓の�
 観測されます。これがドップラー速度のエイリアシングです。
 
 $$
-v_\text{meas} = v_\text{true} - 2 V_\text{max}\cdot
-\mathrm{round}\negthinspace \Big(\frac{v_\text{true}}{2 V_\text{max}}\Big)
+v_\text{meas} = v_\text{true} - 2 V_\text{max}\cdot \mathrm{round}\negthinspace \Big(\frac{v_\text{true}}{2 V_\text{max}}\Big)
 $$
 
 本リポジトリの既定設定では $V_\text{max} \approx \pm 16.1$ m/s(≈ ±58 km/h)。たとえば
@@ -222,8 +221,7 @@ $$
 チャープ周期 $T_c$ の異なる電波を **2 種類** 打つと、折り返し速度がそれぞれ変わります:
 
 $$
-V_\text{max}^{(1)} = \frac{\lambda}{4 T_c^{(1)}}, \qquad
-V_\text{max}^{(2)} = \frac{\lambda}{4 T_c^{(2)}}
+V_\text{max}^{(1)} = \frac{\lambda}{4 T_c^{(1)}}, \qquad V_\text{max}^{(2)} = \frac{\lambda}{4 T_c^{(2)}}
 $$
 
 真の速度なら 2 つの測定 $v_1, v_2$ は整合しますが、折り返した偽の速度は整合しません。
@@ -231,8 +229,7 @@ $v_1$ を $2 V_\text{max}^{(1)}$ 刻みで展開した候補のうち、**もう
 $2 V_\text{max}^{(2)}$ で見て $v_2$ と最も一致する** ものを選べば真値が決まります:
 
 $$
-v_\text{true} = \arg\min_{v\thinspace \in\thinspace \{\thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \}}
-\big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
+v_\text{true} = \arg\min_{v\thinspace \in\thinspace \{\thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \}} \big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
 $$
 
 合成不要(トラッカー不要)で **1 フレーム・即時** に判定でき、2 周期の最小公倍数まで
@@ -253,9 +250,7 @@ $\dot R = (\mathbf{r}\cdot\mathbf{v})/|\mathbf{r}|$ には $\pm\pi$ 制約が無
 ため、これを基準に折り返し枝 $k$ を選びます:
 
 $$
-k = \mathrm{round}\negthinspace \Big(\frac{v_\text{ref} - v_\text{meas}}{2 V_\text{max}}\Big),
-\qquad
-v_\text{true} \approx v_\text{meas} + k\cdot 2 V_\text{max}
+k = \mathrm{round}\negthinspace \Big(\frac{v_\text{ref} - v_\text{meas}}{2 V_\text{max}}\Big), \qquad v_\text{true} \approx v_\text{meas} + k\cdot 2 V_\text{max}
 $$
 
 単一波形のままで済む一方、トラックが確立するまで(Cartesian 速度が収束するまでの
@@ -362,9 +357,7 @@ Angle FFT が返す方位角は、センサーが設計どおりの向きで取�
 決まります(下図はベクトル説明用の式で、実アルゴリズムそのものではありません):
 
 $$
-v_d = |v|\thinspace \sin\theta
-\quad\Rightarrow\quad
-\theta_\text{doppler} = \arcsin\negthinspace \Big(\frac{v_d}{|v|}\Big)
+v_d = |v|\thinspace \sin\theta \quad\Rightarrow\quad \theta_\text{doppler} = \arcsin\negthinspace \Big(\frac{v_d}{|v|}\Big)
 $$
 
 - $v_{d1} = |v|\sin\theta_1 > 0$(前方寄りの静止物)
@@ -381,8 +374,7 @@ Angle FFT ピークの角度 $\theta_\text{fft}$ より正確**(ドップラー�
 そこでアルゴリズムは両者を比較し、その差を **取付角オフセット** として推定・補正します:
 
 $$
-\Delta\theta_\text{mount} \thickspace =\thickspace  \theta_\text{fft} - \theta_\text{doppler}
-\qquad(\text{静止物に対して})
+\Delta\theta_\text{mount} \thickspace =\thickspace  \theta_\text{fft} - \theta_\text{doppler} \qquad(\text{静止物に対して})
 $$
 
 この補正には **自車速度・ヨーレート**(車両入力信号)と **静止物の判別** が必要です。
@@ -402,10 +394,7 @@ $$
 (ドップラー)速度は方位角 $\theta$ に対して **正弦曲線**(速度プロファイル)を描きます:
 
 $$
-\boxed{\thickspace 
-V_r(\theta) \thickspace =\thickspace  V_s \cdot \cos(\theta + \alpha)
-\thickspace }
-\qquad(V_s:\ \text{自車速度},\ \ \alpha:\ \text{センサー取付角})
+\boxed{\thickspace V_r(\theta) \thickspace =\thickspace  V_s \cdot \cos(\theta + \alpha) \thickspace } \qquad(V_s:\ \text{自車速度},\ \ \alpha:\ \text{センサー取付角})
 $$
 
 径方向速度 ↔ 方位角の平面に検出点をプロットすると、**静止物はすべてこの 1 本の

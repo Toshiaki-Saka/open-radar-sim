@@ -145,13 +145,7 @@ $$
 ### 3.2 `transition(dt)` — 状態遷移行列 $F$
 
 $$
-F(\Delta t) =
-\begin{bmatrix}
-1 & 0 & \Delta t & 0  \cr 
-0 & 1 & 0 & \Delta t  \cr 
-0 & 0 & 1 & 0  \cr 
-0 & 0 & 0 & 1
-\end{bmatrix}
+F(\Delta t) = \begin{bmatrix} 1 & 0 & \Delta t & 0  \cr 0 & 1 & 0 & \Delta t  \cr 0 & 0 & 1 & 0  \cr 0 & 0 & 0 & 1 \end{bmatrix}
 $$
 
 等速度モデルの積分を行列化したもの。$x \leftarrow x + v_x \Delta t$、
@@ -171,29 +165,20 @@ F(1, 3) = dt;
 軸ごとに独立な白色加速度ノイズ $\sigma_a$ [m/s²] を仮定すると、
 
 $$
-Q(\Delta t) = \sigma_a^2
-\begin{bmatrix}
-\tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt]
-0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr [4pt]
-\tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt]
-0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2
-\end{bmatrix}
+Q(\Delta t) = \sigma_a^2 \begin{bmatrix} \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt] 0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr [4pt] \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt] 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}
 $$
 
 **導出**: 連続時間加速度 $a(\tau) \sim \mathcal{N}(0, \sigma_a^2)$ が
 $[0, \Delta t]$ に作用したとき、位置と速度の変化は
 
 $$
-\delta x = \int_0^{\Delta t} (\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau, \quad
-\delta v = \int_0^{\Delta t} a(\tau)\thinspace d\tau
+\delta x = \int_0^{\Delta t} (\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau, \quad \delta v = \int_0^{\Delta t} a(\tau)\thinspace d\tau
 $$
 
 これらの分散・共分散を計算すると:
 
 $$
-\mathrm{Var}[\delta x] = \sigma_a^2 \frac{\Delta t^4}{4}, \quad
-\mathrm{Var}[\delta v] = \sigma_a^2 \Delta t^2, \quad
-\mathrm{Cov}[\delta x, \delta v] = \sigma_a^2 \frac{\Delta t^3}{2}
+\mathrm{Var}[\delta x] = \sigma_a^2 \frac{\Delta t^4}{4}, \quad \mathrm{Var}[\delta v] = \sigma_a^2 \Delta t^2, \quad \mathrm{Cov}[\delta x, \delta v] = \sigma_a^2 \frac{\Delta t^3}{2}
 $$
 
 $x$ 軸と $y$ 軸が独立なのでブロック対角構造になります。
@@ -210,8 +195,7 @@ Q(0,2) = Q(2,0) = Q(1,3) = Q(3,1) = sa2 * dt3 / 2.0;
 ### 3.4 観測行列 $H$ と観測ノイズ $R$
 
 $$
-H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}, \quad
-R = \sigma_r^2 I_2
+H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}, \quad R = \sigma_r^2 I_2
 $$
 
 $H$ は状態から $(x, y)$ だけを取り出す射影行列です。
@@ -227,12 +211,7 @@ $$
 $$
 
 $$
-P_0 = \begin{bmatrix}
-\sigma_r^2 & 0 & 0 & 0  \cr 
-0 & \sigma_r^2 & 0 & 0  \cr 
-0 & 0 & 100 & 0  \cr 
-0 & 0 & 0 & 100
-\end{bmatrix}
+P_0 = \begin{bmatrix} \sigma_r^2 & 0 & 0 & 0  \cr 0 & \sigma_r^2 & 0 & 0  \cr 0 & 0 & 100 & 0  \cr 0 & 0 & 0 & 100 \end{bmatrix}
 $$
 
 速度の初期不確かさを $100\ [\text{m/s}]^2$（標準偏差 10 m/s）にする理由:
@@ -284,8 +263,7 @@ $S$ は $2 \times 2$ 行列で、予測誤差楕円の「観測空間への投�
 ### 3.8 `mahalanobis_sq(t, z)` — マハラノビス距離の 2 乗
 
 $$
-d^2 = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
-\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
+d^2 = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad \mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
 $$
 
 **実装上の注意**: $S^{-1}$ の直接計算ではなく、
@@ -295,18 +273,15 @@ $$
 ### 3.9 `update(t, z, now)` — 更新ステップ
 
 $$
-\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
-\quad (\text{イノベーション})
+\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1} \quad (\text{イノベーション})
 $$
 
 $$
-S = H\thinspace P_{k|k-1}\thinspace H^\top + R
-\quad (\text{イノベーション共分散})
+S = H\thinspace P_{k|k-1}\thinspace H^\top + R \quad (\text{イノベーション共分散})
 $$
 
 $$
-K = P_{k|k-1}\thinspace H^\top\thinspace S^{-1}
-\quad (\text{カルマンゲイン, } 4 \times 2)
+K = P_{k|k-1}\thinspace H^\top\thinspace S^{-1} \quad (\text{カルマンゲイン, } 4 \times 2)
 $$
 
 $$
@@ -349,8 +324,7 @@ std::vector<int> hungarian_assign(
 $m$ 本のトラック(行)と $n$ 個の検出(列)について、総コスト最小の 1 対 1 対応を求めます:
 
 $$
-\pi^{\ast} = \arg\min_{\pi} \sum_{i=1}^{m} C_{i,\pi(i)}
-\quad \text{s.t. } \pi \text{ は単射}
+\pi^{\ast} = \arg\min_{\pi} \sum_{i=1}^{m} C_{i,\pi(i)} \quad \text{s.t. } \pi \text{ は単射}
 $$
 
 - $m < n$ のとき: 全トラックが割り当てられる($n - m$ 個の検出が余る)
@@ -464,8 +438,7 @@ $$
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \thickspace \Leftrightarrow\thickspace 
-\text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+\text{Tentative} \to \text{Deleted} \thickspace \Leftrightarrow\thickspace \text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
 $$
 
 | $M$ | $N$ | 意味 |

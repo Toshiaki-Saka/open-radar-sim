@@ -147,13 +147,7 @@ $$
 ### 3.2 `transition(dt)` — state transition matrix $F$
 
 $$
-F(\Delta t) =
-\begin{bmatrix}
-1 & 0 & \Delta t & 0  \cr 
-0 & 1 & 0 & \Delta t  \cr 
-0 & 0 & 1 & 0  \cr 
-0 & 0 & 0 & 1
-\end{bmatrix}
+F(\Delta t) = \begin{bmatrix} 1 & 0 & \Delta t & 0  \cr 0 & 1 & 0 & \Delta t  \cr 0 & 0 & 1 & 0  \cr 0 & 0 & 0 & 1 \end{bmatrix}
 $$
 
 This is the matrix form of integrating the constant-velocity model. The
@@ -175,13 +169,7 @@ constant-velocity model cannot explain." Assuming independent white
 acceleration noise $\sigma_a$ [m/s²] per axis,
 
 $$
-Q(\Delta t) = \sigma_a^2
-\begin{bmatrix}
-\tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt]
-0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr [4pt]
-\tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt]
-0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2
-\end{bmatrix}
+Q(\Delta t) = \sigma_a^2 \begin{bmatrix} \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt] 0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr [4pt] \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt] 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}
 $$
 
 **Derivation**: when continuous-time acceleration
@@ -189,16 +177,13 @@ $a(\tau) \sim \mathcal{N}(0, \sigma_a^2)$ acts over $[0, \Delta t]$, the changes
 in position and velocity are
 
 $$
-\delta x = \int_0^{\Delta t} (\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau, \quad
-\delta v = \int_0^{\Delta t} a(\tau)\thinspace d\tau
+\delta x = \int_0^{\Delta t} (\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau, \quad \delta v = \int_0^{\Delta t} a(\tau)\thinspace d\tau
 $$
 
 Computing their variances and covariance:
 
 $$
-\mathrm{Var}[\delta x] = \sigma_a^2 \frac{\Delta t^4}{4}, \quad
-\mathrm{Var}[\delta v] = \sigma_a^2 \Delta t^2, \quad
-\mathrm{Cov}[\delta x, \delta v] = \sigma_a^2 \frac{\Delta t^3}{2}
+\mathrm{Var}[\delta x] = \sigma_a^2 \frac{\Delta t^4}{4}, \quad \mathrm{Var}[\delta v] = \sigma_a^2 \Delta t^2, \quad \mathrm{Cov}[\delta x, \delta v] = \sigma_a^2 \frac{\Delta t^3}{2}
 $$
 
 Because the $x$ and $y$ axes are independent, the structure is block-diagonal.
@@ -215,8 +200,7 @@ Q(0,2) = Q(2,0) = Q(1,3) = Q(3,1) = sa2 * dt3 / 2.0;
 ### 3.4 Measurement matrix $H$ and measurement noise $R$
 
 $$
-H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}, \quad
-R = \sigma_r^2 I_2
+H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}, \quad R = \sigma_r^2 I_2
 $$
 
 $H$ is the projection matrix that extracts only $(x, y)$ from the state. It is
@@ -232,12 +216,7 @@ $$
 $$
 
 $$
-P_0 = \begin{bmatrix}
-\sigma_r^2 & 0 & 0 & 0  \cr 
-0 & \sigma_r^2 & 0 & 0  \cr 
-0 & 0 & 100 & 0  \cr 
-0 & 0 & 0 & 100
-\end{bmatrix}
+P_0 = \begin{bmatrix} \sigma_r^2 & 0 & 0 & 0  \cr 0 & \sigma_r^2 & 0 & 0  \cr 0 & 0 & 100 & 0  \cr 0 & 0 & 0 & 100 \end{bmatrix}
 $$
 
 Why the initial velocity uncertainty is set to $100\ [\text{m/s}]^2$ (standard
@@ -291,8 +270,7 @@ can reuse it.
 ### 3.8 `mahalanobis_sq(t, z)` — squared Mahalanobis distance
 
 $$
-d^2 = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
-\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
+d^2 = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad \mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
 $$
 
 **Implementation note**: rather than computing $S^{-1}$ directly, it uses
@@ -303,18 +281,15 @@ is appropriate.
 ### 3.9 `update(t, z, now)` — update step
 
 $$
-\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
-\quad (\text{innovation})
+\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1} \quad (\text{innovation})
 $$
 
 $$
-S = H\thinspace P_{k|k-1}\thinspace H^\top + R
-\quad (\text{innovation covariance})
+S = H\thinspace P_{k|k-1}\thinspace H^\top + R \quad (\text{innovation covariance})
 $$
 
 $$
-K = P_{k|k-1}\thinspace H^\top\thinspace S^{-1}
-\quad (\text{Kalman gain, } 4 \times 2)
+K = P_{k|k-1}\thinspace H^\top\thinspace S^{-1} \quad (\text{Kalman gain, } 4 \times 2)
 $$
 
 $$
@@ -358,8 +333,7 @@ For $m$ tracks (rows) and $n$ detections (columns), it finds the one-to-one
 correspondence that minimizes the total cost:
 
 $$
-\pi^{\ast} = \arg\min_{\pi} \sum_{i=1}^{m} C_{i,\pi(i)}
-\quad \text{s.t. } \pi \text{ is injective}
+\pi^{\ast} = \arg\min_{\pi} \sum_{i=1}^{m} C_{i,\pi(i)} \quad \text{s.t. } \pi \text{ is injective}
 $$
 
 - When $m < n$: all tracks are assigned ($n - m$ detections are left over)
@@ -483,8 +457,7 @@ $$
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \thickspace \Leftrightarrow\thickspace 
-\text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+\text{Tentative} \to \text{Deleted} \thickspace \Leftrightarrow\thickspace \text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
 $$
 
 | $M$ | $N$ | Meaning |
