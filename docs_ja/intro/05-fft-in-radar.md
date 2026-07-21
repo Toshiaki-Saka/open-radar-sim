@@ -142,7 +142,7 @@ $d_\text{max}$ だけ手前に折り返って見えます(下図: Object 2 の�
 
 > **FMCW(ファストチャープ)での扱い**: 本リポジトリのような FMCW では、実用上の
 > 距離の上限は上の PRI 由来の $d_\text{max}$ よりも先に、§5.2 の **IF Nyquist
-> 由来の $R_\text{max}=f_s c/(4\thinspace \text{slope})$**(既定設定で 37.5 m)で頭打ちになります。
+> 由来の $R_\text{max}=f_s c/(4\,\text{slope})$**(既定設定で 37.5 m)で頭打ちになります。
 > どちらも「無曖昧に測れる距離を超えると折り返す」という同じ性質の現れです。
 > シミュレータは目標を $R_\text{max}$ 内に置くため、距離の折り返しは合成しません
 > (速度折り返しを既定で合成しないのと同じ扱い。§5.3.1 参照)。
@@ -242,7 +242,7 @@ v_\text{true} = \arg\min_{v\,\in\,\{\,v_1 + 2 V_\text{max}^{(1)} k\,\}}
 > 実装: `signal::dealias_velocity_dual_prf(v1, vmax1, v2, vmax2, v_search_max)`
 > (`include/radarcore/signal/doppler_ambiguity.hpp`)。テスト
 > `tests/test_doppler_ambiguity.cpp` の `EndToEndTwoChirpPeriodsResolveFastTarget` は、
-> `FmcwSynthesizer` で $T_c=60\thinspace \mu s$ と $48\thinspace \mu s$ の 2 波形を合成し、両 Range-Doppler
+> `FmcwSynthesizer` で $T_c=60\,\mu s$ と $48\,\mu s$ の 2 波形を合成し、両 Range-Doppler
 > マップの折り返した速度から **25 m/s** を復元する経路を検証しています。
 
 #### 方式 B: 距離レート整合 — トラッカーがフレーム間で判定(本リポジトリ既定)

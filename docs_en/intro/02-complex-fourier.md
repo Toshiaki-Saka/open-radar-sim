@@ -53,7 +53,7 @@ r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
 ![Cartesian and polar coordinates of the point A=(1,1) (r=√2, θ=π/4)](assets/complex-plane-coordinates.png)
 
 > Figure 2-1: The point $A=(1,1)$ can be expressed as $(1,1)$ in Cartesian coordinates and as
-> $(r,\theta)=(\sqrt{2},\thinspace \pi/4)$ in polar coordinates.
+> $(r,\theta)=(\sqrt{2},\,\pi/4)$ in polar coordinates.
 
 ### Rotating Coordinates — the Rotation Matrix
 
@@ -198,7 +198,7 @@ Orthogonality also has a complex version. The inner product of $e^{jnx}$ and $e^
 \end{cases}
 ```
 
-($\overline{\thinspace \cdot\thinspace }$ denotes the complex conjugate; $\overline{e^{jmx}} = e^{-jmx}$.)
+($\overline{\,\cdot\,}$ denotes the complex conjugate; $\overline{e^{jmx}} = e^{-jmx}$.)
 Multiplying both sides by $e^{-jmx}$ and integrating extracts the coefficient $c_m$ directly.
 
 ```math
@@ -248,7 +248,7 @@ f(t) = \sum_{n=-\infty}^{\infty}\frac{(-1)^{n+1}}{j\pi n}e^{j n\omega_0 t}
 
 This matches the result of §1.7.1.
 
-**Square wave** $f(t) = +1\thinspace (0\le t\le \tfrac{T}{2}),\ -1\thinspace (-\tfrac{T}{2}\le t\le 0)$.
+**Square wave** $f(t) = +1\,(0\le t\le \tfrac{T}{2}),\ -1\,(-\tfrac{T}{2}\le t\le 0)$.
 
 ```math
 c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right)

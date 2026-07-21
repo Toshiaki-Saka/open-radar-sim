@@ -49,7 +49,7 @@ r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
 ![点 A=(1,1) の直交座標と極座標(r=√2, θ=π/4)](assets/complex-plane-coordinates.png)
 
 > 図 2-1: 点 $A=(1,1)$ は、直交座標では $(1,1)$、極座標では
-> $(r,\theta)=(\sqrt{2},\thinspace \pi/4)$ と表せる。
+> $(r,\theta)=(\sqrt{2},\,\pi/4)$ と表せる。
 
 ### 座標の回転 — 回転行列
 
@@ -186,7 +186,7 @@ f(x) \;=\; \sum_{n=-\infty}^{\infty} c_n\, e^{jnx}
 \end{cases}
 ```
 
-($\overline{\thinspace \cdot\thinspace }$ は複素共役。$\overline{e^{jmx}} = e^{-jmx}$。)
+($\overline{\,\cdot\,}$ は複素共役。$\overline{e^{jmx}} = e^{-jmx}$。)
 両辺に $e^{-jmx}$ を掛けて積分すれば、係数 $c_m$ がそのまま取り出せます。
 
 ```math
@@ -234,7 +234,7 @@ f(t) = \sum_{n=-\infty}^{\infty}\frac{(-1)^{n+1}}{j\pi n}e^{j n\omega_0 t}
 
 これは §1.7.1 の結果と一致します。
 
-**矩形波** $f(t) = +1\thinspace (0\le t\le \tfrac{T}{2}),\ -1\thinspace (-\tfrac{T}{2}\le t\le 0)$。
+**矩形波** $f(t) = +1\,(0\le t\le \tfrac{T}{2}),\ -1\,(-\tfrac{T}{2}\le t\le 0)$。
 
 ```math
 c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right)

@@ -173,11 +173,11 @@ FFT を打つと、距離・速度・角度を **別々のピークとして分�
 
 ### 6.4.1 なぜチャープ方向の FFT で速度が分かるのか
 
-上の式ではチャープ方向の位相 $f_\text{Doppler}\cdot c\thinspace T_c^\text{period}$ を天下り的に
+上の式ではチャープ方向の位相 $f_\text{Doppler}\cdot c\,T_c^\text{period}$ を天下り的に
 置きましたが、これが **「チャープ方向に FFT を打つと単一周波数として現れる」**
 ことを、ビート信号から直接たどると次のようになります。
 
-1 本のチャープのビート信号を、距離由来の周波数 $S\thinspace \tfrac{2d}{c}$
+1 本のチャープのビート信号を、距離由来の周波数 $S\,\tfrac{2d}{c}$
 ($S$: スロープ、$2d/c=\tau$)と位相 $\phi$ で書きます:
 
 ```math
@@ -215,19 +215,19 @@ A\,\sin\!\left(2\pi S\,\tfrac{2d}{c}\,t + \phi\right)
 \end{aligned}
 ```
 
-これらは $\cos\phi+\sin\phi=\sqrt{2}\thinspace \sin\negthinspace \left(\phi+\tfrac{\pi}{4}\right)$ という
+これらは $\cos\phi+\sin\phi=\sqrt{2}\,\sin\!\left(\phi+\tfrac{\pi}{4}\right)$ という
 **チャープインデックスに対する単一の正弦波** の上に乗っています。つまり
 **Doppler FFT を打てば 1 本の周波数ピーク(= 速度)として現れる** わけです。
 
 1 チャープの時間(サイクルタイムから見れば微小区間)では位相変化はほぼ一定とみなせ、
 **チャープ方向では単一周波数成分** として観測されます。これが §6.4 の
-$f_\text{Doppler}\cdot c\thinspace T_c^\text{period}$ 項の正体であり、第5章の Doppler FFT が
+$f_\text{Doppler}\cdot c\,T_c^\text{period}$ 項の正体であり、第5章の Doppler FFT が
 速度を取り出せる理由です。
 
 > **補足(複素 IQ との対応):** 上は実信号での説明で、係数が
 > $\sqrt{2}\sin(\phi+\pi/4)$ という実正弦波になります。実際のパイプラインは
 > **複素 IQ** を扱うため、チャープごとの係数は $e^{j\phi}$、すなわち
-> 単一の複素指数 $e^{\thinspace j\thinspace 2\pi f_\text{Doppler}\thinspace c\thinspace T_c^\text{period}}$ になり、
+> 単一の複素指数 $e^{\,j\,2\pi f_\text{Doppler}\,c\,T_c^\text{period}}$ になり、
 > ±周波数の対が出ない分だけよりクリーンです(§6.4 の式と一致)。
 
 ---
@@ -361,7 +361,7 @@ m_\text{doppler} = \mathrm{round}\!\Big(\frac{v}{\Delta v}\Big)
 > Doppler FFT のビン間隔 $1/(N_c T_c^\text{period}) \approx 130$ Hz/bin で量子化されます。
 > 読み戻し値が入力とわずかにずれるのは、この **ビン量子化** によるものです。
 > 実際に `radar_pipeline_cli` で上記のターゲットを置くと、Range-Doppler マップの
-> 対応するビン $(k_\text{range},\thinspace m_\text{doppler})$ にピークが立ちます。
+> 対応するビン $(k_\text{range},\,m_\text{doppler})$ にピークが立ちます。
 
 ---
 

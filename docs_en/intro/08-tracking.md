@@ -115,8 +115,8 @@ Q(\Delta t) = \sigma_a^2
 
 > **Outline of the derivation**: When an acceleration $a(t) \sim \mathcal{N}(0, \sigma_a^2)$
 > acts over $[0, \Delta t]$, the position error is
-> $\int_0^{\Delta t}(\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau$ and the velocity error is
-> $\int_0^{\Delta t} a(\tau)\thinspace d\tau$. Computing the variances and covariance of these two
+> $\int_0^{\Delta t}(\Delta t - \tau)\,a(\tau)\,d\tau$ and the velocity error is
+> $\int_0^{\Delta t} a(\tau)\,d\tau$. Computing the variances and covariance of these two
 > yields the structure above.
 
 The larger $\sigma_a$, the larger $Q$, and the more the filter **trusts the measurement**

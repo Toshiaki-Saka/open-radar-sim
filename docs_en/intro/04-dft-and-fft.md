@@ -175,7 +175,7 @@ $W^4 = -W^0$).
 > points $W^0 \ldots W^7$ are arranged at equal intervals, and diagonal points have their sign
 > reversed ($W^4 = -W^0$, etc.). This symmetry produces the $\times(-1)$ of the butterfly.
 
-Next we split $X(k) = \sum_{n} x(n)\thinspace W^{nk}$ into the **even indices $n = 2r$** and the **odd
+Next we split $X(k) = \sum_{n} x(n)\,W^{nk}$ into the **even indices $n = 2r$** and the **odd
 indices $n = 2r+1$**:
 
 ```math

@@ -173,11 +173,11 @@ why taking an FFT along each axis lets you **separate range, velocity, and angle
 
 ### 6.4.1 Why the FFT along the chirp axis reveals velocity
 
-In the equation above we put down the chirp-axis phase $f_\text{Doppler}\cdot c\thinspace T_c^\text{period}$ as
+In the equation above we put down the chirp-axis phase $f_\text{Doppler}\cdot c\,T_c^\text{period}$ as
 if handed from above, but here is how, tracing directly from the beat signal, this **"appears as a
 single frequency when you take an FFT along the chirp axis."**
 
-Write the beat signal of a single chirp with the range-derived frequency $S\thinspace \tfrac{2d}{c}$
+Write the beat signal of a single chirp with the range-derived frequency $S\,\tfrac{2d}{c}$
 ($S$: slope, $2d/c=\tau$) and phase $\phi$:
 
 ```math
@@ -216,18 +216,18 @@ Range-FFT coefficients is:
 \end{aligned}
 ```
 
-These lie on a **single sinusoid over the chirp index**, $\cos\phi+\sin\phi=\sqrt{2}\thinspace \sin\negthinspace \left(\phi+\tfrac{\pi}{4}\right)$.
+These lie on a **single sinusoid over the chirp index**, $\cos\phi+\sin\phi=\sqrt{2}\,\sin\!\left(\phi+\tfrac{\pi}{4}\right)$.
 In other words, **taking a Doppler FFT makes it appear as a single frequency peak (= velocity)**.
 
 Over the time of a single chirp (a tiny interval seen from the cycle time), the phase change can be
 regarded as nearly constant, and it is **observed as a single frequency component along the chirp
-axis**. This is the true nature of the $f_\text{Doppler}\cdot c\thinspace T_c^\text{period}$ term in §6.4, and the
+axis**. This is the true nature of the $f_\text{Doppler}\cdot c\,T_c^\text{period}$ term in §6.4, and the
 reason the Doppler FFT of Chapter 5 can extract velocity.
 
 > **Supplement (correspondence with complex IQ):** The above is an explanation with a real signal,
 > where the coefficient becomes a real sinusoid $\sqrt{2}\sin(\phi+\pi/4)$. Because the actual pipeline
 > handles **complex IQ**, the per-chirp coefficient becomes $e^{j\phi}$, i.e., a single complex
-> exponential $e^{\thinspace j\thinspace 2\pi f_\text{Doppler}\thinspace c\thinspace T_c^\text{period}}$, and it is cleaner precisely because
+> exponential $e^{\,j\,2\pi f_\text{Doppler}\,c\,T_c^\text{period}}$, and it is cleaner precisely because
 > no ± frequency pair appears (consistent with the equation in §6.4).
 
 ---
@@ -361,7 +361,7 @@ m_\text{doppler} = \mathrm{round}\!\Big(\frac{v}{\Delta v}\Big)
 > Doppler frequency in Doppler-FFT bin steps of $1/(N_c T_c^\text{period}) \approx 130$ Hz/bin. The
 > slight deviation of the read-back values from the inputs is due to this **bin quantization**. If you
 > actually place the above targets in `radar_pipeline_cli`, a peak appears at the corresponding bin
-> $(k_\text{range},\thinspace m_\text{doppler})$ of the Range-Doppler map.
+> $(k_\text{range},\,m_\text{doppler})$ of the Range-Doppler map.
 
 ---
 

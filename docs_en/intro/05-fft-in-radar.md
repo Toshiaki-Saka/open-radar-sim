@@ -148,7 +148,7 @@ Object 2 appears in the next period).
 
 > **How this is handled in FMCW (fast chirp)**: In an FMCW system like this repository's, the practical
 > upper limit on range is capped, before the PRI-derived $d_\text{max}$ above, by the **IF-Nyquist-derived
-> $R_\text{max}=f_s c/(4\thinspace \text{slope})$** from §5.2 (37.5 m in the default configuration). Both are
+> $R_\text{max}=f_s c/(4\,\text{slope})$** from §5.2 (37.5 m in the default configuration). Both are
 > manifestations of the same property: "exceed the unambiguous measurable range and it folds back."
 > Because the simulator places targets within $R_\text{max}$, it does not synthesize range wrap-around
 > (the same treatment as not synthesizing velocity wrap-around by default; see §5.3.1).
@@ -253,7 +253,7 @@ different chirp times and take the difference" method you asked about).
 > Implementation: `signal::dealias_velocity_dual_prf(v1, vmax1, v2, vmax2, v_search_max)`
 > (`include/radarcore/signal/doppler_ambiguity.hpp`). The test
 > `EndToEndTwoChirpPeriodsResolveFastTarget` in `tests/test_doppler_ambiguity.cpp` synthesizes two
-> waveforms with $T_c=60\thinspace \mu s$ and $48\thinspace \mu s$ using `FmcwSynthesizer` and verifies the path that
+> waveforms with $T_c=60\,\mu s$ and $48\,\mu s$ using `FmcwSynthesizer` and verifies the path that
 > recovers **25 m/s** from the folded velocities of both Range-Doppler maps.
 
 #### Method B: Range-rate consistency — the tracker resolves it across frames (this repository's default)

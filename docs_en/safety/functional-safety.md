@@ -253,7 +253,7 @@ side ≈ 0.85 m (until lane departure).
 Three rationale models (the margin secured under the premises):
 
 - **Longitudinal**: $\Delta v = a \cdot FTTI$ (velocity change accrued before intervention). For loss-of-function cases, $\Delta x = V \cdot FTTI$ (unbraked distance until transition to backup).
-- **Lateral**: $\Delta y = \tfrac{1}{2}\thinspace  a_y \cdot FTTI^2$ (lateral deviation at the moment of intervention), $v_{lat} = a_y \cdot FTTI$ (lateral-velocity build-up). Representative $a_y = 3\ \mathrm{m/s^2}$ (0.3g), grip ceiling ≈ 8 m/s².
+- **Lateral**: $\Delta y = \tfrac{1}{2}\, a_y \cdot FTTI^2$ (lateral deviation at the moment of intervention), $v_{lat} = a_y \cdot FTTI$ (lateral-velocity build-up). Representative $a_y = 3\ \mathrm{m/s^2}$ (0.3g), grip ceiling ≈ 8 m/s².
 - **Event-fixed**: pyrotechnic deployment window, heat-propagation time, etc. Independent of vehicle speed.
 
 #### Steering

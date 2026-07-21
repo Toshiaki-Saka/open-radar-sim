@@ -110,8 +110,8 @@ Q(\Delta t) = \sigma_a^2
 ```
 
 > **導出の概略**: 加速度 $a(t) \sim \mathcal{N}(0, \sigma_a^2)$ が $[0, \Delta t]$ に
-> 作用するとき、位置誤差は $\int_0^{\Delta t}(\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau$、
-> 速度誤差は $\int_0^{\Delta t} a(\tau)\thinspace d\tau$ であり、両者の分散・共分散を
+> 作用するとき、位置誤差は $\int_0^{\Delta t}(\Delta t - \tau)\,a(\tau)\,d\tau$、
+> 速度誤差は $\int_0^{\Delta t} a(\tau)\,d\tau$ であり、両者の分散・共分散を
 > 計算すると上記の構造が得られます。
 
 $\sigma_a$ を大きくするほど Q が大きくなり、フィルタは **観測を強く信頼**(速く反応)
