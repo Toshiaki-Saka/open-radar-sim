@@ -49,9 +49,9 @@ gives the following (CW = Continuous Wave, FM = Frequency Modulation).
 A single chirp is a **continuous wave whose frequency rises linearly** from a start frequency $f_0$ to
 $f_0 + B$ over the chirp time $T_c^\text{act}$. The slope (rate of change) is
 
-```math
+$$
 \mu = \frac{B}{T_c^\text{act}}\ \ [\text{Hz/s}]
-```
+$$
 
 ```
 frequency
@@ -73,15 +73,15 @@ f₀ /        /          /
 
 The instantaneous frequency at time $t$ is
 
-```math
-f(t) = f_0 + \mu\, t \quad (0 \le t \le T_c^\text{act})
-```
+$$
+f(t) = f_0 + \mu\thinspace  t \quad (0 \le t \le T_c^\text{act})
+$$
 
 Integrating this into a phase, the transmitted chirp becomes
 
-```math
-s_\text{tx}(t) = A\,\cos\!\left(2\pi f_0\, t + \pi \mu\, t^2\right)
-```
+$$
+s_\text{tx}(t) = A\thinspace \cos\negthinspace \left(2\pi f_0\thinspace  t + \pi \mu\thinspace  t^2\right)
+$$
 
 The $\pi\mu t^2$ term is the mathematical embodiment of "the frequency increasing linearly."
 
@@ -113,25 +113,25 @@ The echo returning from a target at range $R$ is a copy of the transmitted chirp
 > delay $\tau = 2d/c$, and (4) the phase difference $2\pi f\tau$ produced by the delay $\tau$. The
 > equation derivation below corresponds to these four figures.
 
-```math
-s_\text{rx}(t) = A'\,\cos\!\left(2\pi f_0 (t - \tau) + \pi \mu (t - \tau)^2\right)
-```
+$$
+s_\text{rx}(t) = A'\thinspace \cos\negthinspace \left(2\pi f_0 (t - \tau) + \pi \mu (t - \tau)^2\right)
+$$
 
 **Mixing** (multiplying) the transmitted and received signals and using a low-pass filter to remove the
 high-frequency components gives
 
-```math
-s_\text{beat}(t) = A''\,\cos\!\left(2\pi\, f_\text{beat}\, t + \phi_0\right)
-```
+$$
+s_\text{beat}(t) = A''\thinspace \cos\negthinspace \left(2\pi\thinspace  f_\text{beat}\thinspace  t + \phi_0\right)
+$$
 
 where the **beat frequency** is
 
-```math
-\boxed{\;
-f_\text{beat} \;=\; \underbrace{\frac{2\,\mu\, R}{c}}_{\text{range term}\ (=\mu\tau)} \;+\;
+$$
+\boxed{\thickspace 
+f_\text{beat} \thickspace =\thickspace  \underbrace{\frac{2\thinspace \mu\thinspace  R}{c}}_{\text{range term}\ (=\mu\tau)} \thickspace +\thickspace 
 \underbrace{\frac{2 v}{\lambda}}_{\text{Doppler term}}
-\;}
-```
+\thickspace }
+$$
 
 In other words, "the beat frequency of a single chirp is the sum of a **range term** ($\mu\tau = 2\mu R/c$)
 and a **Doppler term**." A single chirp can only give you this sum. To **separate range and velocity**,
@@ -147,18 +147,18 @@ Once multiple antennas and multiple chirps are aligned, the received IQ sample
 $\text{IQ}[rx][c][s]$ for a single point reflector (range $R$, velocity $v$, azimuth $\theta$,
 amplitude $A$) becomes the **product of the following three phases**.
 
-```math
-\boxed{\;
-\text{IQ}[rx][c][s] \;=\;
-A \cdot \exp\!\Big\{\,j\, 2\pi\,\big[\,
-  f_\text{beat} \cdot s\, T_s
-\;+\;
-  f_\text{Doppler} \cdot c\, T_c^\text{period}
-\;+\;
+$$
+\boxed{\thickspace 
+\text{IQ}[rx][c][s] \thickspace =\thickspace 
+A \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[\thinspace 
+  f_\text{beat} \cdot s\thinspace  T_s
+\thickspace +\thickspace 
+  f_\text{Doppler} \cdot c\thinspace  T_c^\text{period}
+\thickspace +\thickspace 
   \tfrac{d}{\lambda}\sin\theta \cdot rx
-\,\big]\,\Big\}
-\;}
-```
+\thinspace \big]\thinspace \Big\}
+\thickspace }
+$$
 
 - $f_\text{beat} = 2\mu R / c$ … the frequency along the sample axis (**range → beat frequency**)
 - $f_\text{Doppler} = 2 v / \lambda$ … the frequency along the chirp axis (**velocity → Doppler frequency**)
@@ -173,25 +173,25 @@ why taking an FFT along each axis lets you **separate range, velocity, and angle
 
 ### 6.4.1 Why the FFT along the chirp axis reveals velocity
 
-In the equation above we put down the chirp-axis phase $f_\text{Doppler}\cdot c\,T_c^\text{period}$ as
+In the equation above we put down the chirp-axis phase $f_\text{Doppler}\cdot c\thinspace T_c^\text{period}$ as
 if handed from above, but here is how, tracing directly from the beat signal, this **"appears as a
 single frequency when you take an FFT along the chirp axis."**
 
-Write the beat signal of a single chirp with the range-derived frequency $S\,\tfrac{2d}{c}$
+Write the beat signal of a single chirp with the range-derived frequency $S\thinspace \tfrac{2d}{c}$
 ($S$: slope, $2d/c=\tau$) and phase $\phi$:
 
-```math
-A\,\sin\!\left(2\pi S\,\tfrac{2d}{c}\,t + \phi\right)
-```
+$$
+A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right)
+$$
 
 When the target moves, $\phi$ **changes from chirp to chirp (along the chirp-index axis)**.
 Expanding with the angle-addition formula:
 
-```math
-A\,\sin\!\left(2\pi S\,\tfrac{2d}{c}\,t + \phi\right)
-= A\left[\,\sin\!\left(2\pi S\,\tfrac{2d}{c}\,t\right)\cos\phi
-\;+\; \cos\!\left(2\pi S\,\tfrac{2d}{c}\,t\right)\sin\phi\,\right]
-```
+$$
+A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right)
+= A\left[\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\cos\phi
+\thickspace +\thickspace  \cos\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\sin\phi\thinspace \right]
+$$
 
 Here, taking the **Range FFT (the sample = fast-time axis)** makes the $\sin/\cos(2\pi S\tfrac{2d}{c}t)$
 part the range bin (the peak of the power spectrum), which can be regarded as **constant across all
@@ -208,26 +208,26 @@ chirp-index axis this carries a frequency component**.
 For example, if the phase advances by 60° ($\pi/3$) per chirp, the real sum $\cos\phi+\sin\phi$ of the
 Range-FFT coefficients is:
 
-```math
+$$
 \begin{aligned}
-\phi=0:\quad & AB\,(\cos 0 + \sin 0) = AB  \cr 
-\phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\,AB  \cr 
-\phi=\tfrac{2\pi}{3}:\quad & AB\left(\cos\tfrac{2\pi}{3} + \sin\tfrac{2\pi}{3}\right) = 0.366\,AB
+\phi=0:\quad & AB\thinspace (\cos 0 + \sin 0) = AB  \cr 
+\phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\thinspace AB  \cr 
+\phi=\tfrac{2\pi}{3}:\quad & AB\left(\cos\tfrac{2\pi}{3} + \sin\tfrac{2\pi}{3}\right) = 0.366\thinspace AB
 \end{aligned}
-```
+$$
 
-These lie on a **single sinusoid over the chirp index**, $\cos\phi+\sin\phi=\sqrt{2}\,\sin\!\left(\phi+\tfrac{\pi}{4}\right)$.
+These lie on a **single sinusoid over the chirp index**, $\cos\phi+\sin\phi=\sqrt{2}\thinspace \sin\negthinspace \left(\phi+\tfrac{\pi}{4}\right)$.
 In other words, **taking a Doppler FFT makes it appear as a single frequency peak (= velocity)**.
 
 Over the time of a single chirp (a tiny interval seen from the cycle time), the phase change can be
 regarded as nearly constant, and it is **observed as a single frequency component along the chirp
-axis**. This is the true nature of the $f_\text{Doppler}\cdot c\,T_c^\text{period}$ term in §6.4, and the
+axis**. This is the true nature of the $f_\text{Doppler}\cdot c\thinspace T_c^\text{period}$ term in §6.4, and the
 reason the Doppler FFT of Chapter 5 can extract velocity.
 
 > **Supplement (correspondence with complex IQ):** The above is an explanation with a real signal,
 > where the coefficient becomes a real sinusoid $\sqrt{2}\sin(\phi+\pi/4)$. Because the actual pipeline
 > handles **complex IQ**, the per-chirp coefficient becomes $e^{j\phi}$, i.e., a single complex
-> exponential $e^{\,j\,2\pi f_\text{Doppler}\,c\,T_c^\text{period}}$, and it is cleaner precisely because
+> exponential $e^{\thinspace j\thinspace 2\pi f_\text{Doppler}\thinspace c\thinspace T_c^\text{period}}$, and it is cleaner precisely because
 > no ± frequency pair appears (consistent with the equation in §6.4).
 
 ---
@@ -236,12 +236,12 @@ reason the Doppler FFT of Chapter 5 can extract velocity.
 
 When multiple reflectors are present at once, you simply **sum the equation above over all reflectors**.
 
-```math
-\text{IQ}[rx][c][s] \;=\; \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\!\Big\{\,j\, 2\pi\,\big[
+$$
+\text{IQ}[rx][c][s] \thickspace =\thickspace  \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[
   f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx
-\big]\,\Big\}
-\;+\; n[rx][c][s]
-```
+\big]\thinspace \Big\}
+\thickspace +\thickspace  n[rx][c][s]
+$$
 
 Finally, adding **complex Gaussian noise** as $n[\cdot]$ produces an approximation of a real received
 signal wave.
@@ -320,20 +320,20 @@ $N_c=128$).
 
 **From bin number to physical quantity (reading off)**
 
-```math
-R \;=\; k_\text{range}\,\cdot\,\Delta R,
+$$
+R \thickspace =\thickspace  k_\text{range}\thinspace \cdot\thinspace \Delta R,
 \qquad
-\Delta R \;=\; \frac{f_s}{N_s}\cdot\frac{c}{2\mu}
-\;=\; \frac{R_\text{max}}{N_s/2}
-\;\approx\; 0.146\ \text{m/bin}
-```
+\Delta R \thickspace =\thickspace  \frac{f_s}{N_s}\cdot\frac{c}{2\mu}
+\thickspace =\thickspace  \frac{R_\text{max}}{N_s/2}
+\thickspace \approx\thickspace  0.146\ \text{m/bin}
+$$
 
-```math
-v \;=\; m_\text{doppler}\,\cdot\,\Delta v,
+$$
+v \thickspace =\thickspace  m_\text{doppler}\thinspace \cdot\thinspace \Delta v,
 \qquad
-\Delta v \;=\; \frac{\lambda}{2\,N_c\,T_c^\text{period}}
-\;\approx\; 0.252\ \text{m/s/bin}
-```
+\Delta v \thickspace =\thickspace  \frac{\lambda}{2\thinspace N_c\thinspace T_c^\text{period}}
+\thickspace \approx\thickspace  0.252\ \text{m/s/bin}
+$$
 
 - $k_\text{range}$ … the Range-FFT bin number ($0 \le k_\text{range} < N_s/2 = 256$, the positive-frequency side)
 - $m_\text{doppler}$ … the Doppler-FFT bin number. After `fftshift`, **the center is velocity 0**, and
@@ -343,11 +343,11 @@ v \;=\; m_\text{doppler}\,\cdot\,\Delta v,
 
 **From physical quantity to bin number (back-calculation)**
 
-```math
-k_\text{range} = \mathrm{round}\!\Big(\frac{R}{R_\text{max}}\cdot\frac{N_s}{2}\Big),
+$$
+k_\text{range} = \mathrm{round}\negthinspace \Big(\frac{R}{R_\text{max}}\cdot\frac{N_s}{2}\Big),
 \qquad
-m_\text{doppler} = \mathrm{round}\!\Big(\frac{v}{\Delta v}\Big)
-```
+m_\text{doppler} = \mathrm{round}\negthinspace \Big(\frac{v}{\Delta v}\Big)
+$$
 
 **Example**: The beat frequency, Doppler frequency, and peak location for several reflectors:
 
@@ -361,7 +361,7 @@ m_\text{doppler} = \mathrm{round}\!\Big(\frac{v}{\Delta v}\Big)
 > Doppler frequency in Doppler-FFT bin steps of $1/(N_c T_c^\text{period}) \approx 130$ Hz/bin. The
 > slight deviation of the read-back values from the inputs is due to this **bin quantization**. If you
 > actually place the above targets in `radar_pipeline_cli`, a peak appears at the corresponding bin
-> $(k_\text{range},\,m_\text{doppler})$ of the Range-Doppler map.
+> $(k_\text{range},\thinspace m_\text{doppler})$ of the Range-Doppler map.
 
 ---
 
@@ -395,9 +395,9 @@ In one transmit/receive, multiple pulses are sent and a **receive gate** is open
 Because the received power of a single reception is weak, it is **accumulated in a capacitor**, and AD
 conversion is performed only after all pulses have been transmitted and received.
 
-```math
+$$
 \Rightarrow \textbf{coherent integration}
-```
+$$
 
 Coherent integration means gaining SNR by summing multiple chirps (pulses) while preserving phase. In
 this repository's pipeline, this integration is implicitly handled by the **Doppler FFT** (a coherent
@@ -425,48 +425,48 @@ quick-reference table in §6.6** (the material's exercise settings, not this rep
 
 **1. Range resolution**
 
-```math
-\frac{c}{2\,BW} = 0.15\ [\text{m}]
-```
+$$
+\frac{c}{2\thinspace BW} = 0.15\ [\text{m}]
+$$
 
 **2. Range at which range aliasing occurs** (= maximum detection range derived from ADC/IF Nyquist)
 
-```math
+$$
 \text{range resolution} \times N = 0.15 \times 1024 = 153.6\ [\text{m}]
-```
+$$
 
 **3. Doppler sampling frequency**
 
-```math
+$$
 \frac{1}{\text{PRI}} = 20000\ [\text{Hz}]
-```
+$$
 
 **4. Measurable Doppler frequency**
 
-```math
+$$
 \Delta f = \frac{\text{Doppler sampling frequency}}{2} = 10000\ [\text{Hz}]
-```
+$$
 
 **5. Measurable Doppler velocity**
 
-```math
-\Delta f = -\frac{2\,\Delta v}{c}\,f_0
-\;\;\Rightarrow\;\;
-\Delta v = -\frac{c\,\Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
-```
+$$
+\Delta f = -\frac{2\thinspace \Delta v}{c}\thinspace f_0
+\thickspace \thickspace \Rightarrow\thickspace \thickspace 
+\Delta v = -\frac{c\thinspace \Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
+$$
 
 **6. Number of Doppler samples**
 
-```math
+$$
 \frac{\text{cycle time}}{\text{PRI}} = \frac{20\times10^{-3}}{50\times10^{-6}} = 400
-```
+$$
 
 **7. Doppler velocity resolution**
 
-```math
+$$
 \frac{\text{Doppler range}}{\text{number of Doppler samples}}
 = \frac{19.7 \times 2}{400} = 0.10\ [\text{m/s}] = 0.35\ [\text{km/h}]
-```
+$$
 
 > The reason "range resolution × N" gives the maximum detection range in Exercise 2 is that the IF
 > Nyquist limit set by the ADC sample rate takes effect before the PRI-derived limit (the same point as

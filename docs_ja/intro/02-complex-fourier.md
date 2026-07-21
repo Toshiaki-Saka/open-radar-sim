@@ -9,9 +9,9 @@
 
 第1章で得たフーリエ級数は、
 
-```math
-f(x) \;=\; \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\,a_n\cos(nx) + b_n\sin(nx)\,\Big]
-```
+$$
+f(x) \thickspace =\thickspace  \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(nx) + b_n\sin(nx)\thinspace \Big]
+$$
 
 でした。「$\cos$ と $\sin$ が別々に出てきて、係数も $a_n$ と $b_n$ の2系統ある」
 というのが地味に面倒です。次節以降、これを **複素指数関数 1 本** にまとめます。
@@ -40,33 +40,33 @@ f(x) \;=\; \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\,a_n\cos(nx) + b_n\sin(nx)\,
 
 両者は次式で行き来できます。
 
-```math
+$$
 x = r\cos\theta, \quad y = r\sin\theta,
 \qquad
 r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
-```
+$$
 
 ![点 A=(1,1) の直交座標と極座標(r=√2, θ=π/4)](assets/complex-plane-coordinates.png)
 
 > 図 2-1: 点 $A=(1,1)$ は、直交座標では $(1,1)$、極座標では
-> $(r,\theta)=(\sqrt{2},\,\pi/4)$ と表せる。
+> $(r,\theta)=(\sqrt{2},\thinspace \pi/4)$ と表せる。
 
 ### 座標の回転 — 回転行列
 
 直交座標で点 $(x,y)$ を原点まわりに角度 $\phi$ だけ回すと、新しい点は
 
-```math
+$$
 \begin{pmatrix} x'  \cr  y' \end{pmatrix}
 =
 \underbrace{\begin{pmatrix} \cos\phi & -\sin\phi  \cr  \sin\phi & \cos\phi \end{pmatrix}}_{\text{回転行列}}
 \begin{pmatrix} x  \cr  y \end{pmatrix}
-```
+$$
 
 と **行列の掛け算** で書けます。一方、極座標なら回転は偏角に足すだけ:
 
-```math
-(r,\ \theta) \;\longrightarrow\; (r,\ \theta + \phi)
-```
+$$
+(r,\ \theta) \thickspace \longrightarrow\thickspace  (r,\ \theta + \phi)
+$$
 
 - **直交座標形式のメリット**: 点と座標 $(x,y)$ が 1 対 1 に対応する
 - **極座標形式のメリット**: 回転が「偏角の足し算」で済み、計算が圧倒的に楽
@@ -80,9 +80,9 @@ r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
 これを **複素平面**(横軸=実軸、縦軸=虚軸)上の点 $(x,y)$ に対応させると、
 平面ベクトルがそのまま 1 個の数として扱えます。極座標を当てはめれば
 
-```math
-z = x + jy = r\cos\theta + j\,r\sin\theta = r\,(\cos\theta + j\sin\theta)
-```
+$$
+z = x + jy = r\cos\theta + j\thinspace r\sin\theta = r\thinspace (\cos\theta + j\sin\theta)
+$$
 
 と書けます。なお **共役複素数** $\bar z = x - jy$(虚部の符号を反転)は、
 $z\bar z = x^2 + y^2 = r^2$ となり、**ベクトルの長さ**を実数だけで取り出すのに使います。
@@ -93,9 +93,9 @@ $z\bar z = x^2 + y^2 = r^2$ となり、**ベクトルの長さ**を実数だけ
 $z_1 = r_1(\cos\theta_1 + j\sin\theta_1)$、$z_2 = r_2(\cos\theta_2 + j\sin\theta_2)$ なら、
 加法定理から
 
-```math
+$$
 z_1 z_2 = r_1 r_2\big(\cos(\theta_1+\theta_2) + j\sin(\theta_1+\theta_2)\big)
-```
+$$
 
 つまり「複素数を掛ける = 回転(偏角の足し算)+ 伸縮」。これはまさに上で見た
 極座標の回転そのものです。この「掛け算で回転」を最も簡潔に表したのが、
@@ -108,19 +108,19 @@ z_1 z_2 = r_1 r_2\big(\cos(\theta_1+\theta_2) + j\sin(\theta_1+\theta_2)\big)
 
 すべての出発点はこれです。
 
-```math
-\boxed{\; e^{j\theta} \;=\; \cos\theta + j\sin\theta \;}
-```
+$$
+\boxed{\thickspace  e^{j\theta} \thickspace =\thickspace  \cos\theta + j\sin\theta \thickspace }
+$$
 
 ここで $j$ は虚数単位($j^2 = -1$)。電気工学では電流 $i$ と区別するため
 $i$ ではなく $j$ を使う慣習で、本ドキュメントもそれに倣います。
 
 オイラーの公式から、$\cos$ と $\sin$ を逆に表すこともできます:
 
-```math
+$$
 \cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad
 \sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}
-```
+$$
 
 これを第1章のフーリエ級数に代入すれば、すべて $e^{j n x}$ の形にまとまるはず、
 というのが次節のアイデアです。
@@ -152,23 +152,23 @@ FMCW レーダーで「位相がチャープごとに進む」「アンテナご
 
 第1章の式にオイラーの公式を代入します。
 
-```math
+$$
 \begin{aligned}
 a_n\cos(nx) + b_n\sin(nx)
 &= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j}  \cr 
-&= \underbrace{\frac{a_n - j b_n}{2}}_{=:\,c_n}\, e^{jnx}
- + \underbrace{\frac{a_n + j b_n}{2}}_{=:\,c_{-n}}\, e^{-jnx}
+&= \underbrace{\frac{a_n - j b_n}{2}}_{=:\thinspace c_n}\thinspace  e^{jnx}
+ + \underbrace{\frac{a_n + j b_n}{2}}_{=:\thinspace c_{-n}}\thinspace  e^{-jnx}
 \end{aligned}
-```
+$$
 
 つまり係数 $a_n, b_n$ をひとつの複素係数 $c_n$ にまとめ、$n$ を **負の整数まで
 拡張** すれば、級数全体は次のように書き直せます。
 
-```math
-\boxed{\;
-f(x) \;=\; \sum_{n=-\infty}^{\infty} c_n\, e^{jnx}
-\;}
-```
+$$
+\boxed{\thickspace 
+f(x) \thickspace =\thickspace  \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{jnx}
+\thickspace }
+$$
 
 **$\cos$ と $\sin$ の 2 系統が、$e^{jnx}$ という 1 系統に統一されました**。
 
@@ -176,24 +176,24 @@ f(x) \;=\; \sum_{n=-\infty}^{\infty} c_n\, e^{jnx}
 
 直交性も複素数版になります。$e^{jnx}$ と $e^{jmx}$ の内積は
 
-```math
-\int_{-\pi}^{\pi} e^{jnx}\, \overline{e^{jmx}}\, dx
-= \int_{-\pi}^{\pi} e^{j(n-m)x}\, dx
+$$
+\int_{-\pi}^{\pi} e^{jnx}\thinspace  \overline{e^{jmx}}\thinspace  dx
+= \int_{-\pi}^{\pi} e^{j(n-m)x}\thinspace  dx
 =
 \begin{cases}
 2\pi & n = m  \cr 
 0   & n \neq m
 \end{cases}
-```
+$$
 
-($\overline{\,\cdot\,}$ は複素共役。$\overline{e^{jmx}} = e^{-jmx}$。)
+($\overline{\thinspace \cdot\thinspace }$ は複素共役。$\overline{e^{jmx}} = e^{-jmx}$。)
 両辺に $e^{-jmx}$ を掛けて積分すれば、係数 $c_m$ がそのまま取り出せます。
 
-```math
-\boxed{\;
-c_n \;=\; \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\, e^{-jnx}\, dx
-\;}
-```
+$$
+\boxed{\thickspace 
+c_n \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\thinspace  e^{-jnx}\thinspace  dx
+\thickspace }
+$$
 
 これが **複素フーリエ係数の公式**。第1章で 2 本あった式が 1 本にまとまりました。
 
@@ -201,11 +201,11 @@ c_n \;=\; \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\, e^{-jnx}\, dx
 
 周期を $2L$ とし、基本角周波数 $\omega_0 = \pi/L$ とすると
 
-```math
-f(x) = \sum_{n=-\infty}^{\infty} c_n\, e^{j n \omega_0 x},
+$$
+f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{j n \omega_0 x},
 \qquad
-c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\, e^{-j n \omega_0 x}\, dx
-```
+c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\thinspace  e^{-j n \omega_0 x}\thinspace  dx
+$$
 
 これが **複素フーリエ級数** の最終形です。
 
@@ -218,25 +218,25 @@ c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\, e^{-j n \omega_0 x}\, dx
 **のこぎり波** $f(t) = \dfrac{2}{T}t$($-\tfrac{T}{2}\le t\le \tfrac{T}{2}$)。
 部分積分で $c_n$ を計算すると(第2項は $\sin\pi n = 0$ で消える):
 
-```math
-c_n = \frac{1}{T}\int_{-T/2}^{T/2}\frac{2}{T}t\,e^{-j n \omega_0 t}\,dt
+$$
+c_n = \frac{1}{T}\int_{-T/2}^{T/2}\frac{2}{T}t\thinspace e^{-j n \omega_0 t}\thinspace dt
      = -\frac{1}{j\pi n}\cos\pi n
      = \frac{(-1)^{n+1}}{j\pi n}
-```
+$$
 
 $n$ と $-n$ の項を足し合わせ、$e^{j\alpha}-e^{-j\alpha} = 2j\sin\alpha$ を使うと、
 複素指数がきれいに正弦に戻ります:
 
-```math
+$$
 f(t) = \sum_{n=-\infty}^{\infty}\frac{(-1)^{n+1}}{j\pi n}e^{j n\omega_0 t}
-     = \sum_{n=1}^{\infty}\frac{2}{\pi n}(-1)^{n+1}\sin\!\left(\frac{2\pi n t}{T}\right)
-```
+     = \sum_{n=1}^{\infty}\frac{2}{\pi n}(-1)^{n+1}\sin\negthinspace \left(\frac{2\pi n t}{T}\right)
+$$
 
 これは §1.7.1 の結果と一致します。
 
-**矩形波** $f(t) = +1\,(0\le t\le \tfrac{T}{2}),\ -1\,(-\tfrac{T}{2}\le t\le 0)$。
+**矩形波** $f(t) = +1\thinspace (0\le t\le \tfrac{T}{2}),\ -1\thinspace (-\tfrac{T}{2}\le t\le 0)$。
 
-```math
+$$
 c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right)
      = -\frac{1}{j\pi n}\big(\cos\pi n - 1\big)
      =
@@ -244,14 +244,14 @@ c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e
 \dfrac{2}{j\pi n} & n\ \text{が奇数}  \cr 
 0 & n\ \text{が偶数}
 \end{cases}
-```
+$$
 
 同じく $\pm n$ をまとめると、奇数次だけが残る正弦級数になります:
 
-```math
+$$
 f(t) = \sum_{n=-\infty}^{\infty}\frac{2}{j\pi n}e^{j n\omega_0 t}
-     = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\sin\!\left(\frac{2\pi (2n-1) t}{T}\right)
-```
+     = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\sin\negthinspace \left(\frac{2\pi (2n-1) t}{T}\right)
+$$
 
 これは §1.7.2(および §1.6)の結果と一致します。**実数型でも複素型でも、
 得られる級数は同じ**——複素フーリエは「計算が簡潔になる別表現」であって、
@@ -264,15 +264,15 @@ f(t) = \sum_{n=-\infty}^{\infty}\frac{2}{j\pi n}e^{j n\omega_0 t}
 
 $f(x)$ が **実数値関数** のときは、$c_n$ に重要な対称性があります。
 
-```math
+$$
 c_{-n} = \overline{c_n}
-```
+$$
 
 (複素共役の関係)これは元の $a_n, b_n$ から $c_n$ を作った式
 
-```math
+$$
 c_n = \frac{a_n - j b_n}{2}, \qquad c_{-n} = \frac{a_n + j b_n}{2}
-```
+$$
 
 を見比べれば一目です。
 

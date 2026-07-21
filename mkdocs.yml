@@ -32,13 +32,7 @@ markdown_extensions:
       generic: true
   - pymdownx.highlight:
       anchor_linenums: true
-  - pymdownx.superfences:
-      # Render ```math fenced blocks as MathJax (same ```math syntax renders
-      # both on github.com file view and on this site).
-      custom_fences:
-        - name: math
-          class: arithmatex
-          format: !!python/name:pymdownx.arithmatex.fence_generic_format
+  - pymdownx.superfences
   - pymdownx.inlinehilite
   - tables
   - toc:

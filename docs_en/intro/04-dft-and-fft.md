@@ -10,9 +10,9 @@
 
 The Fourier transform of Chapter 3 was a **continuous integral**,
 
-```math
-F(\omega) = \int_{-\infty}^{\infty} f(t)\, e^{-j\omega t}\, dt
-```
+$$
+F(\omega) = \int_{-\infty}^{\infty} f(t)\thinspace  e^{-j\omega t}\thinspace  dt
+$$
 
 But what a computer can handle is:
 
@@ -28,29 +28,29 @@ interval**.
 
 For a complex sample sequence $x[n]$ of length $N$ (in time, $n = 0,\ldots,N-1$),
 
-```math
-\boxed{\;
-X[k] \;=\; \sum_{n=0}^{N-1} x[n]\, e^{-j 2\pi k n / N}
+$$
+\boxed{\thickspace 
+X[k] \thickspace =\thickspace  \sum_{n=0}^{N-1} x[n]\thinspace  e^{-j 2\pi k n / N}
 \quad (k = 0, 1, \ldots, N-1)
-\;}
-```
+\thickspace }
+$$
 
 This is the **Discrete Fourier Transform (DFT)**. $X[k]$ is also a complex sequence of length
 $N$, expressing the amplitude and phase of the $k$-th **frequency bin**.
 
 The inverse transform is
 
-```math
-x[n] \;=\; \frac{1}{N}\sum_{k=0}^{N-1} X[k]\, e^{+j 2\pi k n / N}
-```
+$$
+x[n] \thickspace =\thickspace  \frac{1}{N}\sum_{k=0}^{N-1} X[k]\thinspace  e^{+j 2\pi k n / N}
+$$
 
 ### The Twiddle Factor
 
 Setting $W_N := e^{-j 2\pi / N}$, the DFT can be written as
 
-```math
-X[k] = \sum_{n=0}^{N-1} x[n]\, W_N^{kn}
-```
+$$
+X[k] = \sum_{n=0}^{N-1} x[n]\thinspace  W_N^{kn}
+$$
 
 $W_N$ is a **complex number that returns to $1$ when raised to the $N$-th power (an $N$-th root of
 unity)**, and is called the **twiddle factor**.
@@ -97,9 +97,9 @@ sinc shape."
 To suppress the leakage, we multiply the input by a **window function** $w[n]$ that **falls
 smoothly to 0 at both ends**.
 
-```math
-y[n] = x[n]\, w[n]
-```
+$$
+y[n] = x[n]\thinspace  w[n]
+$$
 
 Representative windows:
 
@@ -175,13 +175,13 @@ $W^4 = -W^0$).
 > points $W^0 \ldots W^7$ are arranged at equal intervals, and diagonal points have their sign
 > reversed ($W^4 = -W^0$, etc.). This symmetry produces the $\times(-1)$ of the butterfly.
 
-Next we split $X(k) = \sum_{n} x(n)\,W^{nk}$ into the **even indices $n = 2r$** and the **odd
+Next we split $X(k) = \sum_{n} x(n)\thinspace W^{nk}$ into the **even indices $n = 2r$** and the **odd
 indices $n = 2r+1$**:
 
-```math
-X(k) = \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\, W^{2rk}}_{N/2\text{-point DFT of the even points}}
-      \;+\; W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\, W^{2rk}}_{N/2\text{-point DFT of the odd points}}
-```
+$$
+X(k) = \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the even points}}
+      \thickspace +\thickspace  W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the odd points}}
+$$
 
 In other words, **$N$-point DFT = ($N/2$-point DFT of the even points) $+\ W^k \times$ ($N/2$-point
 DFT of the odd points)**. Using the sign reversal above, the front-half output $X(k)$ and the

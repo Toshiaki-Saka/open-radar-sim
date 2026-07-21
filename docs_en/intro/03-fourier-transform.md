@@ -20,11 +20,11 @@ signals as well**. This is the idea of the Fourier transform.
 
 Let us restate the complex Fourier series from Chapter 2.
 
-```math
-f(x) = \sum_{n=-\infty}^{\infty} c_n\, e^{j n \omega_0 x},
+$$
+f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{j n \omega_0 x},
 \qquad
-c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\, e^{-j n \omega_0 x}\, dx
-```
+c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\thinspace  e^{-j n \omega_0 x}\thinspace  dx
+$$
 
 Here $\omega_0 = \pi/L$ is the **spacing between adjacent frequency components**. As $L$ grows,
 $\omega_0$ becomes smaller, and the frequency components become gradually **denser**.
@@ -36,18 +36,18 @@ turns into a **continuous variable $\omega$**. The sum is replaced by an integra
 
 Since $\omega_0 = \pi/L$, if we set $\Delta\omega := \omega_0$, then
 
-```math
-f(x) = \sum_{n=-\infty}^{\infty} \underbrace{\frac{1}{2L}\int_{-L}^{L} f(\xi)\, e^{-j n \omega_0 \xi}\, d\xi}_{c_n}\, e^{j n \omega_0 x}
-     = \sum_{n=-\infty}^{\infty} \frac{\Delta\omega}{2\pi}\left[\int_{-L}^{L} f(\xi)\, e^{-j n \omega_0 \xi}\, d\xi\right] e^{j n \omega_0 x}
-```
+$$
+f(x) = \sum_{n=-\infty}^{\infty} \underbrace{\frac{1}{2L}\int_{-L}^{L} f(\xi)\thinspace  e^{-j n \omega_0 \xi}\thinspace  d\xi}_{c_n}\thinspace  e^{j n \omega_0 x}
+     = \sum_{n=-\infty}^{\infty} \frac{\Delta\omega}{2\pi}\left[\int_{-L}^{L} f(\xi)\thinspace  e^{-j n \omega_0 \xi}\thinspace  d\xi\right] e^{j n \omega_0 x}
+$$
 
 As $L \to \infty$, we have $\Delta\omega \to 0$ and $n\omega_0 \to \omega$, and the sum becomes an
 integral over $\omega$:
 
-```math
-f(x) \;\to\; \frac{1}{2\pi}\int_{-\infty}^{\infty}
-\underbrace{\left[\int_{-\infty}^{\infty} f(\xi)\, e^{-j \omega \xi}\, d\xi\right]}_{=: F(\omega)} e^{j\omega x}\, d\omega
-```
+$$
+f(x) \thickspace \to\thickspace  \frac{1}{2\pi}\int_{-\infty}^{\infty}
+\underbrace{\left[\int_{-\infty}^{\infty} f(\xi)\thinspace  e^{-j \omega \xi}\thinspace  d\xi\right]}_{=: F(\omega)} e^{j\omega x}\thinspace  d\omega
+$$
 
 The quantity enclosed in the inner square brackets is called the **Fourier transform
 $F(\omega)$**.
@@ -73,14 +73,14 @@ the discrete points pack together into a continuous variable $\omega$.
 **② The $\sum$ (discrete sum) transforms into a $\int$ (continuous integral) — it is really a Riemann sum**
 
 Since we can write $\dfrac{1}{T} = \dfrac{\Delta\omega}{2\pi}$, the series sum has the form
-$\sum_n g(\omega_n)\,\Delta\omega$. This is exactly a **Riemann sum that adds up strips of width
+$\sum_n g(\omega_n)\thinspace \Delta\omega$. This is exactly a **Riemann sum that adds up strips of width
 $\Delta\omega$**, and in the limit $\Delta\omega \to 0$ it becomes an integral.
 
-```math
-\sum_{n=-\infty}^{\infty} g(\omega_n)\,\Delta\omega
-\;\xrightarrow{\;\Delta\omega \to 0\;}\;
-\int_{-\infty}^{\infty} g(\omega)\,d\omega
-```
+$$
+\sum_{n=-\infty}^{\infty} g(\omega_n)\thinspace \Delta\omega
+\thickspace \xrightarrow{\thickspace \Delta\omega \to 0\thickspace }\thickspace 
+\int_{-\infty}^{\infty} g(\omega)\thinspace d\omega
+$$
 
 ![The discrete sum (sum of strips) becomes a continuous integral in the limit](assets/ft-limit-riemann-sum.png)
 
@@ -101,11 +101,11 @@ also automatically widens to the whole real line $(-\infty,\infty)$.
 > becomes a non-periodic single pulse. The integration window $[-T/2,T/2]$ is also extended to
 > $(-\infty,\infty)$.
 
-```math
-\int_{-T/2}^{T/2} f(\tau)\,e^{-j\omega\tau}\,d\tau
-\;\xrightarrow{\;T \to \infty\;}\;
-\int_{-\infty}^{\infty} f(\tau)\,e^{-j\omega\tau}\,d\tau \;=\; F(\omega)
-```
+$$
+\int_{-T/2}^{T/2} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau
+\thickspace \xrightarrow{\thickspace T \to \infty\thickspace }\thickspace 
+\int_{-\infty}^{\infty} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau \thickspace =\thickspace  F(\omega)
+$$
 
 > **Summary**: "$T \to \infty$" is the **limiting operation that does these three things at
 > once**: ① the discrete frequency points become continuous, ② the sum transforms into an
@@ -116,19 +116,19 @@ also automatically widens to the whole real line $(-\infty,\infty)$.
 
 ## 3.3 Definition of the Fourier Transform
 
-```math
-\boxed{\;
-F(\omega) \;=\; \int_{-\infty}^{\infty} f(t)\, e^{-j\omega t}\, dt
-\;}
+$$
+\boxed{\thickspace 
+F(\omega) \thickspace =\thickspace  \int_{-\infty}^{\infty} f(t)\thinspace  e^{-j\omega t}\thinspace  dt
+\thickspace }
 \quad\text{(Fourier transform)}
-```
+$$
 
-```math
-\boxed{\;
-f(t) \;=\; \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\, e^{j\omega t}\, d\omega
-\;}
+$$
+\boxed{\thickspace 
+f(t) \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\thinspace  e^{j\omega t}\thinspace  d\omega
+\thickspace }
 \quad\text{(inverse Fourier transform)}
-```
+$$
 
 (We have changed the variable from $x$ to $t$ with time in mind, since radar usually deals with
 time signals.)
@@ -137,11 +137,11 @@ Here $\omega$ is the **angular frequency** [rad/s]. It is related to ordinary fr
 by $\omega = 2\pi f$, and the definition taking $f$ as the variable (the symmetric form) is also
 often used.
 
-```math
-F(f) = \int_{-\infty}^{\infty} g(t)\, e^{-j 2\pi f t}\, dt,
+$$
+F(f) = \int_{-\infty}^{\infty} g(t)\thinspace  e^{-j 2\pi f t}\thinspace  dt,
 \qquad
-g(t) = \int_{-\infty}^{\infty} F(f)\, e^{+j 2\pi f t}\, df
-```
+g(t) = \int_{-\infty}^{\infty} F(f)\thinspace  e^{+j 2\pi f t}\thinspace  df
+$$
 
 This document mainly uses the angular-frequency version, supplying factors of $2\pi$ as needed.
 
@@ -169,9 +169,9 @@ peak of this $|F(\omega)|$ (Chapter 5).
 The Fourier transform of $f(t) = \cos(\omega_0 t)$ becomes **two delta functions** standing at
 $\omega = \pm\omega_0$.
 
-```math
+$$
 \mathcal{F}\{\cos(\omega_0 t)\} = \pi\big[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)\big]
-```
+$$
 
 ```
 time domain               frequency domain
@@ -190,10 +190,10 @@ implicitly using this fact.
 If $f(t)$ is a rectangular pulse of width $T$ ($1$ for $-T/2 \le t \le T/2$, and $0$ otherwise),
 then
 
-```math
-F(\omega) \;=\; T \cdot \mathrm{sinc}\!\left(\frac{\omega T}{2\pi}\right),
+$$
+F(\omega) \thickspace =\thickspace  T \cdot \mathrm{sinc}\negthinspace \left(\frac{\omega T}{2\pi}\right),
 \qquad \mathrm{sinc}(x) := \frac{\sin(\pi x)}{\pi x}
-```
+$$
 
 ```
 time domain        frequency domain
@@ -225,9 +225,9 @@ Let us establish four properties that come up frequently in radar signal process
 
 ### Linearity
 
-```math
+$$
 \mathcal{F}\{a f(t) + b g(t)\} = a F(\omega) + b G(\omega)
-```
+$$
 
 A signal in which multiple reflections are mixed becomes the sum of the spectra of the individual
 reflections. This is the principle that justifies the FMCW IQ synthesis of Chapter 6—"summing all
@@ -235,9 +235,9 @@ the reflections together."
 
 ### Time Shift
 
-```math
-\mathcal{F}\{f(t - t_0)\} = e^{-j\omega t_0}\, F(\omega)
-```
+$$
+\mathcal{F}\{f(t - t_0)\} = e^{-j\omega t_0}\thinspace  F(\omega)
+$$
 
 A time delay corresponds to **only the phase changing in the frequency domain**. In FMCW, the
 mechanism by which the round-trip delay to the target $\tau = 2R/c$ appears as a beat frequency
@@ -245,18 +245,18 @@ $f_\text{beat}$ after dechirping ultimately comes down to this (Chapter 6).
 
 ### Frequency Shift
 
-```math
-\mathcal{F}\{e^{j\omega_0 t}\, f(t)\} = F(\omega - \omega_0)
-```
+$$
+\mathcal{F}\{e^{j\omega_0 t}\thinspace  f(t)\} = F(\omega - \omega_0)
+$$
 
 Multiplying a time signal by a complex exponential translates the entire spectrum. This is the
 mathematical substance of **shifting frequency by mixing (multiplication)**.
 
 ### Differentiation
 
-```math
-\mathcal{F}\!\left\{\frac{df}{dt}\right\} = j\omega\, F(\omega)
-```
+$$
+\mathcal{F}\negthinspace \left\{\frac{df}{dt}\right\} = j\omega\thinspace  F(\omega)
+$$
 
 Time differentiation becomes **multiplication by $j\omega$** in the frequency domain. It is thanks
 to this property that a differential equation turns into "just an algebraic equation" in the

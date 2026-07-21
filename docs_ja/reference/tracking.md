@@ -123,28 +123,28 @@ M-of-N ウィンドウ超過の判定に使います:
 ### 3.1 モデルの定義
 
 **状態ベクトル**:
-```math
+$$
 \mathbf{x} = \begin{bmatrix} x  \cr  y  \cr  v_x  \cr  v_y \end{bmatrix}
-```
+$$
 
 **観測ベクトル**:
-```math
+$$
 \mathbf{z} = \begin{bmatrix} x_\text{obs}  \cr  y_\text{obs} \end{bmatrix}
-```
+$$
 
 **状態方程式**:
-```math
-\mathbf{x}_{k+1} = F(\Delta t)\,\mathbf{x}_k + \mathbf{w}_k, \quad \mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q(\Delta t))
-```
+$$
+\mathbf{x}_{k+1} = F(\Delta t)\thinspace \mathbf{x}_k + \mathbf{w}_k, \quad \mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q(\Delta t))
+$$
 
 **観測方程式**:
-```math
-\mathbf{z}_k = H\,\mathbf{x}_k + \mathbf{v}_k, \quad \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
-```
+$$
+\mathbf{z}_k = H\thinspace \mathbf{x}_k + \mathbf{v}_k, \quad \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
+$$
 
 ### 3.2 `transition(dt)` — 状態遷移行列 $F$
 
-```math
+$$
 F(\Delta t) =
 \begin{bmatrix}
 1 & 0 & \Delta t & 0  \cr 
@@ -152,7 +152,7 @@ F(\Delta t) =
 0 & 0 & 1 & 0  \cr 
 0 & 0 & 0 & 1
 \end{bmatrix}
-```
+$$
 
 等速度モデルの積分を行列化したもの。$x \leftarrow x + v_x \Delta t$、
 $v_x \leftarrow v_x$ という関係が $(1,3)$ 要素と $(3,3)$ 要素に表れています。
@@ -170,7 +170,7 @@ F(1, 3) = dt;
 「等速度モデルで説明できない加速・減速・旋回」を表す。
 軸ごとに独立な白色加速度ノイズ $\sigma_a$ [m/s²] を仮定すると、
 
-```math
+$$
 Q(\Delta t) = \sigma_a^2
 \begin{bmatrix}
 \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt]
@@ -178,23 +178,23 @@ Q(\Delta t) = \sigma_a^2
 \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt]
 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2
 \end{bmatrix}
-```
+$$
 
 **導出**: 連続時間加速度 $a(\tau) \sim \mathcal{N}(0, \sigma_a^2)$ が
 $[0, \Delta t]$ に作用したとき、位置と速度の変化は
 
-```math
-\delta x = \int_0^{\Delta t} (\Delta t - \tau)\,a(\tau)\,d\tau, \quad
-\delta v = \int_0^{\Delta t} a(\tau)\,d\tau
-```
+$$
+\delta x = \int_0^{\Delta t} (\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau, \quad
+\delta v = \int_0^{\Delta t} a(\tau)\thinspace d\tau
+$$
 
 これらの分散・共分散を計算すると:
 
-```math
+$$
 \mathrm{Var}[\delta x] = \sigma_a^2 \frac{\Delta t^4}{4}, \quad
 \mathrm{Var}[\delta v] = \sigma_a^2 \Delta t^2, \quad
 \mathrm{Cov}[\delta x, \delta v] = \sigma_a^2 \frac{\Delta t^3}{2}
-```
+$$
 
 $x$ 軸と $y$ 軸が独立なのでブロック対角構造になります。
 
@@ -209,10 +209,10 @@ Q(0,2) = Q(2,0) = Q(1,3) = Q(3,1) = sa2 * dt3 / 2.0;
 
 ### 3.4 観測行列 $H$ と観測ノイズ $R$
 
-```math
+$$
 H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}, \quad
 R = \sigma_r^2 I_2
-```
+$$
 
 $H$ は状態から $(x, y)$ だけを取り出す射影行列です。
 関数として定義はされず、`kalman.cpp` 内の無名名前空間に `H_matrix()` として
@@ -222,18 +222,18 @@ $H$ は状態から $(x, y)$ だけを取り出す射影行列です。
 
 最初の観測 $\mathbf{z} = (x_0, y_0)^\top$ から Track を生成します。
 
-```math
+$$
 \hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}
-```
+$$
 
-```math
+$$
 P_0 = \begin{bmatrix}
 \sigma_r^2 & 0 & 0 & 0  \cr 
 0 & \sigma_r^2 & 0 & 0  \cr 
 0 & 0 & 100 & 0  \cr 
 0 & 0 & 0 & 100
 \end{bmatrix}
-```
+$$
 
 速度の初期不確かさを $100\ [\text{m/s}]^2$（標準偏差 10 m/s）にする理由:
 1 フレームの観測だけでは速度がわからないため、意図的に大きな値を設定します。
@@ -251,13 +251,13 @@ t.misses = 0;
 
 ### 3.6 `predict(t, dt)` — 予測ステップ
 
-```math
-\hat{\mathbf{x}}_{k|k-1} = F(\Delta t)\,\hat{\mathbf{x}}_{k-1|k-1}
-```
+$$
+\hat{\mathbf{x}}_{k|k-1} = F(\Delta t)\thinspace \hat{\mathbf{x}}_{k-1|k-1}
+$$
 
-```math
-P_{k|k-1} = F(\Delta t)\,P_{k-1|k-1}\,F(\Delta t)^\top + Q(\Delta t)
-```
+$$
+P_{k|k-1} = F(\Delta t)\thinspace P_{k-1|k-1}\thinspace F(\Delta t)^\top + Q(\Delta t)
+$$
 
 `dt <= 0` の場合は何もしません（初回フレームで `last_time` が未設定の場合の
 保護）。
@@ -273,9 +273,9 @@ t.P = F * t.P * F.transpose() + Q;
 
 ### 3.7 `innovation_covariance(t)` — イノベーション共分散 $S$
 
-```math
-S = H\,P_{k|k-1}\,H^\top + R
-```
+$$
+S = H\thinspace P_{k|k-1}\thinspace H^\top + R
+$$
 
 $S$ は $2 \times 2$ 行列で、予測誤差楕円の「観測空間への投影」に
 観測ノイズを加えたものです。`mahalanobis_sq` と `update` の両方で使います。
@@ -283,10 +283,10 @@ $S$ は $2 \times 2$ 行列で、予測誤差楕円の「観測空間への投�
 
 ### 3.8 `mahalanobis_sq(t, z)` — マハラノビス距離の 2 乗
 
-```math
+$$
 d^2 = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
-\mathbf{y} = \mathbf{z} - H\,\hat{\mathbf{x}}_{k|k-1}
-```
+\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
+$$
 
 **実装上の注意**: $S^{-1}$ の直接計算ではなく、
 `S.ldlt().solve(y)` を使って $S^{-1}\mathbf{y}$ を数値的に安定して求めます
@@ -294,28 +294,28 @@ d^2 = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
 
 ### 3.9 `update(t, z, now)` — 更新ステップ
 
-```math
-\mathbf{y} = \mathbf{z} - H\,\hat{\mathbf{x}}_{k|k-1}
+$$
+\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
 \quad (\text{イノベーション})
-```
+$$
 
-```math
-S = H\,P_{k|k-1}\,H^\top + R
+$$
+S = H\thinspace P_{k|k-1}\thinspace H^\top + R
 \quad (\text{イノベーション共分散})
-```
+$$
 
-```math
-K = P_{k|k-1}\,H^\top\,S^{-1}
+$$
+K = P_{k|k-1}\thinspace H^\top\thinspace S^{-1}
 \quad (\text{カルマンゲイン, } 4 \times 2)
-```
+$$
 
-```math
-\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K\,\mathbf{y}
-```
+$$
+\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K\thinspace \mathbf{y}
+$$
 
-```math
-P_{k|k} = (I_4 - K H)\,P_{k|k-1}
-```
+$$
+P_{k|k} = (I_4 - K H)\thinspace P_{k|k-1}
+$$
 
 副作用として `t.last_update_time_s = now`, `++t.hits`, `t.misses = 0`
 を実行します。
@@ -348,10 +348,10 @@ std::vector<int> hungarian_assign(
 
 $m$ 本のトラック(行)と $n$ 個の検出(列)について、総コスト最小の 1 対 1 対応を求めます:
 
-```math
-\pi^* = \arg\min_{\pi} \sum_{i=1}^{m} C_{i,\pi(i)}
+$$
+\pi^{\ast} = \arg\min_{\pi} \sum_{i=1}^{m} C_{i,\pi(i)}
 \quad \text{s.t. } \pi \text{ は単射}
-```
+$$
 
 - $m < n$ のとき: 全トラックが割り当てられる($n - m$ 個の検出が余る)
 - $m > n$ のとき: 最大 $n$ 本のトラックが割り当てられ、$m - n$ 本が `-1`
@@ -459,14 +459,14 @@ CFAR 検出の距離精度 (距離分解能の半分程度) に合わせるの�
 
 M-of-N 確定規則のパラメータ。
 
-```math
-\text{Tentative} \to \text{Confirmed} \;\Leftrightarrow\; \text{hits} \ge M
-```
+$$
+\text{Tentative} \to \text{Confirmed} \thickspace \Leftrightarrow\thickspace  \text{hits} \ge M
+$$
 
-```math
-\text{Tentative} \to \text{Deleted} \;\Leftrightarrow\;
-\text{frames\_alive} \ge N \;\land\; \text{hits} < M
-```
+$$
+\text{Tentative} \to \text{Deleted} \thickspace \Leftrightarrow\thickspace 
+\text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+$$
 
 | $M$ | $N$ | 意味 |
 |-----|-----|------|

@@ -48,9 +48,9 @@
 1 本のチャープは、開始周波数 $f_0$ から $f_0 + B$ まで、チャープ時間 $T_c^\text{act}$
 の間に **直線的に周波数を上げる連続波** です。スロープ(変化率)は
 
-```math
+$$
 \mu = \frac{B}{T_c^\text{act}}\ \ [\text{Hz/s}]
-```
+$$
 
 ```
 周波数
@@ -72,15 +72,15 @@ f₀ /        /          /
 
 時間 $t$ における瞬時周波数は
 
-```math
-f(t) = f_0 + \mu\, t \quad (0 \le t \le T_c^\text{act})
-```
+$$
+f(t) = f_0 + \mu\thinspace  t \quad (0 \le t \le T_c^\text{act})
+$$
 
 これを位相に積分すると、送信チャープは
 
-```math
-s_\text{tx}(t) = A\,\cos\!\left(2\pi f_0\, t + \pi \mu\, t^2\right)
-```
+$$
+s_\text{tx}(t) = A\thinspace \cos\negthinspace \left(2\pi f_0\thinspace  t + \pi \mu\thinspace  t^2\right)
+$$
 
 になります。$\pi\mu t^2$ の項が「直線的に周波数が増えていく」ことの数学的な
 実体です。
@@ -112,25 +112,25 @@ s_\text{tx}(t) = A\,\cos\!\left(2\pi f_0\, t + \pi \mu\, t^2\right)
 > (3) 電波の往復伝搬と遅延 $\tau = 2d/c$、(4) 遅延 $\tau$ が生む位相差 $2\pi f\tau$。
 > 以下の式展開はこの 4 つの図に対応しています。
 
-```math
-s_\text{rx}(t) = A'\,\cos\!\left(2\pi f_0 (t - \tau) + \pi \mu (t - \tau)^2\right)
-```
+$$
+s_\text{rx}(t) = A'\thinspace \cos\negthinspace \left(2\pi f_0 (t - \tau) + \pi \mu (t - \tau)^2\right)
+$$
 
 送信信号と受信信号を **ミキシング**(乗算)し、ローパスフィルタで高周波成分を
 落とすと、
 
-```math
-s_\text{beat}(t) = A''\,\cos\!\left(2\pi\, f_\text{beat}\, t + \phi_0\right)
-```
+$$
+s_\text{beat}(t) = A''\thinspace \cos\negthinspace \left(2\pi\thinspace  f_\text{beat}\thinspace  t + \phi_0\right)
+$$
 
 ここで **ビート周波数** は
 
-```math
-\boxed{\;
-f_\text{beat} \;=\; \underbrace{\frac{2\,\mu\, R}{c}}_{\text{距離項}\ (=\mu\tau)} \;+\;
+$$
+\boxed{\thickspace 
+f_\text{beat} \thickspace =\thickspace  \underbrace{\frac{2\thinspace \mu\thinspace  R}{c}}_{\text{距離項}\ (=\mu\tau)} \thickspace +\thickspace 
 \underbrace{\frac{2 v}{\lambda}}_{\text{ドップラー項}}
-\;}
-```
+\thickspace }
+$$
 
 つまり「1 本のチャープのビート周波数は **距離項**($\mu\tau = 2\mu R/c$)と
 **ドップラー項** の和」になります。1 本の
@@ -147,18 +147,18 @@ f_\text{beat} \;=\; \underbrace{\frac{2\,\mu\, R}{c}}_{\text{距離項}\ (=\mu\t
 方位角 $\theta$、振幅 $A$)に対する受信 IQ サンプル $\text{IQ}[rx][c][s]$ は
 次の **3 つの位相の積** になります。
 
-```math
-\boxed{\;
-\text{IQ}[rx][c][s] \;=\;
-A \cdot \exp\!\Big\{\,j\, 2\pi\,\big[\,
-  f_\text{beat} \cdot s\, T_s
-\;+\;
-  f_\text{Doppler} \cdot c\, T_c^\text{period}
-\;+\;
+$$
+\boxed{\thickspace 
+\text{IQ}[rx][c][s] \thickspace =\thickspace 
+A \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[\thinspace 
+  f_\text{beat} \cdot s\thinspace  T_s
+\thickspace +\thickspace 
+  f_\text{Doppler} \cdot c\thinspace  T_c^\text{period}
+\thickspace +\thickspace 
   \tfrac{d}{\lambda}\sin\theta \cdot rx
-\,\big]\,\Big\}
-\;}
-```
+\thinspace \big]\thinspace \Big\}
+\thickspace }
+$$
 
 - $f_\text{beat} = 2\mu R / c$ … サンプル方向の周波数(**距離 → ビート周波数**)
 - $f_\text{Doppler} = 2 v / \lambda$ … チャープ方向の周波数(**速度 → ドップラー周波数**)
@@ -173,25 +173,25 @@ FFT を打つと、距離・速度・角度を **別々のピークとして分�
 
 ### 6.4.1 なぜチャープ方向の FFT で速度が分かるのか
 
-上の式ではチャープ方向の位相 $f_\text{Doppler}\cdot c\,T_c^\text{period}$ を天下り的に
+上の式ではチャープ方向の位相 $f_\text{Doppler}\cdot c\thinspace T_c^\text{period}$ を天下り的に
 置きましたが、これが **「チャープ方向に FFT を打つと単一周波数として現れる」**
 ことを、ビート信号から直接たどると次のようになります。
 
-1 本のチャープのビート信号を、距離由来の周波数 $S\,\tfrac{2d}{c}$
+1 本のチャープのビート信号を、距離由来の周波数 $S\thinspace \tfrac{2d}{c}$
 ($S$: スロープ、$2d/c=\tau$)と位相 $\phi$ で書きます:
 
-```math
-A\,\sin\!\left(2\pi S\,\tfrac{2d}{c}\,t + \phi\right)
-```
+$$
+A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right)
+$$
 
 目標が動くと、$\phi$ は **チャープごとに(チャープインデックス方向に)変化** します。
 加法定理で展開すると:
 
-```math
-A\,\sin\!\left(2\pi S\,\tfrac{2d}{c}\,t + \phi\right)
-= A\left[\,\sin\!\left(2\pi S\,\tfrac{2d}{c}\,t\right)\cos\phi
-\;+\; \cos\!\left(2\pi S\,\tfrac{2d}{c}\,t\right)\sin\phi\,\right]
-```
+$$
+A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right)
+= A\left[\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\cos\phi
+\thickspace +\thickspace  \cos\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\sin\phi\thinspace \right]
+$$
 
 ここで **Range FFT(サンプル=高速時間方向)** を打つと、$\sin/\cos(2\pi S\tfrac{2d}{c}t)$
 の部分が距離ビン(パワースペクトルのピーク)になり、**全チャープで一定** とみなせます。
@@ -207,27 +207,27 @@ A\,\sin\!\left(2\pi S\,\tfrac{2d}{c}\,t + \phi\right)
 たとえば位相がチャープあたり 60°($\pi/3$)ずつ進む場合、Range FFT 係数の
 実数和 $\cos\phi+\sin\phi$ は:
 
-```math
+$$
 \begin{aligned}
-\phi=0:\quad & AB\,(\cos 0 + \sin 0) = AB  \cr 
-\phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\,AB  \cr 
-\phi=\tfrac{2\pi}{3}:\quad & AB\left(\cos\tfrac{2\pi}{3} + \sin\tfrac{2\pi}{3}\right) = 0.366\,AB
+\phi=0:\quad & AB\thinspace (\cos 0 + \sin 0) = AB  \cr 
+\phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\thinspace AB  \cr 
+\phi=\tfrac{2\pi}{3}:\quad & AB\left(\cos\tfrac{2\pi}{3} + \sin\tfrac{2\pi}{3}\right) = 0.366\thinspace AB
 \end{aligned}
-```
+$$
 
-これらは $\cos\phi+\sin\phi=\sqrt{2}\,\sin\!\left(\phi+\tfrac{\pi}{4}\right)$ という
+これらは $\cos\phi+\sin\phi=\sqrt{2}\thinspace \sin\negthinspace \left(\phi+\tfrac{\pi}{4}\right)$ という
 **チャープインデックスに対する単一の正弦波** の上に乗っています。つまり
 **Doppler FFT を打てば 1 本の周波数ピーク(= 速度)として現れる** わけです。
 
 1 チャープの時間(サイクルタイムから見れば微小区間)では位相変化はほぼ一定とみなせ、
 **チャープ方向では単一周波数成分** として観測されます。これが §6.4 の
-$f_\text{Doppler}\cdot c\,T_c^\text{period}$ 項の正体であり、第5章の Doppler FFT が
+$f_\text{Doppler}\cdot c\thinspace T_c^\text{period}$ 項の正体であり、第5章の Doppler FFT が
 速度を取り出せる理由です。
 
 > **補足(複素 IQ との対応):** 上は実信号での説明で、係数が
 > $\sqrt{2}\sin(\phi+\pi/4)$ という実正弦波になります。実際のパイプラインは
 > **複素 IQ** を扱うため、チャープごとの係数は $e^{j\phi}$、すなわち
-> 単一の複素指数 $e^{\,j\,2\pi f_\text{Doppler}\,c\,T_c^\text{period}}$ になり、
+> 単一の複素指数 $e^{\thinspace j\thinspace 2\pi f_\text{Doppler}\thinspace c\thinspace T_c^\text{period}}$ になり、
 > ±周波数の対が出ない分だけよりクリーンです(§6.4 の式と一致)。
 
 ---
@@ -237,12 +237,12 @@ $f_\text{Doppler}\cdot c\,T_c^\text{period}$ 項の正体であり、第5章の 
 複数の反射体が同時に存在するときは、上の式を **全反射体について足し合わせる**
 だけです。
 
-```math
-\text{IQ}[rx][c][s] \;=\; \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\!\Big\{\,j\, 2\pi\,\big[
+$$
+\text{IQ}[rx][c][s] \thickspace =\thickspace  \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[
   f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx
-\big]\,\Big\}
-\;+\; n[rx][c][s]
-```
+\big]\thinspace \Big\}
+\thickspace +\thickspace  n[rx][c][s]
+$$
 
 最後に $n[\cdot]$ として **複素ガウス雑音** を加えれば、現実の受信信号波の
 近似ができあがります。
@@ -320,20 +320,20 @@ IqCube synth.synthesise(std::span<const TargetSpec> targets) const {
 
 **ビン番号から物理量へ(読み取り)**
 
-```math
-R \;=\; k_\text{range}\,\cdot\,\Delta R,
+$$
+R \thickspace =\thickspace  k_\text{range}\thinspace \cdot\thinspace \Delta R,
 \qquad
-\Delta R \;=\; \frac{f_s}{N_s}\cdot\frac{c}{2\mu}
-\;=\; \frac{R_\text{max}}{N_s/2}
-\;\approx\; 0.146\ \text{m/bin}
-```
+\Delta R \thickspace =\thickspace  \frac{f_s}{N_s}\cdot\frac{c}{2\mu}
+\thickspace =\thickspace  \frac{R_\text{max}}{N_s/2}
+\thickspace \approx\thickspace  0.146\ \text{m/bin}
+$$
 
-```math
-v \;=\; m_\text{doppler}\,\cdot\,\Delta v,
+$$
+v \thickspace =\thickspace  m_\text{doppler}\thinspace \cdot\thinspace \Delta v,
 \qquad
-\Delta v \;=\; \frac{\lambda}{2\,N_c\,T_c^\text{period}}
-\;\approx\; 0.252\ \text{m/s/bin}
-```
+\Delta v \thickspace =\thickspace  \frac{\lambda}{2\thinspace N_c\thinspace T_c^\text{period}}
+\thickspace \approx\thickspace  0.252\ \text{m/s/bin}
+$$
 
 - $k_\text{range}$ … Range FFT のビン番号($0 \le k_\text{range} < N_s/2 = 256$、正の周波数側)
 - $m_\text{doppler}$ … Doppler FFT のビン番号。`fftshift` 後は **中央が速度 0** で、
@@ -343,11 +343,11 @@ v \;=\; m_\text{doppler}\,\cdot\,\Delta v,
 
 **物理量からビン番号へ(逆算)**
 
-```math
-k_\text{range} = \mathrm{round}\!\Big(\frac{R}{R_\text{max}}\cdot\frac{N_s}{2}\Big),
+$$
+k_\text{range} = \mathrm{round}\negthinspace \Big(\frac{R}{R_\text{max}}\cdot\frac{N_s}{2}\Big),
 \qquad
-m_\text{doppler} = \mathrm{round}\!\Big(\frac{v}{\Delta v}\Big)
-```
+m_\text{doppler} = \mathrm{round}\negthinspace \Big(\frac{v}{\Delta v}\Big)
+$$
 
 **例**: いくつかの反射体に対するビート周波数・ドップラー周波数とピーク位置:
 
@@ -361,7 +361,7 @@ m_\text{doppler} = \mathrm{round}\!\Big(\frac{v}{\Delta v}\Big)
 > Doppler FFT のビン間隔 $1/(N_c T_c^\text{period}) \approx 130$ Hz/bin で量子化されます。
 > 読み戻し値が入力とわずかにずれるのは、この **ビン量子化** によるものです。
 > 実際に `radar_pipeline_cli` で上記のターゲットを置くと、Range-Doppler マップの
-> 対応するビン $(k_\text{range},\,m_\text{doppler})$ にピークが立ちます。
+> 対応するビン $(k_\text{range},\thinspace m_\text{doppler})$ にピークが立ちます。
 
 ---
 
@@ -395,9 +395,9 @@ Tx/Rx 組:  (Tx1,Rx1) → (Tx1,Rx2) → (Tx2,Rx1) → (Tx2,Rx2)
 1 回の受信電力は微弱なため、これを **キャパシタに蓄積** し、すべてのパルスを
 送受信し終えてから AD 変換します。
 
-```math
+$$
 \Rightarrow \textbf{コヒーレント積分}
-```
+$$
 
 複数チャープ(パルス)を位相を保ったまま足し合わせることで SNR を稼ぐのが
 コヒーレント積分です。本リポジトリのパイプラインでは、この積分は **Doppler FFT**
@@ -426,48 +426,48 @@ Tx/Rx 組:  (Tx1,Rx1) → (Tx1,Rx2) → (Tx2,Rx1) → (Tx2,Rx2)
 
 **1. 距離分解能**
 
-```math
-\frac{c}{2\,BW} = 0.15\ [\text{m}]
-```
+$$
+\frac{c}{2\thinspace BW} = 0.15\ [\text{m}]
+$$
 
 **2. レンジエイリアシングが起きる距離**(= ADC/IF Nyquist 由来の最大検知距離)
 
-```math
+$$
 \text{距離分解能} \times N = 0.15 \times 1024 = 153.6\ [\text{m}]
-```
+$$
 
 **3. ドップラーサンプリング周波数**
 
-```math
+$$
 \frac{1}{\text{PRI}} = 20000\ [\text{Hz}]
-```
+$$
 
 **4. 測定可能なドップラー周波数**
 
-```math
+$$
 \Delta f = \frac{\text{ドップラーサンプリング周波数}}{2} = 10000\ [\text{Hz}]
-```
+$$
 
 **5. 測定可能なドップラー速度**
 
-```math
-\Delta f = -\frac{2\,\Delta v}{c}\,f_0
-\;\;\Rightarrow\;\;
-\Delta v = -\frac{c\,\Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
-```
+$$
+\Delta f = -\frac{2\thinspace \Delta v}{c}\thinspace f_0
+\thickspace \thickspace \Rightarrow\thickspace \thickspace 
+\Delta v = -\frac{c\thinspace \Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
+$$
 
 **6. ドップラーサンプル数**
 
-```math
+$$
 \frac{\text{サイクルタイム}}{\text{PRI}} = \frac{20\times10^{-3}}{50\times10^{-6}} = 400
-```
+$$
 
 **7. ドップラー速度分解能**
 
-```math
+$$
 \frac{\text{ドップラーレンジ}}{\text{ドップラーサンプル数}}
 = \frac{19.7 \times 2}{400} = 0.10\ [\text{m/s}] = 0.35\ [\text{km/h}]
-```
+$$
 
 > 演習2の「距離分解能 × N」が最大検知距離になるのは、ADC のサンプルレートで
 > 決まる IF Nyquist 限界が PRI 由来の限界より先に効くためです(§5.2.1 の注記、

@@ -29,15 +29,15 @@
 
 1 つの反射体 $(R, v, \theta, A)$ に対する受信 IQ サンプルは、3 つの位相の積です。
 
-```math
-\text{IQ}[rx][c][s] \;=\; A \cdot \exp\!\Big\{\,j\, 2\pi\,\big[\,
-  \underbrace{\tfrac{2\mu R}{c} \cdot s\,T_s}_{\text{Range}}
-\;+\;
-  \underbrace{\tfrac{2 v}{\lambda} \cdot c\, T_c}_{\text{Doppler}}
-\;+\;
+$$
+\text{IQ}[rx][c][s] \thickspace =\thickspace  A \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[\thinspace 
+  \underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}}
+\thickspace +\thickspace 
+  \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}}
+\thickspace +\thickspace 
   \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}}
-\,\big]\,\Big\}
-```
+\thinspace \big]\thinspace \Big\}
+$$
 
 複数反射体の場合はこれを足し合わせ、最後に複素ガウス雑音を加えるだけです。
 詳細な導出は [06. FMCW の基礎](../intro/06-fmcw-basics.md) §6.4-6.5。
@@ -51,18 +51,18 @@
 
 最大検出距離 $R_\text{max}$ は次式で与えられます(線形表記):
 
-```math
-R_\text{max}^4 \;=\;
-\frac{P_t\,G_t\,G_r\,\lambda^2\,\sigma\,E_i(n)}
-     {k\,T_0\,B_n\,F_n\,(S/N)\,(4\pi)^3\,L_t\,L_r}
-```
+$$
+R_\text{max}^4 \thickspace =\thickspace 
+\frac{P_t\thinspace G_t\thinspace G_r\thinspace \lambda^2\thinspace \sigma\thinspace E_i(n)}
+     {k\thinspace T_0\thinspace B_n\thinspace F_n\thinspace (S/N)\thinspace (4\pi)^3\thinspace L_t\thinspace L_r}
+$$
 
 各項を dB で足し引きすると **リンクバジェット**(対数表記)になります:
 
-```math
+$$
 40\log R_\text{max} = P_t + G_t + G_r + 20\log\lambda + \sigma + E_i(n)
 + 204 - 10\log(B_n) - F_n - (S/N) - L_t - L_r - 33
-```
+$$
 
 | 記号 | 意味 |
 |------|------|

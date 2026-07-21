@@ -84,9 +84,9 @@ rx     方向の FFT  →  Angle FFT    →  方位角 θ
 FMCW では送信チャープと受信エコーをミキシング(デチャープ)すると、
 **距離 $R$ に比例したビート周波数**
 
-```math
-f_\text{beat} = \frac{2\,\text{slope}\,R}{c}
-```
+$$
+f_\text{beat} = \frac{2\thinspace \text{slope}\thinspace R}{c}
+$$
 
 を持つ正弦波が得られます($\text{slope}$ はチャープのスロープ、$c$ は光速)。
 これを 1 チャープぶんサンプリングして FFT を取ると、第3章「例1: 単一の正弦波」で
@@ -103,9 +103,9 @@ f_\text{beat} = \frac{2\,\text{slope}\,R}{c}
 
 **距離分解能** はビン幅で決まります。
 
-```math
+$$
 \Delta R = \frac{c}{2 B}
-```
+$$
 
 ここで $B$ はチャープの帯域幅。帯域を広く取れば取るほど距離分解能が上がる、
 というのは結局 **第4章の「観測時間が長いほど周波数ビンが細かい」** と同じ話です。
@@ -114,9 +114,9 @@ f_\text{beat} = \frac{2\,\text{slope}\,R}{c}
 
 **最大検出距離** はサンプルレート(IF Nyquist)で決まります。
 
-```math
-R_\text{max} = \frac{f_s\, c}{4\, \text{slope}}
-```
+$$
+R_\text{max} = \frac{f_s\thinspace  c}{4\thinspace  \text{slope}}
+$$
 
 ### 5.2.1 距離の折り返し(レンジエイリアシング)
 
@@ -127,9 +127,9 @@ R_\text{max} = \frac{f_s\, c}{4\, \text{slope}}
 
 折り返しが起きる距離(= 無曖昧最大距離)は PRI / PRF(繰り返し周波数)で決まります。
 
-```math
-d_\text{max} = \frac{c}{2\,\text{PRF}} = \frac{c\cdot \text{PRI}}{2}
-```
+$$
+d_\text{max} = \frac{c}{2\thinspace \text{PRF}} = \frac{c\cdot \text{PRI}}{2}
+$$
 
 たとえば $\text{PRI} = 200\ \text{ns}$ なら
 $d_\text{max} = (3\times10^8 \times 200\times10^{-9})/2 = 30$ m。これを超える物体は
@@ -142,7 +142,7 @@ $d_\text{max}$ だけ手前に折り返って見えます(下図: Object 2 の�
 
 > **FMCW(ファストチャープ)での扱い**: 本リポジトリのような FMCW では、実用上の
 > 距離の上限は上の PRI 由来の $d_\text{max}$ よりも先に、§5.2 の **IF Nyquist
-> 由来の $R_\text{max}=f_s c/(4\,\text{slope})$**(既定設定で 37.5 m)で頭打ちになります。
+> 由来の $R_\text{max}=f_s c/(4\thinspace \text{slope})$**(既定設定で 37.5 m)で頭打ちになります。
 > どちらも「無曖昧に測れる距離を超えると折り返す」という同じ性質の現れです。
 > シミュレータは目標を $R_\text{max}$ 内に置くため、距離の折り返しは合成しません
 > (速度折り返しを既定で合成しないのと同じ扱い。§5.3.1 参照)。
@@ -155,9 +155,9 @@ $d_\text{max}$ だけ手前に折り返って見えます(下図: Object 2 の�
 チャープごとに往復距離がほんの少しずつ変わり、その分だけ
 **距離ビンの位相がチャープ間で一定量ずつ進みます**:
 
-```math
+$$
 \Delta\phi = 2\pi \cdot \frac{2 v}{\lambda} \cdot T_c
-```
+$$
 
 ($\lambda$ は波長、$T_c$ はチャープ周期)。
 同じ距離ビンをチャープ方向に並べて FFT すると、この位相進みがピークとなり、
@@ -185,18 +185,18 @@ chirp 3:  ●            φ₀ + 3Δφ
 
 **速度分解能** はフレーム長で決まります。
 
-```math
-\Delta v = \frac{\lambda}{2\, N_\text{chirp}\, T_c}
-```
+$$
+\Delta v = \frac{\lambda}{2\thinspace  N_\text{chirp}\thinspace  T_c}
+$$
 
 「観測時間 = $N_\text{chirp} T_c$ を長くするとビン幅が細かくなる」という、
 第4章で見た原則そのままです。
 
 **最大速度**(あいまいさなく測れる範囲)はチャープ周期で決まります。
 
-```math
+$$
 V_\text{max} = \pm \frac{\lambda}{4 T_c}
-```
+$$
 
 ### 5.3.1 ドップラー速度の折り返し(エイリアシング)と判定
 
@@ -205,10 +205,10 @@ V_\text{max} = \pm \frac{\lambda}{4 T_c}
 $\pm V_\text{max}$ を超えると、測定値は幅 $2 V_\text{max}$ の窓の中へ **折り返って**
 観測されます。これがドップラー速度のエイリアシングです。
 
-```math
+$$
 v_\text{meas} = v_\text{true} - 2 V_\text{max}\cdot
-\mathrm{round}\!\Big(\frac{v_\text{true}}{2 V_\text{max}}\Big)
-```
+\mathrm{round}\negthinspace \Big(\frac{v_\text{true}}{2 V_\text{max}}\Big)
+$$
 
 本リポジトリの既定設定では $V_\text{max} \approx \pm 16.1$ m/s(≈ ±58 km/h)。たとえば
 真の径方向速度 **$-25$ m/s(離反)** の目標は、$-25 + 2\cdot16.1 \approx +7$ m/s と、
@@ -221,19 +221,19 @@ v_\text{meas} = v_\text{true} - 2 V_\text{max}\cdot
 
 チャープ周期 $T_c$ の異なる電波を **2 種類** 打つと、折り返し速度がそれぞれ変わります:
 
-```math
+$$
 V_\text{max}^{(1)} = \frac{\lambda}{4 T_c^{(1)}}, \qquad
 V_\text{max}^{(2)} = \frac{\lambda}{4 T_c^{(2)}}
-```
+$$
 
 真の速度なら 2 つの測定 $v_1, v_2$ は整合しますが、折り返した偽の速度は整合しません。
 $v_1$ を $2 V_\text{max}^{(1)}$ 刻みで展開した候補のうち、**もう一方の窓
 $2 V_\text{max}^{(2)}$ で見て $v_2$ と最も一致する** ものを選べば真値が決まります:
 
-```math
-v_\text{true} = \arg\min_{v\,\in\,\{\,v_1 + 2 V_\text{max}^{(1)} k\,\}}
+$$
+v_\text{true} = \arg\min_{v\thinspace \in\thinspace \{\thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \}}
 \big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
-```
+$$
 
 合成不要(トラッカー不要)で **1 フレーム・即時** に判定でき、2 周期の最小公倍数まで
 無曖昧範囲が拡張されます。代償として **2 種類の波形を送信・RD 処理** する必要があります
@@ -242,7 +242,7 @@ v_\text{true} = \arg\min_{v\,\in\,\{\,v_1 + 2 V_\text{max}^{(1)} k\,\}}
 > 実装: `signal::dealias_velocity_dual_prf(v1, vmax1, v2, vmax2, v_search_max)`
 > (`include/radarcore/signal/doppler_ambiguity.hpp`)。テスト
 > `tests/test_doppler_ambiguity.cpp` の `EndToEndTwoChirpPeriodsResolveFastTarget` は、
-> `FmcwSynthesizer` で $T_c=60\,\mu s$ と $48\,\mu s$ の 2 波形を合成し、両 Range-Doppler
+> `FmcwSynthesizer` で $T_c=60\thinspace \mu s$ と $48\thinspace \mu s$ の 2 波形を合成し、両 Range-Doppler
 > マップの折り返した速度から **25 m/s** を復元する経路を検証しています。
 
 #### 方式 B: 距離レート整合 — トラッカーがフレーム間で判定(本リポジトリ既定)
@@ -252,11 +252,11 @@ v_\text{true} = \arg\min_{v\,\in\,\{\,v_1 + 2 V_\text{max}^{(1)} k\,\}}
 $\dot R = (\mathbf{r}\cdot\mathbf{v})/|\mathbf{r}|$ には $\pm\pi$ 制約が無く **折り返さない**
 ため、これを基準に折り返し枝 $k$ を選びます:
 
-```math
-k = \mathrm{round}\!\Big(\frac{v_\text{ref} - v_\text{meas}}{2 V_\text{max}}\Big),
+$$
+k = \mathrm{round}\negthinspace \Big(\frac{v_\text{ref} - v_\text{meas}}{2 V_\text{max}}\Big),
 \qquad
 v_\text{true} \approx v_\text{meas} + k\cdot 2 V_\text{max}
-```
+$$
 
 単一波形のままで済む一方、トラックが確立するまで(Cartesian 速度が収束するまでの
 数フレーム)は判定できず、完全な新規物体の初フレームには効きません。
@@ -287,9 +287,9 @@ de-alias を行い、トラッカーの range-rate でフレーム間整合を�
 等間隔リニアアレイ (ULA: Uniform Linear Array) では、目標がボアサイト(正面)から
 $\theta$ ずれていると、隣り合うアンテナに届くエコーの位相が一定量ずつずれます:
 
-```math
+$$
 \Delta\phi_\text{rx} = 2\pi \cdot \frac{d}{\lambda}\sin\theta
-```
+$$
 
 ($d$ はアンテナ素子間隔、通常 $d = \lambda/2$)。
 この位相勾配を受信チャネル方向に FFT すると、ピーク位置が **到来角(方位角)** に
@@ -305,9 +305,9 @@ rx3:  ●                          φ + 3Δφ_rx
 
 **角度分解能** は仮想アレイ全体の **開口** で決まります。
 
-```math
-\Delta\theta \approx \frac{2}{N_\text{virt}}\, \text{[rad]}
-```
+$$
+\Delta\theta \approx \frac{2}{N_\text{virt}}\thinspace  \text{[rad]}
+$$
 
 ($N_\text{virt}$ は仮想アンテナ数;MIMO で増やせます)。
 $d = \lambda/2$ なら **$\pm 90$ 度をエイリアスなしで覆える** のがちょうどよく、
@@ -361,11 +361,11 @@ Angle FFT が返す方位角は、センサーが設計どおりの向きで取�
 自車速度 $|v|$ で走るとき、静止物の径方向(ドップラー)速度はその到来角 $\theta$ で
 決まります(下図はベクトル説明用の式で、実アルゴリズムそのものではありません):
 
-```math
-v_d = |v|\,\sin\theta
+$$
+v_d = |v|\thinspace \sin\theta
 \quad\Rightarrow\quad
-\theta_\text{doppler} = \arcsin\!\Big(\frac{v_d}{|v|}\Big)
-```
+\theta_\text{doppler} = \arcsin\negthinspace \Big(\frac{v_d}{|v|}\Big)
+$$
 
 - $v_{d1} = |v|\sin\theta_1 > 0$(前方寄りの静止物)
 - $v_{d2} = |v|\sin 0 = 0$(真横の静止物)
@@ -380,10 +380,10 @@ v_d = |v|\,\sin\theta
 Angle FFT ピークの角度 $\theta_\text{fft}$ より正確**(ドップラーの方が高分解能)です。
 そこでアルゴリズムは両者を比較し、その差を **取付角オフセット** として推定・補正します:
 
-```math
-\Delta\theta_\text{mount} \;=\; \theta_\text{fft} - \theta_\text{doppler}
+$$
+\Delta\theta_\text{mount} \thickspace =\thickspace  \theta_\text{fft} - \theta_\text{doppler}
 \qquad(\text{静止物に対して})
-```
+$$
 
 この補正には **自車速度・ヨーレート**(車両入力信号)と **静止物の判別** が必要です。
 車両入力信号との関係は機能安全ドキュメントの
@@ -401,12 +401,12 @@ Angle FFT ピークの角度 $\theta_\text{fft}$ より正確**(ドップラー�
 取り除く** フィルタにも使えます。自車が速度 $V_s$ で走るとき、静止物の径方向
 (ドップラー)速度は方位角 $\theta$ に対して **正弦曲線**(速度プロファイル)を描きます:
 
-```math
-\boxed{\;
-V_r(\theta) \;=\; V_s \cdot \cos(\theta + \alpha)
-\;}
+$$
+\boxed{\thickspace 
+V_r(\theta) \thickspace =\thickspace  V_s \cdot \cos(\theta + \alpha)
+\thickspace }
 \qquad(V_s:\ \text{自車速度},\ \ \alpha:\ \text{センサー取付角})
-```
+$$
 
 径方向速度 ↔ 方位角の平面に検出点をプロットすると、**静止物はすべてこの 1 本の
 正弦曲線の上に並びます**。$V_s$ と $\alpha$ が分かれば、この曲線上の点を消すだけで

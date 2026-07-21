@@ -20,11 +20,11 @@
 
 第2章の複素フーリエ級数を再掲します。
 
-```math
-f(x) = \sum_{n=-\infty}^{\infty} c_n\, e^{j n \omega_0 x},
+$$
+f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{j n \omega_0 x},
 \qquad
-c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\, e^{-j n \omega_0 x}\, dx
-```
+c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\thinspace  e^{-j n \omega_0 x}\thinspace  dx
+$$
 
 ここで $\omega_0 = \pi/L$ は **隣り合う周波数成分の間隔** です。$L$ を大きく
 すると $\omega_0$ は小さくなり、周波数成分がだんだん **密** になります。
@@ -36,18 +36,18 @@ $n\omega_0$ は **連続的な変数 $\omega$** に変わります。和は積�
 
 $\omega_0 = \pi/L$ なので $\Delta\omega := \omega_0$ と置けば、
 
-```math
-f(x) = \sum_{n=-\infty}^{\infty} \underbrace{\frac{1}{2L}\int_{-L}^{L} f(\xi)\, e^{-j n \omega_0 \xi}\, d\xi}_{c_n}\, e^{j n \omega_0 x}
-     = \sum_{n=-\infty}^{\infty} \frac{\Delta\omega}{2\pi}\left[\int_{-L}^{L} f(\xi)\, e^{-j n \omega_0 \xi}\, d\xi\right] e^{j n \omega_0 x}
-```
+$$
+f(x) = \sum_{n=-\infty}^{\infty} \underbrace{\frac{1}{2L}\int_{-L}^{L} f(\xi)\thinspace  e^{-j n \omega_0 \xi}\thinspace  d\xi}_{c_n}\thinspace  e^{j n \omega_0 x}
+     = \sum_{n=-\infty}^{\infty} \frac{\Delta\omega}{2\pi}\left[\int_{-L}^{L} f(\xi)\thinspace  e^{-j n \omega_0 \xi}\thinspace  d\xi\right] e^{j n \omega_0 x}
+$$
 
 $L \to \infty$ で $\Delta\omega \to 0$、$n\omega_0 \to \omega$ となり、和は
 $\omega$ についての積分になります:
 
-```math
-f(x) \;\to\; \frac{1}{2\pi}\int_{-\infty}^{\infty}
-\underbrace{\left[\int_{-\infty}^{\infty} f(\xi)\, e^{-j \omega \xi}\, d\xi\right]}_{=: F(\omega)} e^{j\omega x}\, d\omega
-```
+$$
+f(x) \thickspace \to\thickspace  \frac{1}{2\pi}\int_{-\infty}^{\infty}
+\underbrace{\left[\int_{-\infty}^{\infty} f(\xi)\thinspace  e^{-j \omega \xi}\thinspace  d\xi\right]}_{=: F(\omega)} e^{j\omega x}\thinspace  d\omega
+$$
 
 中の角括弧で囲んだものを **フーリエ変換 $F(\omega)$** と呼びます。
 
@@ -72,14 +72,14 @@ f(x) \;\to\; \frac{1}{2\pi}\int_{-\infty}^{\infty}
 **② $\sum$(離散和)が $\int$(連続積分)に化ける — 正体はリーマン和**
 
 $\dfrac{1}{T} = \dfrac{\Delta\omega}{2\pi}$ と書けるので、級数の和は
-$\sum_n g(\omega_n)\,\Delta\omega$ の形をしています。これは **幅 $\Delta\omega$ の
+$\sum_n g(\omega_n)\thinspace \Delta\omega$ の形をしています。これは **幅 $\Delta\omega$ の
 短冊を足す リーマン和** そのもので、$\Delta\omega \to 0$ の極限で積分になります。
 
-```math
-\sum_{n=-\infty}^{\infty} g(\omega_n)\,\Delta\omega
-\;\xrightarrow{\;\Delta\omega \to 0\;}\;
-\int_{-\infty}^{\infty} g(\omega)\,d\omega
-```
+$$
+\sum_{n=-\infty}^{\infty} g(\omega_n)\thinspace \Delta\omega
+\thickspace \xrightarrow{\thickspace \Delta\omega \to 0\thickspace }\thickspace 
+\int_{-\infty}^{\infty} g(\omega)\thinspace d\omega
+$$
 
 ![離散和(短冊の和)が極限で連続積分になる](assets/ft-limit-riemann-sum.png)
 
@@ -98,11 +98,11 @@ $\sum_n g(\omega_n)\,\Delta\omega$ の形をしています。これは **幅 $\
 > 図 3-3: $T$ を伸ばすとコピーが分離し($T=6 \to 14 \to \infty$)、最後は
 > 非周期な単発パルスになる。積分窓 $[-T/2,T/2]$ も $(-\infty,\infty)$ に拡張される。
 
-```math
-\int_{-T/2}^{T/2} f(\tau)\,e^{-j\omega\tau}\,d\tau
-\;\xrightarrow{\;T \to \infty\;}\;
-\int_{-\infty}^{\infty} f(\tau)\,e^{-j\omega\tau}\,d\tau \;=\; F(\omega)
-```
+$$
+\int_{-T/2}^{T/2} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau
+\thickspace \xrightarrow{\thickspace T \to \infty\thickspace }\thickspace 
+\int_{-\infty}^{\infty} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau \thickspace =\thickspace  F(\omega)
+$$
 
 > **まとめ**:「$T \to \infty$」とは、①周波数の離散点が連続化し、②和がリーマン和
 > 経由で積分に化け、③時間方向の積分区間が全実数に広がる——この **3 つを同時に
@@ -112,19 +112,19 @@ $\sum_n g(\omega_n)\,\Delta\omega$ の形をしています。これは **幅 $\
 
 ## 3.3 フーリエ変換の定義
 
-```math
-\boxed{\;
-F(\omega) \;=\; \int_{-\infty}^{\infty} f(t)\, e^{-j\omega t}\, dt
-\;}
+$$
+\boxed{\thickspace 
+F(\omega) \thickspace =\thickspace  \int_{-\infty}^{\infty} f(t)\thinspace  e^{-j\omega t}\thinspace  dt
+\thickspace }
 \quad\text{(フーリエ変換)}
-```
+$$
 
-```math
-\boxed{\;
-f(t) \;=\; \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\, e^{j\omega t}\, d\omega
-\;}
+$$
+\boxed{\thickspace 
+f(t) \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\thinspace  e^{j\omega t}\thinspace  d\omega
+\thickspace }
 \quad\text{(逆フーリエ変換)}
-```
+$$
 
 (変数は時間を意識して $x$ から $t$ に変えています。レーダーでは時間信号を扱うのが
 普通なので。)
@@ -132,11 +132,11 @@ f(t) \;=\; \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\, e^{j\omega t}\, d\o
 ここで $\omega$ は **角周波数** [rad/s] です。普通の周波数 $f$ [Hz] とは
 $\omega = 2\pi f$ の関係があり、$f$ を変数に取った定義(対称形)もよく使われます。
 
-```math
-F(f) = \int_{-\infty}^{\infty} g(t)\, e^{-j 2\pi f t}\, dt,
+$$
+F(f) = \int_{-\infty}^{\infty} g(t)\thinspace  e^{-j 2\pi f t}\thinspace  dt,
 \qquad
-g(t) = \int_{-\infty}^{\infty} F(f)\, e^{+j 2\pi f t}\, df
-```
+g(t) = \int_{-\infty}^{\infty} F(f)\thinspace  e^{+j 2\pi f t}\thinspace  df
+$$
 
 本ドキュメントでは角周波数版を主に使い、必要に応じて $2\pi$ を補います。
 
@@ -163,9 +163,9 @@ $F(\omega)$ は **「信号 $f(t)$ にどれだけ角周波数 $\omega$ の成�
 $f(t) = \cos(\omega_0 t)$ のフーリエ変換は、$\omega = \pm\omega_0$ に立つ
 **2 本のデルタ関数**になります。
 
-```math
+$$
 \mathcal{F}\{\cos(\omega_0 t)\} = \pi\big[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)\big]
-```
+$$
 
 ```
 時間領域                  周波数領域
@@ -183,10 +183,10 @@ $f(t) = \cos(\omega_0 t)$ のフーリエ変換は、$\omega = \pm\omega_0$ に�
 
 $f(t)$ が幅 $T$ の矩形パルス($-T/2 \le t \le T/2$ で $1$、それ以外で $0$)なら
 
-```math
-F(\omega) \;=\; T \cdot \mathrm{sinc}\!\left(\frac{\omega T}{2\pi}\right),
+$$
+F(\omega) \thickspace =\thickspace  T \cdot \mathrm{sinc}\negthinspace \left(\frac{\omega T}{2\pi}\right),
 \qquad \mathrm{sinc}(x) := \frac{\sin(\pi x)}{\pi x}
-```
+$$
 
 ```
 時間領域           周波数領域
@@ -217,18 +217,18 @@ F(\omega) \;=\; T \cdot \mathrm{sinc}\!\left(\frac{\omega T}{2\pi}\right),
 
 ### 線形性
 
-```math
+$$
 \mathcal{F}\{a f(t) + b g(t)\} = a F(\omega) + b G(\omega)
-```
+$$
 
 複数の反射が混じった信号は、各反射のスペクトルの和になります。
 これは第6章の FMCW IQ 合成 ——「全反射を足し合わせる」——を正当化する原理です。
 
 ### 時間シフト
 
-```math
-\mathcal{F}\{f(t - t_0)\} = e^{-j\omega t_0}\, F(\omega)
-```
+$$
+\mathcal{F}\{f(t - t_0)\} = e^{-j\omega t_0}\thinspace  F(\omega)
+$$
 
 時間遅延は **周波数領域で位相だけが変わる** ことに対応します。FMCW で目標までの
 往復遅延 $\tau = 2R/c$ が、デチャープ後にビート周波数 $f_\text{beat}$ として
@@ -236,18 +236,18 @@ F(\omega) \;=\; T \cdot \mathrm{sinc}\!\left(\frac{\omega T}{2\pi}\right),
 
 ### 周波数シフト
 
-```math
-\mathcal{F}\{e^{j\omega_0 t}\, f(t)\} = F(\omega - \omega_0)
-```
+$$
+\mathcal{F}\{e^{j\omega_0 t}\thinspace  f(t)\} = F(\omega - \omega_0)
+$$
 
 時間信号に複素指数を掛けると、スペクトル全体が平行移動する。これが
 **ミキシング(乗算)で周波数を移す** ことの数学的な実体です。
 
 ### 微分
 
-```math
-\mathcal{F}\!\left\{\frac{df}{dt}\right\} = j\omega\, F(\omega)
-```
+$$
+\mathcal{F}\negthinspace \left\{\frac{df}{dt}\right\} = j\omega\thinspace  F(\omega)
+$$
 
 時間微分は周波数領域で **$j\omega$ 倍** になります。微分方程式が
 周波数領域で「ただの代数方程式」に変わるのは、この性質のおかげです。

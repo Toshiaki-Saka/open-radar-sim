@@ -53,31 +53,31 @@ tracking).
 
 The state of a single track is expressed as a 4-dimensional vector
 
-```math
+$$
 \mathbf{x} = \begin{bmatrix} x  \cr  y  \cr  v_x  \cr  v_y \end{bmatrix}
-```
+$$
 
 Here $x, y$ are 2D Cartesian coordinates [m] and $v_x, v_y$ are velocities [m/s].
 
 In the Constant Velocity (CV) model, the object is assumed to move over a time interval
 $\Delta t$ as
 
-```math
+$$
 x_{k+1} = x_k + v_x \cdot \Delta t, \quad
 y_{k+1} = y_k + v_y \cdot \Delta t, \quad
 v_{x,k+1} = v_{x,k}, \quad
 v_{y,k+1} = v_{y,k}
-```
+$$
 
 In matrix form,
 
-```math
-\mathbf{x}_{k+1} = F(\Delta t)\,\mathbf{x}_k + \mathbf{w}_k
-```
+$$
+\mathbf{x}_{k+1} = F(\Delta t)\thinspace \mathbf{x}_k + \mathbf{w}_k
+$$
 
 where the **state transition matrix** $F$ is
 
-```math
+$$
 F(\Delta t) =
 \begin{bmatrix}
 1 & 0 & \Delta t & 0  \cr 
@@ -85,7 +85,7 @@ F(\Delta t) =
 0 & 0 & 1 & 0  \cr 
 0 & 0 & 0 & 1
 \end{bmatrix}
-```
+$$
 
 The process noise $\mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q)$ models the discrepancy
 between the actual motion and the constant-velocity assumption (acceleration,
@@ -103,7 +103,7 @@ We adopt a model of "independent white acceleration noise on each axis." Let the
 continuous-time standard deviation of the acceleration be $\sigma_a$ [m/s²]. Then the
 discrete-time process noise matrix is
 
-```math
+$$
 Q(\Delta t) = \sigma_a^2
 \begin{bmatrix}
 \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr [6pt]
@@ -111,12 +111,12 @@ Q(\Delta t) = \sigma_a^2
 \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [6pt]
 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2
 \end{bmatrix}
-```
+$$
 
 > **Outline of the derivation**: When an acceleration $a(t) \sim \mathcal{N}(0, \sigma_a^2)$
 > acts over $[0, \Delta t]$, the position error is
-> $\int_0^{\Delta t}(\Delta t - \tau)\,a(\tau)\,d\tau$ and the velocity error is
-> $\int_0^{\Delta t} a(\tau)\,d\tau$. Computing the variances and covariance of these two
+> $\int_0^{\Delta t}(\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau$ and the velocity error is
+> $\int_0^{\Delta t} a(\tau)\thinspace d\tau$. Computing the variances and covariance of these two
 > yields the structure above.
 
 The larger $\sigma_a$, the larger $Q$, and the more the filter **trusts the measurement**
@@ -138,28 +138,28 @@ return sa2 * Q;
 This repository's tracker receives, as its measurements, the **Cartesian point cloud
 $(x, y)$** output by the detection and clustering stages upstream:
 
-```math
-\mathbf{z}_k = H\,\mathbf{x}_k + \mathbf{v}_k, \quad
+$$
+\mathbf{z}_k = H\thinspace \mathbf{x}_k + \mathbf{v}_k, \quad
 \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
-```
+$$
 
 The **measurement matrix** $H$ is the $2\times4$ matrix that extracts only position from
 the state:
 
-```math
+$$
 H =
 \begin{bmatrix}
 1 & 0 & 0 & 0  \cr 
 0 & 1 & 0 & 0
 \end{bmatrix}
-```
+$$
 
 The **measurement noise covariance** $R$, parameterized by the positional measurement
 accuracy $\sigma_r$ [m], is
 
-```math
-R = \sigma_r^2 \, I_2
-```
+$$
+R = \sigma_r^2 \thinspace  I_2
+$$
 
 Because the relationship between the measurement $\mathbf{z} = (x, y)$ and the state
 $\mathbf{x}$ is **linear** (with $H$ a constant matrix), this repository can perform the
@@ -230,13 +230,13 @@ Each frame repeats a two-stage cycle.
 
 ### 8.3.1 Predict Step
 
-```math
-\hat{\mathbf{x}}_{k|k-1} = F(\Delta t)\,\hat{\mathbf{x}}_{k-1|k-1}
-```
+$$
+\hat{\mathbf{x}}_{k|k-1} = F(\Delta t)\thinspace \hat{\mathbf{x}}_{k-1|k-1}
+$$
 
-```math
-P_{k|k-1} = F(\Delta t)\,P_{k-1|k-1}\,F(\Delta t)^\top + Q(\Delta t)
-```
+$$
+P_{k|k-1} = F(\Delta t)\thinspace P_{k-1|k-1}\thinspace F(\Delta t)^\top + Q(\Delta t)
+$$
 
 Implementation (`kalman.cpp:89`):
 
@@ -252,33 +252,33 @@ following order.
 
 **Innovation (residual)**:
 
-```math
-\mathbf{y} = \mathbf{z}_k - H\,\hat{\mathbf{x}}_{k|k-1}
-```
+$$
+\mathbf{y} = \mathbf{z}_k - H\thinspace \hat{\mathbf{x}}_{k|k-1}
+$$
 
 **Innovation covariance**:
 
-```math
-S = H\,P_{k|k-1}\,H^\top + R
-```
+$$
+S = H\thinspace P_{k|k-1}\thinspace H^\top + R
+$$
 
 **Kalman gain**:
 
-```math
-K = P_{k|k-1}\,H^\top\,S^{-1}
-```
+$$
+K = P_{k|k-1}\thinspace H^\top\thinspace S^{-1}
+$$
 
 **State update**:
 
-```math
-\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K\,\mathbf{y}
-```
+$$
+\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K\thinspace \mathbf{y}
+$$
 
 **Covariance update**:
 
-```math
-P_{k|k} = (I - K H)\,P_{k|k-1}
-```
+$$
+P_{k|k} = (I - K H)\thinspace P_{k|k-1}
+$$
 
 The Kalman gain $K$ acts as a weighting that says "trust the measurement more the larger
 the prediction uncertainty $P_{k|k-1}$ is, and the smaller the measurement noise $R$ is."
@@ -297,7 +297,7 @@ t.P = (I - K * H) * t.P;
 
 When creating a track from the first measurement $\mathbf{z}_0 = (x_0, y_0)$:
 
-```math
+$$
 \hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}, \quad
 P_0 =
 \begin{bmatrix}
@@ -306,7 +306,7 @@ P_0 =
 0 & 0 & \sigma_{v,\text{init}}^2 & 0  \cr 
 0 & 0 & 0 & \sigma_{v,\text{init}}^2
 \end{bmatrix}
-```
+$$
 
 The initial positional uncertainty is set to the measurement accuracy $\sigma_r$ itself,
 and the initial velocity uncertainty to a large value
@@ -328,19 +328,19 @@ can account for the track's positional uncertainty ellipse.
 The squared Mahalanobis distance between a predicted track and a candidate detection
 $\mathbf{z}$ is
 
-```math
+$$
 d^2(\mathbf{z}) = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
-\mathbf{y} = \mathbf{z} - H\,\hat{\mathbf{x}}_{k|k-1}
-```
+\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
+$$
 
 where $S = H P_{k|k-1} H^\top + R$ is the innovation covariance.
 
 **Gating**: a detection with $d^2 > \chi^2_\text{gate}$ cannot be associated with that
 track. The default value in this implementation is
 
-```math
+$$
 \chi^2_\text{gate} = 9.21
-```
+$$
 
 which is the 99th percentile of the chi-squared distribution with 2 degrees of freedom.
 In other words, it means "the probability that the true association passes the gate is
@@ -364,13 +364,13 @@ The combinations of gate-passing detections and tracks are expressed as a **cost
 Taking rows as tracks and columns as detections, the entries are the squared Mahalanobis
 distance $d^2$, with out-of-gate combinations set to $+\infty$:
 
-```math
+$$
 C_{ij} =
 \begin{cases}
-d^2(\mathbf{z}_j;\,\text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate}  \cr 
+d^2(\mathbf{z}_j;\thinspace \text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate}  \cr 
 +\infty & \text{otherwise}
 \end{cases}
-```
+$$
 
 For this cost matrix, the **Jonker-Volgenant (JV) method** finds, in polynomial time, the
 **one-to-one assignment that minimizes the total cost**. This is GNN (Global Nearest
@@ -384,10 +384,10 @@ Neighbour) data association.
 > method** (see §4.3 of [reference/tracking.md](../reference/tracking.md)). The function is
 > named `hungarian` for historical reasons, but under the hood it is JV.
 
-```math
-\text{find } \pi^* = \arg\min_{\pi} \sum_i C_{i,\pi(i)}
+$$
+\text{find } \pi^{\ast} = \arg\min_{\pi} \sum_i C_{i,\pi(i)}
 \quad \text{s.t. } \pi \text{ is one-to-one}
-```
+$$
 
 Unlike local nearest neighbour (where each track independently takes its closest
 detection), GNN guarantees that "a nearby detection is not used by more than one track."
@@ -439,14 +439,14 @@ $M$, it is deleted. This is the **M-of-N rule**. Because the implementation chec
 "$\text{hits} \ge M$" first, a track is confirmed as soon as $\text{hits} \ge M$ even if
 $\text{frames\_alive} \ge N$ (see the Tentative check in `tracker.cpp`).
 
-```math
+$$
 \text{Tentative} \to \text{Confirmed} \quad \text{if} \quad \text{hits} \ge M
-```
+$$
 
-```math
+$$
 \text{Tentative} \to \text{Deleted} \quad \text{if} \quad
-\text{frames\_alive} \ge N \;\land\; \text{hits} < M
-```
+\text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+$$
 
 Defaults: $M = 3$, $N = 5$. Since it is rare for a noise misfire to be associated 3 or
 more times out of 5 frames, most tentative tracks arising from clutter are deleted.
@@ -458,10 +458,10 @@ When a confirmed track fails to be associated for one or more frames, it transit
 keeps extrapolating its position based on the motion model even if the object is
 temporarily occluded or the detection drops out.
 
-```math
+$$
 \text{Coasted} \to \text{Deleted} \quad \text{if} \quad
 \text{misses} \ge \text{max\_misses}
-```
+$$
 
 Default: $\text{max\_misses} = 5$. That is, the track is deleted after 5 consecutive frames
 of missing detection.
@@ -474,10 +474,10 @@ After JV assignment, new tentative tracks are created from the unassigned detect
 However, **any detection within a radius $r_\text{spawn}$ of an existing non-deleted track
 is skipped**.
 
-```math
+$$
 \|\mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\|_2 < r_\text{spawn}
-\;\Rightarrow\; \text{skip creating a new track}
-```
+\thickspace \Rightarrow\thickspace  \text{skip creating a new track}
+$$
 
 Default: $r_\text{spawn} = 1.5$ m. This prevents duplicate tracks from being spawned one
 after another even when a CFAR sidelobe produces several false detections around a strong
@@ -741,10 +741,10 @@ new track**," and "**reject as clutter**."
   travels at speed $V_s$, the radial velocity of a stationary object is distributed
   sinusoidally with respect to the azimuth $\theta$:
 
-```math
+$$
 V_r(\theta) = V_s \cdot \cos(\theta + \alpha)
 \qquad (V_s:\ \text{sensor speed},\ \ \alpha:\ \text{sensor mounting angle})
-```
+$$
 
   In the radial-velocity × azimuth plane, **all stationary points line up on this single
   sinusoid (the velocity profile)**. If $V_s, \alpha$ are known, points on this curve can be

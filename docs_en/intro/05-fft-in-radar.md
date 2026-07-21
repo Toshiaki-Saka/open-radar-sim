@@ -87,9 +87,9 @@ This simple correspondence accounts for most of radar signal processing. Let us 
 In FMCW, mixing (dechirping) the transmitted chirp with the received echo yields a sinusoid
 whose **beat frequency is proportional to the range $R$**:
 
-```math
-f_\text{beat} = \frac{2\,\text{slope}\,R}{c}
-```
+$$
+f_\text{beat} = \frac{2\thinspace \text{slope}\thinspace R}{c}
+$$
 
 (where $\text{slope}$ is the chirp slope and $c$ is the speed of light).
 Sampling this over one chirp and taking the FFT produces a **peak at the location of the beat frequency**,
@@ -106,9 +106,9 @@ time (sample) domain          frequency (range) domain
 
 **Range resolution** is set by the bin width.
 
-```math
+$$
 \Delta R = \frac{c}{2 B}
-```
+$$
 
 Here $B$ is the chirp bandwidth. The wider the bandwidth, the finer the range resolution —
 which is ultimately the same story as **Chapter 4's "the longer the observation time, the finer the
@@ -117,9 +117,9 @@ the finer the bins in the frequency domain (i.e., the range axis).
 
 **Maximum detection range** is set by the sample rate (IF Nyquist).
 
-```math
-R_\text{max} = \frac{f_s\, c}{4\, \text{slope}}
-```
+$$
+R_\text{max} = \frac{f_s\thinspace  c}{4\thinspace  \text{slope}}
+$$
 
 ### 5.2.1 Range wrap-around (range aliasing)
 
@@ -131,9 +131,9 @@ nearby (range wrap-around).
 The range at which wrap-around occurs (i.e., the maximum unambiguous range) is set by the PRI / PRF
 (pulse repetition frequency).
 
-```math
-d_\text{max} = \frac{c}{2\,\text{PRF}} = \frac{c\cdot \text{PRI}}{2}
-```
+$$
+d_\text{max} = \frac{c}{2\thinspace \text{PRF}} = \frac{c\cdot \text{PRI}}{2}
+$$
 
 For example, with $\text{PRI} = 200\ \text{ns}$,
 $d_\text{max} = (3\times10^8 \times 200\times10^{-9})/2 = 30$ m. An object beyond this distance appears
@@ -148,7 +148,7 @@ Object 2 appears in the next period).
 
 > **How this is handled in FMCW (fast chirp)**: In an FMCW system like this repository's, the practical
 > upper limit on range is capped, before the PRI-derived $d_\text{max}$ above, by the **IF-Nyquist-derived
-> $R_\text{max}=f_s c/(4\,\text{slope})$** from §5.2 (37.5 m in the default configuration). Both are
+> $R_\text{max}=f_s c/(4\thinspace \text{slope})$** from §5.2 (37.5 m in the default configuration). Both are
 > manifestations of the same property: "exceed the unambiguous measurable range and it folds back."
 > Because the simulator places targets within $R_\text{max}$, it does not synthesize range wrap-around
 > (the same treatment as not synthesizing velocity wrap-around by default; see §5.3.1).
@@ -161,9 +161,9 @@ A single frame transmits $N_\text{chirp}$ chirps. For a moving target, the round
 just slightly from chirp to chirp, and correspondingly the **phase of the range bin advances by a
 constant amount between chirps**:
 
-```math
+$$
 \Delta\phi = 2\pi \cdot \frac{2 v}{\lambda} \cdot T_c
-```
+$$
 
 (where $\lambda$ is the wavelength and $T_c$ is the chirp period).
 Lining up the same range bin along the chirp axis and taking an FFT turns this phase advance into a
@@ -192,18 +192,18 @@ chirp 3:  ●            φ₀ + 3Δφ
 
 **Velocity resolution** is set by the frame length.
 
-```math
-\Delta v = \frac{\lambda}{2\, N_\text{chirp}\, T_c}
-```
+$$
+\Delta v = \frac{\lambda}{2\thinspace  N_\text{chirp}\thinspace  T_c}
+$$
 
 This is exactly the principle we saw in Chapter 4: "lengthening the observation time =
 $N_\text{chirp} T_c$ makes the bin width finer."
 
 **Maximum velocity** (the range that can be measured without ambiguity) is set by the chirp period.
 
-```math
+$$
 V_\text{max} = \pm \frac{\lambda}{4 T_c}
-```
+$$
 
 ### 5.3.1 Doppler velocity wrap-around (aliasing) and resolving it
 
@@ -212,10 +212,10 @@ distinguished uniquely up to $\pm\pi$. When $\Delta\phi$ exceeds $\pm\pi$ — th
 velocity exceeds $\pm V_\text{max}$ — the measured value is **folded back** into a window of width
 $2 V_\text{max}$. This is Doppler velocity aliasing.
 
-```math
+$$
 v_\text{meas} = v_\text{true} - 2 V_\text{max}\cdot
-\mathrm{round}\!\Big(\frac{v_\text{true}}{2 V_\text{max}}\Big)
-```
+\mathrm{round}\negthinspace \Big(\frac{v_\text{true}}{2 V_\text{max}}\Big)
+$$
 
 In this repository's default configuration, $V_\text{max} \approx \pm 16.1$ m/s (≈ ±58 km/h). For example,
 a target with a true radial velocity of **$-25$ m/s (receding)** is observed as
@@ -230,20 +230,20 @@ describe them in turn.
 If you transmit **two kinds** of waveform with different chirp periods $T_c$, the wrap-around velocities
 differ for each:
 
-```math
+$$
 V_\text{max}^{(1)} = \frac{\lambda}{4 T_c^{(1)}}, \qquad
 V_\text{max}^{(2)} = \frac{\lambda}{4 T_c^{(2)}}
-```
+$$
 
 For a true velocity, the two measurements $v_1, v_2$ are consistent, but a folded (false) velocity is
 not. Among the candidates obtained by unwrapping $v_1$ in steps of $2 V_\text{max}^{(1)}$, choosing the
 one that **best matches $v_2$ when viewed in the other window $2 V_\text{max}^{(2)}$** determines the
 true value:
 
-```math
-v_\text{true} = \arg\min_{v\,\in\,\{\,v_1 + 2 V_\text{max}^{(1)} k\,\}}
+$$
+v_\text{true} = \arg\min_{v\thinspace \in\thinspace \{\thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \}}
 \big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
-```
+$$
 
 This resolves the ambiguity **in a single frame, immediately**, without synthesis (no tracker needed),
 and extends the unambiguous range up to the least common multiple of the two periods. The cost is that
@@ -253,7 +253,7 @@ different chirp times and take the difference" method you asked about).
 > Implementation: `signal::dealias_velocity_dual_prf(v1, vmax1, v2, vmax2, v_search_max)`
 > (`include/radarcore/signal/doppler_ambiguity.hpp`). The test
 > `EndToEndTwoChirpPeriodsResolveFastTarget` in `tests/test_doppler_ambiguity.cpp` synthesizes two
-> waveforms with $T_c=60\,\mu s$ and $48\,\mu s$ using `FmcwSynthesizer` and verifies the path that
+> waveforms with $T_c=60\thinspace \mu s$ and $48\thinspace \mu s$ using `FmcwSynthesizer` and verifies the path that
 > recovers **25 m/s** from the folded velocities of both Range-Doppler maps.
 
 #### Method B: Range-rate consistency — the tracker resolves it across frames (this repository's default)
@@ -263,11 +263,11 @@ from the **position time series**. The **range-rate** $\dot R = (\mathbf{r}\cdot
 derived from position differences, has no $\pm\pi$ constraint and **does not fold**, so it is used as
 the reference to choose the wrap-around branch $k$:
 
-```math
-k = \mathrm{round}\!\Big(\frac{v_\text{ref} - v_\text{meas}}{2 V_\text{max}}\Big),
+$$
+k = \mathrm{round}\negthinspace \Big(\frac{v_\text{ref} - v_\text{meas}}{2 V_\text{max}}\Big),
 \qquad
 v_\text{true} \approx v_\text{meas} + k\cdot 2 V_\text{max}
-```
+$$
 
 While this requires only a single waveform, it cannot resolve the ambiguity until the track is
 established (the several frames it takes for the Cartesian velocity to converge), and it does not work
@@ -300,9 +300,9 @@ In a uniform linear array (ULA: Uniform Linear Array), when a target is offset b
 boresight (straight ahead), the phase of the echo arriving at adjacent antennas shifts by a constant
 amount:
 
-```math
+$$
 \Delta\phi_\text{rx} = 2\pi \cdot \frac{d}{\lambda}\sin\theta
-```
+$$
 
 (where $d$ is the antenna element spacing, usually $d = \lambda/2$).
 Taking an FFT of this phase gradient along the receive-channel axis gives a peak whose location
@@ -318,9 +318,9 @@ rx3:  ●                          φ + 3Δφ_rx
 
 **Angle resolution** is set by the **aperture** of the entire virtual array.
 
-```math
-\Delta\theta \approx \frac{2}{N_\text{virt}}\, \text{[rad]}
-```
+$$
+\Delta\theta \approx \frac{2}{N_\text{virt}}\thinspace  \text{[rad]}
+$$
 
 (where $N_\text{virt}$ is the number of virtual antennas; MIMO can increase it).
 With $d = \lambda/2$, the array can **cover $\pm 90$ degrees without aliasing**, which is just right —
@@ -377,11 +377,11 @@ of 0."** When the ego vehicle travels at speed $|v|$, the radial (Doppler) veloc
 object is determined by its angle of arrival $\theta$ (the equations below are for the vector
 explanation and are not the actual algorithm itself):
 
-```math
-v_d = |v|\,\sin\theta
+$$
+v_d = |v|\thinspace \sin\theta
 \quad\Rightarrow\quad
-\theta_\text{doppler} = \arcsin\!\Big(\frac{v_d}{|v|}\Big)
-```
+\theta_\text{doppler} = \arcsin\negthinspace \Big(\frac{v_d}{|v|}\Big)
+$$
 
 - $v_{d1} = |v|\sin\theta_1 > 0$ (a stationary object toward the front)
 - $v_{d2} = |v|\sin 0 = 0$ (a stationary object directly to the side)
@@ -398,10 +398,10 @@ ego speed is more accurate than the Angle-FFT peak angle $\theta_\text{fft}$** (
 resolution). So the algorithm compares the two and estimates and corrects their difference as the
 **mounting-angle offset**:
 
-```math
-\Delta\theta_\text{mount} \;=\; \theta_\text{fft} - \theta_\text{doppler}
+$$
+\Delta\theta_\text{mount} \thickspace =\thickspace  \theta_\text{fft} - \theta_\text{doppler}
 \qquad(\text{for a stationary object})
-```
+$$
 
 This correction requires the **ego speed and yaw rate** (vehicle input signals) and **identification of
 stationary objects**. The relationship to the vehicle input signals corresponds to F-06 / SM-11 in the
@@ -420,12 +420,12 @@ arrival" — can also be used in a filter that **removes the stationary objects 
 ego vehicle travels at speed $V_s$, the radial (Doppler) velocity of stationary objects traces a
 **sinusoid** (velocity profile) versus azimuth $\theta$:
 
-```math
-\boxed{\;
-V_r(\theta) \;=\; V_s \cdot \cos(\theta + \alpha)
-\;}
+$$
+\boxed{\thickspace 
+V_r(\theta) \thickspace =\thickspace  V_s \cdot \cos(\theta + \alpha)
+\thickspace }
 \qquad(V_s:\ \text{ego speed},\ \ \alpha:\ \text{sensor mounting angle})
-```
+$$
 
 If you plot the detections on the radial-velocity ↔ azimuth plane, **all stationary objects fall on
 this single sinusoid**. If $V_s$ and $\alpha$ are known, simply erasing the points on this curve

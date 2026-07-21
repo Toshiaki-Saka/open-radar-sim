@@ -125,28 +125,28 @@ Implementation: `src/tracking/kalman.cpp`
 ### 3.1 Model definition
 
 **State vector**:
-```math
+$$
 \mathbf{x} = \begin{bmatrix} x  \cr  y  \cr  v_x  \cr  v_y \end{bmatrix}
-```
+$$
 
 **Measurement vector**:
-```math
+$$
 \mathbf{z} = \begin{bmatrix} x_\text{obs}  \cr  y_\text{obs} \end{bmatrix}
-```
+$$
 
 **State equation**:
-```math
-\mathbf{x}_{k+1} = F(\Delta t)\,\mathbf{x}_k + \mathbf{w}_k, \quad \mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q(\Delta t))
-```
+$$
+\mathbf{x}_{k+1} = F(\Delta t)\thinspace \mathbf{x}_k + \mathbf{w}_k, \quad \mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q(\Delta t))
+$$
 
 **Measurement equation**:
-```math
-\mathbf{z}_k = H\,\mathbf{x}_k + \mathbf{v}_k, \quad \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
-```
+$$
+\mathbf{z}_k = H\thinspace \mathbf{x}_k + \mathbf{v}_k, \quad \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
+$$
 
 ### 3.2 `transition(dt)` — state transition matrix $F$
 
-```math
+$$
 F(\Delta t) =
 \begin{bmatrix}
 1 & 0 & \Delta t & 0  \cr 
@@ -154,7 +154,7 @@ F(\Delta t) =
 0 & 0 & 1 & 0  \cr 
 0 & 0 & 0 & 1
 \end{bmatrix}
-```
+$$
 
 This is the matrix form of integrating the constant-velocity model. The
 relations $x \leftarrow x + v_x \Delta t$ and $v_x \leftarrow v_x$ appear in the
@@ -174,7 +174,7 @@ Represents "the acceleration, deceleration, and turning that the
 constant-velocity model cannot explain." Assuming independent white
 acceleration noise $\sigma_a$ [m/s²] per axis,
 
-```math
+$$
 Q(\Delta t) = \sigma_a^2
 \begin{bmatrix}
 \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt]
@@ -182,24 +182,24 @@ Q(\Delta t) = \sigma_a^2
 \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt]
 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2
 \end{bmatrix}
-```
+$$
 
 **Derivation**: when continuous-time acceleration
 $a(\tau) \sim \mathcal{N}(0, \sigma_a^2)$ acts over $[0, \Delta t]$, the changes
 in position and velocity are
 
-```math
-\delta x = \int_0^{\Delta t} (\Delta t - \tau)\,a(\tau)\,d\tau, \quad
-\delta v = \int_0^{\Delta t} a(\tau)\,d\tau
-```
+$$
+\delta x = \int_0^{\Delta t} (\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau, \quad
+\delta v = \int_0^{\Delta t} a(\tau)\thinspace d\tau
+$$
 
 Computing their variances and covariance:
 
-```math
+$$
 \mathrm{Var}[\delta x] = \sigma_a^2 \frac{\Delta t^4}{4}, \quad
 \mathrm{Var}[\delta v] = \sigma_a^2 \Delta t^2, \quad
 \mathrm{Cov}[\delta x, \delta v] = \sigma_a^2 \frac{\Delta t^3}{2}
-```
+$$
 
 Because the $x$ and $y$ axes are independent, the structure is block-diagonal.
 
@@ -214,10 +214,10 @@ Q(0,2) = Q(2,0) = Q(1,3) = Q(3,1) = sa2 * dt3 / 2.0;
 
 ### 3.4 Measurement matrix $H$ and measurement noise $R$
 
-```math
+$$
 H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}, \quad
 R = \sigma_r^2 I_2
-```
+$$
 
 $H$ is the projection matrix that extracts only $(x, y)$ from the state. It is
 not defined as a standalone function; it is cached as `H_matrix()` in an
@@ -227,18 +227,18 @@ anonymous namespace within `kalman.cpp`.
 
 Creates a Track from the first measurement $\mathbf{z} = (x_0, y_0)^\top$.
 
-```math
+$$
 \hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}
-```
+$$
 
-```math
+$$
 P_0 = \begin{bmatrix}
 \sigma_r^2 & 0 & 0 & 0  \cr 
 0 & \sigma_r^2 & 0 & 0  \cr 
 0 & 0 & 100 & 0  \cr 
 0 & 0 & 0 & 100
 \end{bmatrix}
-```
+$$
 
 Why the initial velocity uncertainty is set to $100\ [\text{m/s}]^2$ (standard
 deviation 10 m/s): because a single frame's measurement gives no information
@@ -257,13 +257,13 @@ t.misses = 0;
 
 ### 3.6 `predict(t, dt)` — prediction step
 
-```math
-\hat{\mathbf{x}}_{k|k-1} = F(\Delta t)\,\hat{\mathbf{x}}_{k-1|k-1}
-```
+$$
+\hat{\mathbf{x}}_{k|k-1} = F(\Delta t)\thinspace \hat{\mathbf{x}}_{k-1|k-1}
+$$
 
-```math
-P_{k|k-1} = F(\Delta t)\,P_{k-1|k-1}\,F(\Delta t)^\top + Q(\Delta t)
-```
+$$
+P_{k|k-1} = F(\Delta t)\thinspace P_{k-1|k-1}\thinspace F(\Delta t)^\top + Q(\Delta t)
+$$
 
 When `dt <= 0`, it does nothing (protection for the case where `last_time` is
 unset on the first frame).
@@ -279,9 +279,9 @@ t.P = F * t.P * F.transpose() + Q;
 
 ### 3.7 `innovation_covariance(t)` — innovation covariance $S$
 
-```math
-S = H\,P_{k|k-1}\,H^\top + R
-```
+$$
+S = H\thinspace P_{k|k-1}\thinspace H^\top + R
+$$
 
 $S$ is a $2 \times 2$ matrix: the "projection of the prediction-error ellipse
 into measurement space" plus the measurement noise. It is used by both
@@ -290,10 +290,10 @@ can reuse it.
 
 ### 3.8 `mahalanobis_sq(t, z)` — squared Mahalanobis distance
 
-```math
+$$
 d^2 = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
-\mathbf{y} = \mathbf{z} - H\,\hat{\mathbf{x}}_{k|k-1}
-```
+\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
+$$
 
 **Implementation note**: rather than computing $S^{-1}$ directly, it uses
 `S.ldlt().solve(y)` to obtain $S^{-1}\mathbf{y}$ in a numerically stable way
@@ -302,28 +302,28 @@ is appropriate.
 
 ### 3.9 `update(t, z, now)` — update step
 
-```math
-\mathbf{y} = \mathbf{z} - H\,\hat{\mathbf{x}}_{k|k-1}
+$$
+\mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
 \quad (\text{innovation})
-```
+$$
 
-```math
-S = H\,P_{k|k-1}\,H^\top + R
+$$
+S = H\thinspace P_{k|k-1}\thinspace H^\top + R
 \quad (\text{innovation covariance})
-```
+$$
 
-```math
-K = P_{k|k-1}\,H^\top\,S^{-1}
+$$
+K = P_{k|k-1}\thinspace H^\top\thinspace S^{-1}
 \quad (\text{Kalman gain, } 4 \times 2)
-```
+$$
 
-```math
-\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K\,\mathbf{y}
-```
+$$
+\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K\thinspace \mathbf{y}
+$$
 
-```math
-P_{k|k} = (I_4 - K H)\,P_{k|k-1}
-```
+$$
+P_{k|k} = (I_4 - K H)\thinspace P_{k|k-1}
+$$
 
 As side effects it executes `t.last_update_time_s = now`, `++t.hits`, and
 `t.misses = 0`.
@@ -357,10 +357,10 @@ std::vector<int> hungarian_assign(
 For $m$ tracks (rows) and $n$ detections (columns), it finds the one-to-one
 correspondence that minimizes the total cost:
 
-```math
-\pi^* = \arg\min_{\pi} \sum_{i=1}^{m} C_{i,\pi(i)}
+$$
+\pi^{\ast} = \arg\min_{\pi} \sum_{i=1}^{m} C_{i,\pi(i)}
 \quad \text{s.t. } \pi \text{ is injective}
-```
+$$
 
 - When $m < n$: all tracks are assigned ($n - m$ detections are left over)
 - When $m > n$: at most $n$ tracks are assigned, and $m - n$ tracks get `-1`
@@ -478,14 +478,14 @@ Setting it to `0.0` disables spawn suppression.
 
 Parameters of the M-of-N confirmation rule.
 
-```math
-\text{Tentative} \to \text{Confirmed} \;\Leftrightarrow\; \text{hits} \ge M
-```
+$$
+\text{Tentative} \to \text{Confirmed} \thickspace \Leftrightarrow\thickspace  \text{hits} \ge M
+$$
 
-```math
-\text{Tentative} \to \text{Deleted} \;\Leftrightarrow\;
-\text{frames\_alive} \ge N \;\land\; \text{hits} < M
-```
+$$
+\text{Tentative} \to \text{Deleted} \thickspace \Leftrightarrow\thickspace 
+\text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+$$
 
 | $M$ | $N$ | Meaning |
 |-----|-----|------|
