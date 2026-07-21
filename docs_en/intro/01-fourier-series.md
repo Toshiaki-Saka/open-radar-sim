@@ -13,8 +13,8 @@ discovered the following **trigonometric series**.
 ```math
 \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\cos\!\big((2n+1)x\big) \;=\;
 \begin{cases}
-\dfrac{\pi}{4} & |x| < \dfrac{\pi}{2} \\
-0                & x = \pm\dfrac{\pi}{2} \\
+\dfrac{\pi}{4} & |x| < \dfrac{\pi}{2}  \cr 
+0                & x = \pm\dfrac{\pi}{2}  \cr 
 -\dfrac{\pi}{4}  & \dfrac{\pi}{2} < |x| < \pi
 \end{cases}
 ```
@@ -148,8 +148,8 @@ To find the Fourier coefficients, we use an important property of trigonometric 
 ```math
 \int_{-\pi}^{\pi} \cos(mx)\cos(nx)\,dx \;=\;
 \begin{cases}
-\pi & m = n \neq 0 \\
-2\pi & m = n = 0 \\
+\pi & m = n \neq 0  \cr 
+2\pi & m = n = 0  \cr 
 0   & m \neq n
 \end{cases}
 ```
@@ -157,7 +157,7 @@ To find the Fourier coefficients, we use an important property of trigonometric 
 ```math
 \int_{-\pi}^{\pi} \sin(mx)\sin(nx)\,dx \;=\;
 \begin{cases}
-\pi & m = n \neq 0 \\
+\pi & m = n \neq 0  \cr 
 0   & \text{otherwise}
 \end{cases}
 ```
@@ -203,7 +203,7 @@ as well.
 ```math
 \boxed{\;
 \begin{aligned}
-a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(nx)\,dx \quad (n \geq 0)\\
+a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(nx)\,dx \quad (n \geq 0) \cr 
 b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\,dx \quad (n \geq 1)
 \end{aligned}
 \;}
@@ -221,7 +221,7 @@ $(-\pi, \pi]$,
 ```math
 f(x) \;=\;
 \begin{cases}
-+1 & 0 < x < \pi \\
++1 & 0 < x < \pi  \cr 
 -1 & -\pi < x < 0
 \end{cases}
 ```
@@ -241,7 +241,7 @@ $\cos(n\pi)$ equals $-1$ when $n$ is odd and $+1$ when $n$ is even. Therefore
 ```math
 b_n \;=\;
 \begin{cases}
-\dfrac{4}{n\pi} & n \text{ odd} \\
+\dfrac{4}{n\pi} & n \text{ odd}  \cr 
 0               & n \text{ even}
 \end{cases}
 ```
@@ -328,7 +328,7 @@ $t$ and period $T$.
 ```math
 f(t) \;=\;
 \begin{cases}
-+1 & 0 \le t \le \tfrac{T}{2} \\
++1 & 0 \le t \le \tfrac{T}{2}  \cr 
 -1 & -\tfrac{T}{2} \le t \le 0
 \end{cases}
 ```

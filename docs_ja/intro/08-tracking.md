@@ -52,7 +52,7 @@ CFAR 検出は各フレームで独立に動くため、同一フレームの出
 トラック 1 本の状態を 4 次元ベクトル
 
 ```math
-\mathbf{x} = \begin{bmatrix} x \\ y \\ v_x \\ v_y \end{bmatrix}
+\mathbf{x} = \begin{bmatrix} x  \cr  y  \cr  v_x  \cr  v_y \end{bmatrix}
 ```
 
 で表します。$x, y$ は 2 次元デカルト座標 [m]、$v_x, v_y$ は速度 [m/s] です。
@@ -77,9 +77,9 @@ v_{y,k+1} = v_{y,k}
 ```math
 F(\Delta t) =
 \begin{bmatrix}
-1 & 0 & \Delta t & 0 \\
-0 & 1 & 0 & \Delta t \\
-0 & 0 & 1 & 0 \\
+1 & 0 & \Delta t & 0  \cr 
+0 & 1 & 0 & \Delta t  \cr 
+0 & 0 & 1 & 0  \cr 
 0 & 0 & 0 & 1
 \end{bmatrix}
 ```
@@ -102,9 +102,9 @@ F(\Delta t) =
 ```math
 Q(\Delta t) = \sigma_a^2
 \begin{bmatrix}
-\dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0 \\[6pt]
-0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} \\[6pt]
-\dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0 \\[6pt]
+\dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr [6pt]
+0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr [6pt]
+\dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [6pt]
 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2
 \end{bmatrix}
 ```
@@ -142,7 +142,7 @@ return sa2 * Q;
 ```math
 H =
 \begin{bmatrix}
-1 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0  \cr 
 0 & 1 & 0 & 0
 \end{bmatrix}
 ```
@@ -279,12 +279,12 @@ t.P = (I - K * H) * t.P;
 最初の観測 $\mathbf{z}_0 = (x_0, y_0)$ からトラックを生成するとき:
 
 ```math
-\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0 \\ y_0 \\ 0 \\ 0 \end{bmatrix}, \quad
+\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}, \quad
 P_0 =
 \begin{bmatrix}
-\sigma_r^2 & 0 & 0 & 0 \\
-0 & \sigma_r^2 & 0 & 0 \\
-0 & 0 & \sigma_{v,\text{init}}^2 & 0 \\
+\sigma_r^2 & 0 & 0 & 0  \cr 
+0 & \sigma_r^2 & 0 & 0  \cr 
+0 & 0 & \sigma_{v,\text{init}}^2 & 0  \cr 
 0 & 0 & 0 & \sigma_{v,\text{init}}^2
 \end{bmatrix}
 ```
@@ -345,7 +345,7 @@ d^2(\mathbf{z}) = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
 ```math
 C_{ij} =
 \begin{cases}
-d^2(\mathbf{z}_j;\,\text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate} \\
+d^2(\mathbf{z}_j;\,\text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate}  \cr 
 +\infty & \text{otherwise}
 \end{cases}
 ```

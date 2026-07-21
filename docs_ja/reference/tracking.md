@@ -124,12 +124,12 @@ M-of-N ウィンドウ超過の判定に使います:
 
 **状態ベクトル**:
 ```math
-\mathbf{x} = \begin{bmatrix} x \\ y \\ v_x \\ v_y \end{bmatrix}
+\mathbf{x} = \begin{bmatrix} x  \cr  y  \cr  v_x  \cr  v_y \end{bmatrix}
 ```
 
 **観測ベクトル**:
 ```math
-\mathbf{z} = \begin{bmatrix} x_\text{obs} \\ y_\text{obs} \end{bmatrix}
+\mathbf{z} = \begin{bmatrix} x_\text{obs}  \cr  y_\text{obs} \end{bmatrix}
 ```
 
 **状態方程式**:
@@ -147,9 +147,9 @@ M-of-N ウィンドウ超過の判定に使います:
 ```math
 F(\Delta t) =
 \begin{bmatrix}
-1 & 0 & \Delta t & 0 \\
-0 & 1 & 0 & \Delta t \\
-0 & 0 & 1 & 0 \\
+1 & 0 & \Delta t & 0  \cr 
+0 & 1 & 0 & \Delta t  \cr 
+0 & 0 & 1 & 0  \cr 
 0 & 0 & 0 & 1
 \end{bmatrix}
 ```
@@ -173,9 +173,9 @@ F(1, 3) = dt;
 ```math
 Q(\Delta t) = \sigma_a^2
 \begin{bmatrix}
-\tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0 \\[4pt]
-0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} \\[4pt]
-\tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0 \\[4pt]
+\tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt]
+0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr [4pt]
+\tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt]
 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2
 \end{bmatrix}
 ```
@@ -210,7 +210,7 @@ Q(0,2) = Q(2,0) = Q(1,3) = Q(3,1) = sa2 * dt3 / 2.0;
 ### 3.4 観測行列 $H$ と観測ノイズ $R$
 
 ```math
-H = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{bmatrix}, \quad
+H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}, \quad
 R = \sigma_r^2 I_2
 ```
 
@@ -223,14 +223,14 @@ $H$ は状態から $(x, y)$ だけを取り出す射影行列です。
 最初の観測 $\mathbf{z} = (x_0, y_0)^\top$ から Track を生成します。
 
 ```math
-\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0 \\ y_0 \\ 0 \\ 0 \end{bmatrix}
+\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}
 ```
 
 ```math
 P_0 = \begin{bmatrix}
-\sigma_r^2 & 0 & 0 & 0 \\
-0 & \sigma_r^2 & 0 & 0 \\
-0 & 0 & 100 & 0 \\
+\sigma_r^2 & 0 & 0 & 0  \cr 
+0 & \sigma_r^2 & 0 & 0  \cr 
+0 & 0 & 100 & 0  \cr 
 0 & 0 & 0 & 100
 \end{bmatrix}
 ```

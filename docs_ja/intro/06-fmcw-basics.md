@@ -209,8 +209,8 @@ A\,\sin\!\left(2\pi S\,\tfrac{2d}{c}\,t + \phi\right)
 
 ```math
 \begin{aligned}
-\phi=0:\quad & AB\,(\cos 0 + \sin 0) = AB \\
-\phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\,AB \\
+\phi=0:\quad & AB\,(\cos 0 + \sin 0) = AB  \cr 
+\phi=\tfrac{\pi}{3}:\quad & AB\left(\cos\tfrac{\pi}{3} + \sin\tfrac{\pi}{3}\right) = 1.366\,AB  \cr 
 \phi=\tfrac{2\pi}{3}:\quad & AB\left(\cos\tfrac{2\pi}{3} + \sin\tfrac{2\pi}{3}\right) = 0.366\,AB
 \end{aligned}
 ```

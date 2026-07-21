@@ -13,8 +13,8 @@
 ```math
 \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\cos\!\big((2n+1)x\big) \;=\;
 \begin{cases}
-\dfrac{\pi}{4} & |x| < \dfrac{\pi}{2} \\
-0                & x = \pm\dfrac{\pi}{2} \\
+\dfrac{\pi}{4} & |x| < \dfrac{\pi}{2}  \cr 
+0                & x = \pm\dfrac{\pi}{2}  \cr 
 -\dfrac{\pi}{4}  & \dfrac{\pi}{2} < |x| < \pi
 \end{cases}
 ```
@@ -139,8 +139,8 @@ f(x) \;=\; \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\,a_n\cos(n\omega_0 x) + b_n\
 ```math
 \int_{-\pi}^{\pi} \cos(mx)\cos(nx)\,dx \;=\;
 \begin{cases}
-\pi & m = n \neq 0 \\
-2\pi & m = n = 0 \\
+\pi & m = n \neq 0  \cr 
+2\pi & m = n = 0  \cr 
 0   & m \neq n
 \end{cases}
 ```
@@ -148,7 +148,7 @@ f(x) \;=\; \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\,a_n\cos(n\omega_0 x) + b_n\
 ```math
 \int_{-\pi}^{\pi} \sin(mx)\sin(nx)\,dx \;=\;
 \begin{cases}
-\pi & m = n \neq 0 \\
+\pi & m = n \neq 0  \cr 
 0   & \text{それ以外}
 \end{cases}
 ```
@@ -192,7 +192,7 @@ a_m \;=\; \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(mx)\,dx
 ```math
 \boxed{\;
 \begin{aligned}
-a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(nx)\,dx \quad (n \geq 0)\\
+a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(nx)\,dx \quad (n \geq 0) \cr 
 b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\,dx \quad (n \geq 1)
 \end{aligned}
 \;}
@@ -209,7 +209,7 @@ b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\,dx \quad (n \geq 1)
 ```math
 f(x) \;=\;
 \begin{cases}
-+1 & 0 < x < \pi \\
++1 & 0 < x < \pi  \cr 
 -1 & -\pi < x < 0
 \end{cases}
 ```
@@ -228,7 +228,7 @@ $\cos(n\pi)$ は $n$ が奇数なら $-1$、偶数なら $+1$。したがって
 ```math
 b_n \;=\;
 \begin{cases}
-\dfrac{4}{n\pi} & n \text{ が奇数} \\
+\dfrac{4}{n\pi} & n \text{ が奇数}  \cr 
 0               & n \text{ が偶数}
 \end{cases}
 ```
@@ -313,7 +313,7 @@ f(t) \;=\; \sum_{n=1}^{N} \frac{2}{\pi n}(-1)^{n+1}\,\sin\!\left(\frac{2\pi n t}
 ```math
 f(t) \;=\;
 \begin{cases}
-+1 & 0 \le t \le \tfrac{T}{2} \\
++1 & 0 \le t \le \tfrac{T}{2}  \cr 
 -1 & -\tfrac{T}{2} \le t \le 0
 \end{cases}
 ```

@@ -56,10 +56,10 @@ r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
 直交座標で点 $(x,y)$ を原点まわりに角度 $\phi$ だけ回すと、新しい点は
 
 ```math
-\begin{pmatrix} x' \\ y' \end{pmatrix}
+\begin{pmatrix} x'  \cr  y' \end{pmatrix}
 =
-\underbrace{\begin{pmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{pmatrix}}_{\text{回転行列}}
-\begin{pmatrix} x \\ y \end{pmatrix}
+\underbrace{\begin{pmatrix} \cos\phi & -\sin\phi  \cr  \sin\phi & \cos\phi \end{pmatrix}}_{\text{回転行列}}
+\begin{pmatrix} x  \cr  y \end{pmatrix}
 ```
 
 と **行列の掛け算** で書けます。一方、極座標なら回転は偏角に足すだけ:
@@ -155,7 +155,7 @@ FMCW レーダーで「位相がチャープごとに進む」「アンテナご
 ```math
 \begin{aligned}
 a_n\cos(nx) + b_n\sin(nx)
-&= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j} \\
+&= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j}  \cr 
 &= \underbrace{\frac{a_n - j b_n}{2}}_{=:\,c_n}\, e^{jnx}
  + \underbrace{\frac{a_n + j b_n}{2}}_{=:\,c_{-n}}\, e^{-jnx}
 \end{aligned}
@@ -181,7 +181,7 @@ f(x) \;=\; \sum_{n=-\infty}^{\infty} c_n\, e^{jnx}
 = \int_{-\pi}^{\pi} e^{j(n-m)x}\, dx
 =
 \begin{cases}
-2\pi & n = m \\
+2\pi & n = m  \cr 
 0   & n \neq m
 \end{cases}
 ```
@@ -241,7 +241,7 @@ c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e
      = -\frac{1}{j\pi n}\big(\cos\pi n - 1\big)
      =
 \begin{cases}
-\dfrac{2}{j\pi n} & n\ \text{が奇数} \\
+\dfrac{2}{j\pi n} & n\ \text{が奇数}  \cr 
 0 & n\ \text{が偶数}
 \end{cases}
 ```

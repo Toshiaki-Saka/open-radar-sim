@@ -61,10 +61,10 @@ In Cartesian coordinates, rotating a point $(x,y)$ about the origin by an angle 
 new point
 
 ```math
-\begin{pmatrix} x' \\ y' \end{pmatrix}
+\begin{pmatrix} x'  \cr  y' \end{pmatrix}
 =
-\underbrace{\begin{pmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{pmatrix}}_{\text{rotation matrix}}
-\begin{pmatrix} x \\ y \end{pmatrix}
+\underbrace{\begin{pmatrix} \cos\phi & -\sin\phi  \cr  \sin\phi & \cos\phi \end{pmatrix}}_{\text{rotation matrix}}
+\begin{pmatrix} x  \cr  y \end{pmatrix}
 ```
 
 which is written as a **matrix multiplication**. In polar coordinates, on the other hand,
@@ -167,7 +167,7 @@ We substitute Euler's formula into the Chapter 1 formula.
 ```math
 \begin{aligned}
 a_n\cos(nx) + b_n\sin(nx)
-&= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j} \\
+&= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j}  \cr 
 &= \underbrace{\frac{a_n - j b_n}{2}}_{=:\,c_n}\, e^{jnx}
  + \underbrace{\frac{a_n + j b_n}{2}}_{=:\,c_{-n}}\, e^{-jnx}
 \end{aligned}
@@ -193,7 +193,7 @@ Orthogonality also has a complex version. The inner product of $e^{jnx}$ and $e^
 = \int_{-\pi}^{\pi} e^{j(n-m)x}\, dx
 =
 \begin{cases}
-2\pi & n = m \\
+2\pi & n = m  \cr 
 0   & n \neq m
 \end{cases}
 ```
@@ -255,7 +255,7 @@ c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e
      = -\frac{1}{j\pi n}\big(\cos\pi n - 1\big)
      =
 \begin{cases}
-\dfrac{2}{j\pi n} & n\ \text{odd} \\
+\dfrac{2}{j\pi n} & n\ \text{odd}  \cr 
 0 & n\ \text{even}
 \end{cases}
 ```

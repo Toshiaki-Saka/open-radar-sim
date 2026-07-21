@@ -1,0 +1,54 @@
+site_name: open-radar-sim Documentation
+site_description: Educational documentation for an FMCW radar signal-processing simulator
+site_url: https://toshiaki-saka.github.io/open-radar-sim/
+
+# English site (default). Japanese site is built from mkdocs.ja.yml into /ja/.
+docs_dir: docs_en
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: teal
+      accent: teal
+
+extra:
+  alternate:
+    - name: English
+      link: /open-radar-sim/
+      lang: en
+    - name: 日本語
+      link: /open-radar-sim/ja/
+      lang: ja
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      # Render ```math fenced blocks as MathJax (same ```math syntax renders
+      # both on github.com file view and on this site).
+      custom_fences:
+        - name: math
+          class: arithmatex
+          format: !!python/name:pymdownx.arithmatex.fence_generic_format
+  - pymdownx.inlinehilite
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - admonition
+  - pymdownx.details
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

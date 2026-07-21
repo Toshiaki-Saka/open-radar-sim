@@ -54,7 +54,7 @@ tracking).
 The state of a single track is expressed as a 4-dimensional vector
 
 ```math
-\mathbf{x} = \begin{bmatrix} x \\ y \\ v_x \\ v_y \end{bmatrix}
+\mathbf{x} = \begin{bmatrix} x  \cr  y  \cr  v_x  \cr  v_y \end{bmatrix}
 ```
 
 Here $x, y$ are 2D Cartesian coordinates [m] and $v_x, v_y$ are velocities [m/s].
@@ -80,9 +80,9 @@ where the **state transition matrix** $F$ is
 ```math
 F(\Delta t) =
 \begin{bmatrix}
-1 & 0 & \Delta t & 0 \\
-0 & 1 & 0 & \Delta t \\
-0 & 0 & 1 & 0 \\
+1 & 0 & \Delta t & 0  \cr 
+0 & 1 & 0 & \Delta t  \cr 
+0 & 0 & 1 & 0  \cr 
 0 & 0 & 0 & 1
 \end{bmatrix}
 ```
@@ -106,9 +106,9 @@ discrete-time process noise matrix is
 ```math
 Q(\Delta t) = \sigma_a^2
 \begin{bmatrix}
-\dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0 \\[6pt]
-0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} \\[6pt]
-\dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0 \\[6pt]
+\dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr [6pt]
+0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr [6pt]
+\dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [6pt]
 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2
 \end{bmatrix}
 ```
@@ -149,7 +149,7 @@ the state:
 ```math
 H =
 \begin{bmatrix}
-1 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0  \cr 
 0 & 1 & 0 & 0
 \end{bmatrix}
 ```
@@ -298,12 +298,12 @@ t.P = (I - K * H) * t.P;
 When creating a track from the first measurement $\mathbf{z}_0 = (x_0, y_0)$:
 
 ```math
-\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0 \\ y_0 \\ 0 \\ 0 \end{bmatrix}, \quad
+\hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}, \quad
 P_0 =
 \begin{bmatrix}
-\sigma_r^2 & 0 & 0 & 0 \\
-0 & \sigma_r^2 & 0 & 0 \\
-0 & 0 & \sigma_{v,\text{init}}^2 & 0 \\
+\sigma_r^2 & 0 & 0 & 0  \cr 
+0 & \sigma_r^2 & 0 & 0  \cr 
+0 & 0 & \sigma_{v,\text{init}}^2 & 0  \cr 
 0 & 0 & 0 & \sigma_{v,\text{init}}^2
 \end{bmatrix}
 ```
@@ -367,7 +367,7 @@ distance $d^2$, with out-of-gate combinations set to $+\infty$:
 ```math
 C_{ij} =
 \begin{cases}
-d^2(\mathbf{z}_j;\,\text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate} \\
+d^2(\mathbf{z}_j;\,\text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate}  \cr 
 +\infty & \text{otherwise}
 \end{cases}
 ```
