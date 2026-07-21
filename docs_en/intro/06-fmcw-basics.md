@@ -145,7 +145,7 @@ $\text{IQ}[rx][c][s]$ for a single point reflector (range $R$, velocity $v$, azi
 amplitude $A$) becomes the **product of the following three phases**.
 
 $$
-\boxed{\thickspace \text{IQ}[rx][c][s] \thickspace =\thickspace A \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[\thinspace f_\text{beat} \cdot s\thinspace  T_s \thickspace +\thickspace f_\text{Doppler} \cdot c\thinspace  T_c^\text{period} \thickspace +\thickspace \tfrac{d}{\lambda}\sin\theta \cdot rx \thinspace \big]\thinspace \Big\} \thickspace }
+\boxed{\thickspace \text{IQ}[rx][c][s] \thickspace =\thickspace A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace f_\text{beat} \cdot s\thinspace  T_s \thickspace +\thickspace f_\text{Doppler} \cdot c\thinspace  T_c^\text{period} \thickspace +\thickspace \tfrac{d}{\lambda}\sin\theta \cdot rx \thinspace \big]\thinspace \Big\rbrace  \thickspace }
 $$
 
 - $f_\text{beat} = 2\mu R / c$ … the frequency along the sample axis (**range → beat frequency**)
@@ -219,7 +219,7 @@ reason the Doppler FFT of Chapter 5 can extract velocity.
 When multiple reflectors are present at once, you simply **sum the equation above over all reflectors**.
 
 $$
-\text{IQ}[rx][c][s] \thickspace =\thickspace  \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[ f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx \big]\thinspace \Big\} \thickspace +\thickspace  n[rx][c][s]
+\text{IQ}[rx][c][s] \thickspace =\thickspace  \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[ f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx \big]\thinspace \Big\rbrace  \thickspace +\thickspace  n[rx][c][s]
 $$
 
 Finally, adding **complex Gaussian noise** as $n[\cdot]$ produces an approximation of a real received

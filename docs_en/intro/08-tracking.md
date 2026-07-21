@@ -440,7 +440,7 @@ However, **any detection within a radius $r_\text{spawn}$ of an existing non-del
 is skipped**.
 
 $$
-\|\mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\|_2 < r_\text{spawn} \thickspace \Rightarrow\thickspace  \text{skip creating a new track}
+\Vert \mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\Vert _2 < r_\text{spawn} \thickspace \Rightarrow\thickspace  \text{skip creating a new track}
 $$
 
 Default: $r_\text{spawn} = 1.5$ m. This prevents duplicate tracks from being spawned one

@@ -148,7 +148,7 @@ $f(t) = \cos(\omega_0 t)$ のフーリエ変換は、$\omega = \pm\omega_0$ に�
 **2 本のデルタ関数**になります。
 
 $$
-\mathcal{F}\{\cos(\omega_0 t)\} = \pi\big[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)\big]
+\mathcal{F}\lbrace \cos(\omega_0 t)\rbrace  = \pi\big[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)\big]
 $$
 
 ```
@@ -201,7 +201,7 @@ $$
 ### 線形性
 
 $$
-\mathcal{F}\{a f(t) + b g(t)\} = a F(\omega) + b G(\omega)
+\mathcal{F}\lbrace a f(t) + b g(t)\rbrace  = a F(\omega) + b G(\omega)
 $$
 
 複数の反射が混じった信号は、各反射のスペクトルの和になります。
@@ -210,7 +210,7 @@ $$
 ### 時間シフト
 
 $$
-\mathcal{F}\{f(t - t_0)\} = e^{-j\omega t_0}\thinspace  F(\omega)
+\mathcal{F}\lbrace f(t - t_0)\rbrace  = e^{-j\omega t_0}\thinspace  F(\omega)
 $$
 
 時間遅延は **周波数領域で位相だけが変わる** ことに対応します。FMCW で目標までの
@@ -220,7 +220,7 @@ $$
 ### 周波数シフト
 
 $$
-\mathcal{F}\{e^{j\omega_0 t}\thinspace  f(t)\} = F(\omega - \omega_0)
+\mathcal{F}\lbrace e^{j\omega_0 t}\thinspace  f(t)\rbrace  = F(\omega - \omega_0)
 $$
 
 時間信号に複素指数を掛けると、スペクトル全体が平行移動する。これが
@@ -229,7 +229,7 @@ $$
 ### 微分
 
 $$
-\mathcal{F}\negthinspace \left\{\frac{df}{dt}\right\} = j\omega\thinspace  F(\omega)
+\mathcal{F}\negthinspace \left\lbrace \frac{df}{dt}\right\rbrace  = j\omega\thinspace  F(\omega)
 $$
 
 時間微分は周波数領域で **$j\omega$ 倍** になります。微分方程式が

@@ -415,7 +415,7 @@ JV 割り当て後、未割り当ての検出からは新規仮トラックが�
 します。
 
 $$
-\|\mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\|_2 < r_\text{spawn} \thickspace \Rightarrow\thickspace  \text{新規トラック生成をスキップ}
+\Vert \mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\Vert _2 < r_\text{spawn} \thickspace \Rightarrow\thickspace  \text{新規トラック生成をスキップ}
 $$
 
 既定値: $r_\text{spawn} = 1.5$ m。これにより、CFAR サイドローブが強反射源の

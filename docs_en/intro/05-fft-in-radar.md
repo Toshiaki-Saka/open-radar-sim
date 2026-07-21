@@ -239,7 +239,7 @@ one that **best matches $v_2$ when viewed in the other window $2 V_\text{max}^{(
 true value:
 
 $$
-v_\text{true} = \arg\min_{v\thinspace \in\thinspace \{\thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \}} \big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
+v_\text{true} = \arg\min_{v\thinspace \in\thinspace \lbrace \thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \rbrace } \big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
 $$
 
 This resolves the ambiguity **in a single frame, immediately**, without synthesis (no tracker needed),

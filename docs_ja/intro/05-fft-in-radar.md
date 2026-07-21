@@ -229,7 +229,7 @@ $v_1$ を $2 V_\text{max}^{(1)}$ 刻みで展開した候補のうち、**もう
 $2 V_\text{max}^{(2)}$ で見て $v_2$ と最も一致する** ものを選べば真値が決まります:
 
 $$
-v_\text{true} = \arg\min_{v\thinspace \in\thinspace \{\thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \}} \big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
+v_\text{true} = \arg\min_{v\thinspace \in\thinspace \lbrace \thinspace v_1 + 2 V_\text{max}^{(1)} k\thinspace \rbrace } \big|\ \mathrm{fold}(v - v_2,\ V_\text{max}^{(2)})\ \big|
 $$
 
 合成不要(トラッカー不要)で **1 フレーム・即時** に判定でき、2 周期の最小公倍数まで

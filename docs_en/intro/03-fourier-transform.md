@@ -154,7 +154,7 @@ The Fourier transform of $f(t) = \cos(\omega_0 t)$ becomes **two delta functions
 $\omega = \pm\omega_0$.
 
 $$
-\mathcal{F}\{\cos(\omega_0 t)\} = \pi\big[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)\big]
+\mathcal{F}\lbrace \cos(\omega_0 t)\rbrace  = \pi\big[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)\big]
 $$
 
 ```
@@ -209,7 +209,7 @@ Let us establish four properties that come up frequently in radar signal process
 ### Linearity
 
 $$
-\mathcal{F}\{a f(t) + b g(t)\} = a F(\omega) + b G(\omega)
+\mathcal{F}\lbrace a f(t) + b g(t)\rbrace  = a F(\omega) + b G(\omega)
 $$
 
 A signal in which multiple reflections are mixed becomes the sum of the spectra of the individual
@@ -219,7 +219,7 @@ the reflections together."
 ### Time Shift
 
 $$
-\mathcal{F}\{f(t - t_0)\} = e^{-j\omega t_0}\thinspace  F(\omega)
+\mathcal{F}\lbrace f(t - t_0)\rbrace  = e^{-j\omega t_0}\thinspace  F(\omega)
 $$
 
 A time delay corresponds to **only the phase changing in the frequency domain**. In FMCW, the
@@ -229,7 +229,7 @@ $f_\text{beat}$ after dechirping ultimately comes down to this (Chapter 6).
 ### Frequency Shift
 
 $$
-\mathcal{F}\{e^{j\omega_0 t}\thinspace  f(t)\} = F(\omega - \omega_0)
+\mathcal{F}\lbrace e^{j\omega_0 t}\thinspace  f(t)\rbrace  = F(\omega - \omega_0)
 $$
 
 Multiplying a time signal by a complex exponential translates the entire spectrum. This is the
@@ -238,7 +238,7 @@ mathematical substance of **shifting frequency by mixing (multiplication)**.
 ### Differentiation
 
 $$
-\mathcal{F}\negthinspace \left\{\frac{df}{dt}\right\} = j\omega\thinspace  F(\omega)
+\mathcal{F}\negthinspace \left\lbrace \frac{df}{dt}\right\rbrace  = j\omega\thinspace  F(\omega)
 $$
 
 Time differentiation becomes **multiplication by $j\omega$** in the frequency domain. It is thanks

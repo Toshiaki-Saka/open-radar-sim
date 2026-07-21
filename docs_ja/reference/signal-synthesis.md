@@ -30,7 +30,7 @@
 1 つの反射体 $(R, v, \theta, A)$ に対する受信 IQ サンプルは、3 つの位相の積です。
 
 $$
-\text{IQ}[rx][c][s] \thickspace =\thickspace  A \cdot \exp\negthinspace \Big\{\thinspace j\thinspace  2\pi\thinspace \big[\thinspace \underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}} \thickspace +\thickspace \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}} \thickspace +\thickspace \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}} \thinspace \big]\thinspace \Big\}
+\text{IQ}[rx][c][s] \thickspace =\thickspace  A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace \underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}} \thickspace +\thickspace \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}} \thickspace +\thickspace \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}} \thinspace \big]\thinspace \Big\rbrace 
 $$
 
 複数反射体の場合はこれを足し合わせ、最後に複素ガウス雑音を加えるだけです。
