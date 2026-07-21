@@ -79,7 +79,7 @@ corner cubes.
 ## 4. Dynamic scenes and connecting to the main pipeline
 
 A time-evolving scene (`DynamicScene`) holds each object's **position, velocity,
-and geometry**, and you can take a snapshot at any time $t$.
+and geometry**, and you can take a snapshot at any time $`t`$.
 
 ```cpp
 radarcore::scene::DynamicScene world;

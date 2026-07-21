@@ -194,7 +194,7 @@ ISO 26262 で ASIL を割り当て、**性能限界・誤認識** は故障で�
 - **FRTI**(Fault Reaction Time Interval): 検出後、安全状態へ移行する時間
 - **FHTI**(Fault Handling Time Interval): FDTI + FRTI
 
-成立条件: **$FHTI = FDTI + FRTI \le FTTI$**
+成立条件: **$`FHTI = FDTI + FRTI \le FTTI`$**
 
 レーダーシステムレベルでは、上位システム(自動緊急制動 等)の安全要求から導出
 される **FTTI ≈ 600 ms** を満たすことを目標とする(前提値。実際の値は Item 定義
@@ -225,8 +225,8 @@ ISO 26262 で ASIL を割り当て、**性能限界・誤認識** は故障で�
 
 3つの根拠モデル(前提下で確保される余裕):
 
-- **縦**: $\Delta v = a \cdot FTTI$(介入までに乗る速度変化)。喪失系は $\Delta x = V \cdot FTTI$(バックアップ移行までの無制動距離)
-- **横**: $\Delta y = \tfrac{1}{2}\thinspace  a_y \cdot FTTI^2$(介入時点の横偏差)、$v_{lat} = a_y \cdot FTTI$(横速度の立ち上がり)。代表 $a_y = 3\ \mathrm{m/s^2}$(0.3g)、グリップ上限 ≈ 8 m/s²
+- **縦**: $`\Delta v = a \cdot FTTI`$(介入までに乗る速度変化)。喪失系は $`\Delta x = V \cdot FTTI`$(バックアップ移行までの無制動距離)
+- **横**: $`\Delta y = \tfrac{1}{2}\thinspace  a_y \cdot FTTI^2`$(介入時点の横偏差)、$`v_{lat} = a_y \cdot FTTI`$(横速度の立ち上がり)。代表 $`a_y = 3\ \mathrm{m/s^2}`$(0.3g)、グリップ上限 ≈ 8 m/s²
 - **イベント固定**: 火工品の展開窓・熱伝播時間など。車速に依存しない
 
 #### ステアリング系

@@ -144,15 +144,15 @@ $$
 \mathbf{z}_k = H\thinspace \mathbf{x}_k + \mathbf{v}_k, \quad \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
 $$
 
-### 3.2 `transition(dt)` — state transition matrix $F$
+### 3.2 `transition(dt)` — state transition matrix $`F`$
 
 $$
 F(\Delta t) = \begin{bmatrix} 1 & 0 & \Delta t & 0  \cr 0 & 1 & 0 & \Delta t  \cr 0 & 0 & 1 & 0  \cr 0 & 0 & 0 & 1 \end{bmatrix}
 $$
 
 This is the matrix form of integrating the constant-velocity model. The
-relations $x \leftarrow x + v_x \Delta t$ and $v_x \leftarrow v_x$ appear in the
-$(1,3)$ and $(3,3)$ elements.
+relations $`x \leftarrow x + v_x \Delta t`$ and $`v_x \leftarrow v_x`$ appear in the
+$`(1,3)`$ and $`(3,3)`$ elements.
 
 Implementation (`kalman.cpp:40`):
 
@@ -162,18 +162,18 @@ F(0, 2) = dt;
 F(1, 3) = dt;
 ```
 
-### 3.3 `process_noise(dt)` — process noise matrix $Q$
+### 3.3 `process_noise(dt)` — process noise matrix $`Q`$
 
 Represents "the acceleration, deceleration, and turning that the
 constant-velocity model cannot explain." Assuming independent white
-acceleration noise $\sigma_a$ [m/s²] per axis,
+acceleration noise $`\sigma_a`$ [m/s²] per axis,
 
 $$
 Q(\Delta t) = \sigma_a^2 \begin{bmatrix} \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt] 0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr [4pt] \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt] 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}
 $$
 
 **Derivation**: when continuous-time acceleration
-$a(\tau) \sim \mathcal{N}(0, \sigma_a^2)$ acts over $[0, \Delta t]$, the changes
+$`a(\tau) \sim \mathcal{N}(0, \sigma_a^2)`$ acts over $`[0, \Delta t]`$, the changes
 in position and velocity are
 
 $$
@@ -186,7 +186,7 @@ $$
 \mathrm{Var}[\delta x] = \sigma_a^2 \frac{\Delta t^4}{4}, \quad \mathrm{Var}[\delta v] = \sigma_a^2 \Delta t^2, \quad \mathrm{Cov}[\delta x, \delta v] = \sigma_a^2 \frac{\Delta t^3}{2}
 $$
 
-Because the $x$ and $y$ axes are independent, the structure is block-diagonal.
+Because the $`x`$ and $`y`$ axes are independent, the structure is block-diagonal.
 
 Implementation (`kalman.cpp:47`):
 
@@ -197,19 +197,19 @@ Q(2,2) = Q(3,3) = sa2 * dt2;
 Q(0,2) = Q(2,0) = Q(1,3) = Q(3,1) = sa2 * dt3 / 2.0;
 ```
 
-### 3.4 Measurement matrix $H$ and measurement noise $R$
+### 3.4 Measurement matrix $`H`$ and measurement noise $`R`$
 
 $$
 H = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}, \quad R = \sigma_r^2 I_2
 $$
 
-$H$ is the projection matrix that extracts only $(x, y)$ from the state. It is
+$`H`$ is the projection matrix that extracts only $`(x, y)`$ from the state. It is
 not defined as a standalone function; it is cached as `H_matrix()` in an
 anonymous namespace within `kalman.cpp`.
 
 ### 3.5 `init_track(t, z, t0)` — track initialization
 
-Creates a Track from the first measurement $\mathbf{z} = (x_0, y_0)^\top$.
+Creates a Track from the first measurement $`\mathbf{z} = (x_0, y_0)^\top`$.
 
 $$
 \hat{\mathbf{x}}_0 = \begin{bmatrix} x_0  \cr  y_0  \cr  0  \cr  0 \end{bmatrix}
@@ -219,7 +219,7 @@ $$
 P_0 = \begin{bmatrix} \sigma_r^2 & 0 & 0 & 0  \cr 0 & \sigma_r^2 & 0 & 0  \cr 0 & 0 & 100 & 0  \cr 0 & 0 & 0 & 100 \end{bmatrix}
 $$
 
-Why the initial velocity uncertainty is set to $100\ [\text{m/s}]^2$ (standard
+Why the initial velocity uncertainty is set to $`100\ [\text{m/s}]^2`$ (standard
 deviation 10 m/s): because a single frame's measurement gives no information
 about velocity, a deliberately large value is set. As updates accumulate, the
 Kalman gain quickly corrects the velocity components, converging to the correct
@@ -256,13 +256,13 @@ t.x = F * t.x;
 t.P = F * t.P * F.transpose() + Q;
 ```
 
-### 3.7 `innovation_covariance(t)` — innovation covariance $S$
+### 3.7 `innovation_covariance(t)` — innovation covariance $`S`$
 
 $$
 S = H\thinspace P_{k|k-1}\thinspace H^\top + R
 $$
 
-$S$ is a $2 \times 2$ matrix: the "projection of the prediction-error ellipse
+$`S`$ is a $`2 \times 2`$ matrix: the "projection of the prediction-error ellipse
 into measurement space" plus the measurement noise. It is used by both
 `mahalanobis_sq` and `update`. It is exposed as a separate method so that callers
 can reuse it.
@@ -273,9 +273,9 @@ $$
 d^2 = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad \mathbf{y} = \mathbf{z} - H\thinspace \hat{\mathbf{x}}_{k|k-1}
 $$
 
-**Implementation note**: rather than computing $S^{-1}$ directly, it uses
-`S.ldlt().solve(y)` to obtain $S^{-1}\mathbf{y}$ in a numerically stable way
-(`kalman.cpp:107`). Because $S$ is positive semi-definite, an LDLT decomposition
+**Implementation note**: rather than computing $`S^{-1}`$ directly, it uses
+`S.ldlt().solve(y)` to obtain $`S^{-1}\mathbf{y}`$ in a numerically stable way
+(`kalman.cpp:107`). Because $`S`$ is positive semi-definite, an LDLT decomposition
 is appropriate.
 
 ### 3.9 `update(t, z, now)` — update step
@@ -304,9 +304,9 @@ As side effects it executes `t.last_update_time_s = now`, `++t.hits`, and
 `t.misses = 0`.
 
 **Intuitive interpretation of the Kalman gain**:
-- $P_{k|k-1}$ large (large prediction uncertainty) → $K$ large → **trust the measurement strongly**
-- $R$ small (small measurement noise) → $S$ small → $K$ large → **trust the measurement strongly**
-- $\Delta t$ large (long-horizon prediction) → $P_{k|k-1}$ grows via $Q$ → $K$ large
+- $`P_{k|k-1}`$ large (large prediction uncertainty) → $`K`$ large → **trust the measurement strongly**
+- $`R`$ small (small measurement noise) → $`S`$ small → $`K`$ large → **trust the measurement strongly**
+- $`\Delta t`$ large (long-horizon prediction) → $`P_{k|k-1}`$ grows via $`Q`$ → $`K`$ large
 
 ---
 
@@ -329,33 +329,33 @@ std::vector<int> hungarian_assign(
 
 ### 4.2 The rectangular assignment problem
 
-For $m$ tracks (rows) and $n$ detections (columns), it finds the one-to-one
+For $`m`$ tracks (rows) and $`n`$ detections (columns), it finds the one-to-one
 correspondence that minimizes the total cost:
 
 $$
 \pi^{\ast} = \arg\min_{\pi} \sum_{i=1}^{m} C_{i,\pi(i)} \quad \text{s.t. } \pi \text{ is injective}
 $$
 
-- When $m < n$: all tracks are assigned ($n - m$ detections are left over)
-- When $m > n$: at most $n$ tracks are assigned, and $m - n$ tracks get `-1`
-- When $m = n$: all rows are assigned
+- When $`m < n`$: all tracks are assigned ($`n - m`$ detections are left over)
+- When $`m > n`$: at most $`n`$ tracks are assigned, and $`m - n`$ tracks get `-1`
+- When $`m = n`$: all rows are assigned
 
 ### 4.3 The Jonker-Volgenant method (augmenting-path)
 
 The implementation is a Jonker-Volgenant-style **augmenting-path** algorithm. It
-maintains dual variables $u_i$ (for row $i$) and $v_j$ (for column $j$) and
+maintains dual variables $`u_i`$ (for row $`i`$) and $`v_j`$ (for column $`j`$) and
 searches for shortest augmenting paths using the slack matrix
-$a_{ij} - u_i - v_j$. The time complexity is $O(n^3)$.
+$`a_{ij} - u_i - v_j`$. The time complexity is $`O(n^3)`$.
 
 #### Squaring a rectangular matrix
 
 When the numbers of rows and columns differ, the matrix is **padded to a square
-matrix** of size $n = \max(m, n')$:
+matrix** of size $`n = \max(m, n')`$:
 
-- $m < n'$ (tracks < detections): dummy rows are added at zero cost →
+- $`m < n'`$ (tracks < detections): dummy rows are added at zero cost →
   the surplus detections are received "at no cost" and are actually returned as
   unassigned
-- $m > n'$ (tracks > detections): dummy columns are added at cost `kBig` →
+- $`m > n'`$ (tracks > detections): dummy columns are added at cost `kBig` →
   the surplus tracks are forced to be assigned to dummy columns and are
   converted to `-1` in the result
 
@@ -364,7 +364,7 @@ matrix** of size $n = \max(m, n')$:
 ### 4.4 Forbidden edges and the big-M value
 
 An element of `+inf` represents a **forbidden edge** (a pair outside the gate).
-However, mixing $\infty$ directly into the dual-variable arithmetic is
+However, mixing $`\infty`$ directly into the dual-variable arithmetic is
 numerically unstable, so `+inf` is converted to a finite big-M value:
 
 ```cpp
@@ -396,10 +396,10 @@ struct TrackerConfig {
 };
 ```
 
-### 5.1 `measurement_noise_std` ($\sigma_r$)
+### 5.1 `measurement_noise_std` ($`\sigma_r`$)
 
 Measurement noise standard deviation [m]. Passed to `KalmanCV` to construct
-$R = \sigma_r^2 I_2$.
+$`R = \sigma_r^2 I_2`$.
 
 - Larger: distrust the measurement and follow the prediction → smooth but slow to respond
 - Smaller: trust the measurement strongly → responds quickly but picks up noise easily
@@ -407,10 +407,10 @@ $R = \sigma_r^2 I_2$.
 The basic rule of thumb is to match it to the range accuracy of CFAR detection
 (about half the range resolution).
 
-### 5.2 `process_noise_std` ($\sigma_a$)
+### 5.2 `process_noise_std` ($`\sigma_a`$)
 
 Process noise standard deviation [m/s²]. Passed to `KalmanCV` to construct
-$Q(\Delta t)$.
+$`Q(\Delta t)`$.
 
 - Larger: distrust the state transition and allow large acceleration variation → fast response
 - Smaller: trust the constant-velocity model strongly → optimal for straight-driving vehicles but weak at turns
@@ -437,7 +437,7 @@ through with 99% probability."
 - Larger: the gate widens, potentially increasing false associations
 - Smaller: the gate narrows, potentially rejecting genuine detections too
 
-### 5.4 `spawn_min_distance_m` ($r_\text{spawn}$)
+### 5.4 `spawn_min_distance_m` ($`r_\text{spawn}`$)
 
 Spawn-suppression radius [m]. If an unassigned detection is within this distance
 of an existing non-deleted track, no new track is created.
@@ -448,7 +448,7 @@ to the same object.
 
 Setting it to `0.0` disables spawn suppression.
 
-### 5.5 `min_hits_to_confirm` ($M$) and `n_window_for_confirm` ($N$)
+### 5.5 `min_hits_to_confirm` ($`M`$) and `n_window_for_confirm` ($`N`$)
 
 Parameters of the M-of-N confirmation rule.
 
@@ -460,13 +460,13 @@ $$
 \text{Tentative} \to \text{Deleted} \thickspace \Leftrightarrow\thickspace \text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
 $$
 
-| $M$ | $N$ | Meaning |
+| $`M`$ | $`N`$ | Meaning |
 |-----|-----|------|
 | 3 | 5 (default) | Confirmed on 3 hits within 5 frames |
 | 1 | 1 | Immediate confirmation (for testing; increases false tracks) |
 | 5 | 8 | Strict (fewer false confirmations but slower response) |
 
-In high-clutter environments it is good to increase $M$ and increase $N$.
+In high-clutter environments it is good to increase $`M`$ and increase $`N`$.
 
 ### 5.6 `max_misses_before_delete`
 
@@ -532,8 +532,8 @@ C[i][j] = mahalanobis_sq(track[i], z[j])  if d² <= gate_chi2
          (rows of tracks with state == Deleted are all +inf)
 ```
 
-Number of rows = number of tracks ($m$), number of columns = number of
-detections ($n$).
+Number of rows = number of tracks ($`m`$), number of columns = number of
+detections ($`n`$).
 
 **Step 2 — Jonker-Volgenant (JV) assignment**:
 
@@ -566,7 +566,7 @@ set (candidates for new tracks).
 For each unassigned detection:
 
 1. **Spawn-suppression check**: if the Euclidean distance to any non-deleted
-   track is less than $r_\text{spawn}$, **skip**
+   track is less than $`r_\text{spawn}`$, **skip**
 2. Create a new `Track`, `id = next_id_++`, `state = Tentative`
 3. Initialize with `KalmanCV::init_track`
 4. Set `frames_alive = 1`
@@ -635,9 +635,9 @@ a dashed rectangle (`tools-visualization.md`).
 
 | Function | `tracking::Tracker` | `shape::ShapeTracker` |
 |------|---------------------|------------------------|
-| Tracked target | Cartesian detection point $(x,y)$ | `OrientedBox` (rectangle) |
-| Association cost | Mahalanobis distance $d^2$ | Centroid Euclidean distance $d^2$ |
-| Gating | $d^2 \le \chi^2_\text{gate}$ | $d \le 6.0\ \text{m}$ (fixed) |
+| Tracked target | Cartesian detection point $`(x,y)`$ | `OrientedBox` (rectangle) |
+| Association cost | Mahalanobis distance $`d^2`$ | Centroid Euclidean distance $`d^2`$ |
+| Gating | $`d^2 \le \chi^2_\text{gate}`$ | $`d \le 6.0\ \text{m}`$ (fixed) |
 | Position/velocity | Estimated with `KalmanCV` | Uses `KalmanCV` directly |
 | Size/angle | Not handled | Smoothed with EMA |
 | State type | `TrackState` | `ObjectState` (mirror) |
@@ -653,15 +653,15 @@ association.
 
 ## 8. Numerical notes
 
-### 8.1 $S^{-1}\mathbf{y}$ via LDLT decomposition
+### 8.1 $`S^{-1}\mathbf{y}`$ via LDLT decomposition
 
-`mahalanobis_sq` uses `S.ldlt().solve(y)`. Although $S$ is theoretically
+`mahalanobis_sq` uses `S.ldlt().solve(y)`. Although $`S`$ is theoretically
 symmetric positive semi-definite, LDLT works stably even when it is not strictly
 positive definite due to floating-point error. A direct call to `S.inverse()` is
 not used.
 
 On the other hand, the `update` implementation does use `S.inverse()`
-(`kalman.cpp:115`). Because this is a small $2 \times 2$ matrix, computing the
+(`kalman.cpp:115`). Because this is a small $`2 \times 2`$ matrix, computing the
 inverse directly is numerically safe.
 
 ### 8.2 Computing the big-M value
@@ -678,8 +678,8 @@ correctly.
 
 ### 8.3 The `dt <= 0` guard in `predict`
 
-`KalmanCV::predict` returns immediately when `dt <= 0`. This prevents $Q$ from
-becoming zero or $P$ from being corrupted even when duplicate identical
+`KalmanCV::predict` returns immediately when `dt <= 0`. This prevents $`Q`$ from
+becoming zero or $`P`$ from being corrupted even when duplicate identical
 timestamps arrive from multiple sensors or ROS bag playback.
 
 ---
@@ -747,7 +747,7 @@ timestamps arrive from multiple sensors or ROS bag playback.
 
 ### Case: initial velocity estimate converges slowly
 
-The initial $P_{22} = P_{33} = 100\ [\text{m/s}]^2$ cannot be changed, but by
+The initial $`P_{22} = P_{33} = 100\ [\text{m/s}]^2`$ cannot be changed, but by
 making `measurement_noise_std` smaller you can speed up the response to
 measurements and thereby accelerate the convergence of the velocity estimate.
 

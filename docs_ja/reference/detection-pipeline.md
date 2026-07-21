@@ -133,7 +133,7 @@ for (const auto& d : dets) {
 
 ### デカルト座標への変換
 
-検出ごとに $(R, v, \theta)$ が揃ったら、平面上の点にします。
+検出ごとに $`(R, v, \theta)`$ が揃ったら、平面上の点にします。
 
 ```cpp
 double x = R_m * std::cos(az_rad);

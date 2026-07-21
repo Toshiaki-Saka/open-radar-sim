@@ -75,7 +75,7 @@ for (const auto& d : scan.detections) {
 ## 4. 動的シーンと本流との接続
 
 時間発展シーン(`DynamicScene`)は、各物体の **位置・速度・幾何形状** を
-持ち、任意時刻 $t$ のスナップショットを取れます。
+持ち、任意時刻 $`t`$ のスナップショットを取れます。
 
 ```cpp
 radarcore::scene::DynamicScene world;

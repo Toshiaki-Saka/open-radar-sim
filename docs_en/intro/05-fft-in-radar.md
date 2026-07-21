@@ -37,8 +37,8 @@ frequency data."
 1. **TX/RX MMIC** … Synth (chirp generation) → Local Oscillator (sin/cos) creates the transmitted wave,
    which is **mixed** with the received (reflected) wave to obtain the **I/Q signal**. After an LPF
    removes the high-frequency components, this becomes the reception signal
-2. **DSP** … the I/Q signal is treated in Cartesian coordinates ($X=A\cos\theta$ / $Y=A\sin\theta$) →
-   polar coordinates (Polar, $A e^{j\theta}=A\cos\theta + jA\sin\theta$), then passed through the **FFT**
+2. **DSP** … the I/Q signal is treated in Cartesian coordinates ($`X=A\cos\theta`$ / $`Y=A\sin\theta`$) →
+   polar coordinates (Polar, $`A e^{j\theta}=A\cos\theta + jA\sin\theta`$), then passed through the **FFT**
    to be converted into **Frequency Data**
 
 This "mixing → I/Q → FFT → frequency data" chain is the starting point both for the FMCW beat-signal
@@ -66,9 +66,9 @@ The received data an FMCW radar collects in a single frame is a **three-dimensio
 
 | Axis | Size | Physical meaning |
 |----|--------|----------|
-| sample | $N_\text{sample}$ | ADC samples within one chirp |
-| chirp  | $N_\text{chirp}$  | Chirp index within a frame |
-| rx     | $N_\text{rx}$     | Receive antenna index |
+| sample | $`N_\text{sample}`$ | ADC samples within one chirp |
+| chirp  | $`N_\text{chirp}`$  | Chirp index within a frame |
+| rx     | $`N_\text{rx}`$     | Receive antenna index |
 
 Taking an FFT along each axis separates out a distinct physical quantity.
 
@@ -85,13 +85,13 @@ This simple correspondence accounts for most of radar signal processing. Let us 
 ## 5.2 Range Is the Peak Location of the Range FFT
 
 In FMCW, mixing (dechirping) the transmitted chirp with the received echo yields a sinusoid
-whose **beat frequency is proportional to the range $R$**:
+whose **beat frequency is proportional to the range $`R`$**:
 
 $$
 f_\text{beat} = \frac{2\thinspace \text{slope}\thinspace R}{c}
 $$
 
-(where $\text{slope}$ is the chirp slope and $c$ is the speed of light).
+(where $`\text{slope}`$ is the chirp slope and $`c`$ is the speed of light).
 Sampling this over one chirp and taking the FFT produces a **peak at the location of the beat frequency**,
 exactly as we saw in Chapter 3 "Example 1: A single sinusoid."
 
@@ -110,9 +110,9 @@ $$
 \Delta R = \frac{c}{2 B}
 $$
 
-Here $B$ is the chirp bandwidth. The wider the bandwidth, the finer the range resolution —
+Here $`B`$ is the chirp bandwidth. The wider the bandwidth, the finer the range resolution —
 which is ultimately the same story as **Chapter 4's "the longer the observation time, the finer the
-frequency bins."** The bandwidth $B$ is the **span of frequency being swept**, and the larger it is,
+frequency bins."** The bandwidth $`B`$ is the **span of frequency being swept**, and the larger it is,
 the finer the bins in the frequency domain (i.e., the range axis).
 
 **Maximum detection range** is set by the sample rate (IF Nyquist).
@@ -135,29 +135,29 @@ $$
 d_\text{max} = \frac{c}{2\thinspace \text{PRF}} = \frac{c\cdot \text{PRI}}{2}
 $$
 
-For example, with $\text{PRI} = 200\ \text{ns}$,
-$d_\text{max} = (3\times10^8 \times 200\times10^{-9})/2 = 30$ m. An object beyond this distance appears
-folded back by $d_\text{max}$, closer than it really is (in the figure below, the reflected wave of
+For example, with $`\text{PRI} = 200\ \text{ns}`$,
+$`d_\text{max} = (3\times10^8 \times 200\times10^{-9})/2 = 30`$ m. An object beyond this distance appears
+folded back by $`d_\text{max}`$, closer than it really is (in the figure below, the reflected wave of
 Object 2 appears in the next period).
 
 ![Range aliasing (range wrap-around)](assets/range-aliasing.png)
 
 > Figure 5-3: Range aliasing. The echo of Object 2, which lies beyond the round-trip distance
-> $d_\text{max}$ reachable within the PRI, slips into the next transmit period and is observed as a
+> $`d_\text{max}`$ reachable within the PRI, slips into the next transmit period and is observed as a
 > false near-range image.
 
 > **How this is handled in FMCW (fast chirp)**: In an FMCW system like this repository's, the practical
-> upper limit on range is capped, before the PRI-derived $d_\text{max}$ above, by the **IF-Nyquist-derived
-> $R_\text{max}=f_s c/(4\thinspace \text{slope})$** from §5.2 (37.5 m in the default configuration). Both are
+> upper limit on range is capped, before the PRI-derived $`d_\text{max}`$ above, by the **IF-Nyquist-derived
+> $`R_\text{max}=f_s c/(4\thinspace \text{slope})`$** from §5.2 (37.5 m in the default configuration). Both are
 > manifestations of the same property: "exceed the unambiguous measurable range and it folds back."
-> Because the simulator places targets within $R_\text{max}$, it does not synthesize range wrap-around
+> Because the simulator places targets within $`R_\text{max}`$, it does not synthesize range wrap-around
 > (the same treatment as not synthesizing velocity wrap-around by default; see §5.3.1).
 
 ---
 
 ## 5.3 Velocity Is the Peak Location of the Doppler FFT
 
-A single frame transmits $N_\text{chirp}$ chirps. For a moving target, the round-trip distance changes
+A single frame transmits $`N_\text{chirp}`$ chirps. For a moving target, the round-trip distance changes
 just slightly from chirp to chirp, and correspondingly the **phase of the range bin advances by a
 constant amount between chirps**:
 
@@ -165,7 +165,7 @@ $$
 \Delta\phi = 2\pi \cdot \frac{2 v}{\lambda} \cdot T_c
 $$
 
-(where $\lambda$ is the wavelength and $T_c$ is the chirp period).
+(where $`\lambda`$ is the wavelength and $`T_c`$ is the chirp period).
 Lining up the same range bin along the chirp axis and taking an FFT turns this phase advance into a
 peak, giving the **Doppler frequency = velocity**.
 
@@ -181,9 +181,9 @@ chirp 3:  ●            φ₀ + 3Δφ
 ![The object position changes chirp by chirp, and the delay and phase of the transmit/receive and beat signals rotate by a constant amount each chirp (phase change on the unit circle)](assets/doppler-beat-phase-per-chirp.png)
 
 > Figure 5-4: The principle of Doppler. The object's position changes from chirp to chirp
-> ($v_1, v_2$), and the delay $\Delta t$ of the transmitted wave, reflected wave, and beat signal
+> ($`v_1, v_2`$), and the delay $`\Delta t`$ of the transmitted wave, reflected wave, and beat signal
 > changes slightly between chirps. On the unit circle this corresponds to the beat signal's phase
-> rotating by a constant amount each chirp (the equation above, $\Delta\phi = 2\pi\cdot\frac{2v}{\lambda}\cdot T_c$).
+> rotating by a constant amount each chirp (the equation above, $`\Delta\phi = 2\pi\cdot\frac{2v}{\lambda}\cdot T_c`$).
 
 ![Applying a Doppler FFT to spectra stacked along the chirp-index axis produces a velocity peak](assets/doppler-fft-spectrum.png)
 
@@ -197,7 +197,7 @@ $$
 $$
 
 This is exactly the principle we saw in Chapter 4: "lengthening the observation time =
-$N_\text{chirp} T_c$ makes the bin width finer."
+$`N_\text{chirp} T_c`$ makes the bin width finer."
 
 **Maximum velocity** (the range that can be measured without ambiguity) is set by the chirp period.
 
@@ -207,18 +207,18 @@ $$
 
 ### 5.3.1 Doppler velocity wrap-around (aliasing) and resolving it
 
-Velocity is measured from the **inter-chirp phase difference** $\Delta\phi$, but phase can only be
-distinguished uniquely up to $\pm\pi$. When $\Delta\phi$ exceeds $\pm\pi$ — that is, when the radial
-velocity exceeds $\pm V_\text{max}$ — the measured value is **folded back** into a window of width
-$2 V_\text{max}$. This is Doppler velocity aliasing.
+Velocity is measured from the **inter-chirp phase difference** $`\Delta\phi`$, but phase can only be
+distinguished uniquely up to $`\pm\pi`$. When $`\Delta\phi`$ exceeds $`\pm\pi`$ — that is, when the radial
+velocity exceeds $`\pm V_\text{max}`$ — the measured value is **folded back** into a window of width
+$`2 V_\text{max}`$. This is Doppler velocity aliasing.
 
 $$
 v_\text{meas} = v_\text{true} - 2 V_\text{max}\cdot \mathrm{round}\negthinspace \Big(\frac{v_\text{true}}{2 V_\text{max}}\Big)
 $$
 
-In this repository's default configuration, $V_\text{max} \approx \pm 16.1$ m/s (≈ ±58 km/h). For example,
-a target with a true radial velocity of **$-25$ m/s (receding)** is observed as
-$-25 + 2\cdot16.1 \approx +7$ m/s — **even its sign is reversed, so it looks like it is "slowly approaching."**
+In this repository's default configuration, $`V_\text{max} \approx \pm 16.1`$ m/s (≈ ±58 km/h). For example,
+a target with a true radial velocity of **$`-25`$ m/s (receding)** is observed as
+$`-25 + 2\cdot16.1 \approx +7`$ m/s — **even its sign is reversed, so it looks like it is "slowly approaching."**
 
 **Wrap-around resolution (de-aliasing)** is the process of recovering the true value from a folded
 measurement. This repository implements **two** methods. Since they work on different principles, we
@@ -226,16 +226,16 @@ describe them in turn.
 
 #### Method A: Multi-PRF (staggered chirps) — single-frame resolution via waveform diversity
 
-If you transmit **two kinds** of waveform with different chirp periods $T_c$, the wrap-around velocities
+If you transmit **two kinds** of waveform with different chirp periods $`T_c`$, the wrap-around velocities
 differ for each:
 
 $$
 V_\text{max}^{(1)} = \frac{\lambda}{4 T_c^{(1)}}, \qquad V_\text{max}^{(2)} = \frac{\lambda}{4 T_c^{(2)}}
 $$
 
-For a true velocity, the two measurements $v_1, v_2$ are consistent, but a folded (false) velocity is
-not. Among the candidates obtained by unwrapping $v_1$ in steps of $2 V_\text{max}^{(1)}$, choosing the
-one that **best matches $v_2$ when viewed in the other window $2 V_\text{max}^{(2)}$** determines the
+For a true velocity, the two measurements $`v_1, v_2`$ are consistent, but a folded (false) velocity is
+not. Among the candidates obtained by unwrapping $`v_1`$ in steps of $`2 V_\text{max}^{(1)}`$, choosing the
+one that **best matches $`v_2`$ when viewed in the other window $`2 V_\text{max}^{(2)}`$** determines the
 true value:
 
 $$
@@ -250,15 +250,15 @@ different chirp times and take the difference" method you asked about).
 > Implementation: `signal::dealias_velocity_dual_prf(v1, vmax1, v2, vmax2, v_search_max)`
 > (`include/radarcore/signal/doppler_ambiguity.hpp`). The test
 > `EndToEndTwoChirpPeriodsResolveFastTarget` in `tests/test_doppler_ambiguity.cpp` synthesizes two
-> waveforms with $T_c=60\thinspace \mu s$ and $48\thinspace \mu s$ using `FmcwSynthesizer` and verifies the path that
+> waveforms with $`T_c=60\thinspace \mu s`$ and $`48\thinspace \mu s`$ using `FmcwSynthesizer` and verifies the path that
 > recovers **25 m/s** from the folded velocities of both Range-Doppler maps.
 
 #### Method B: Range-rate consistency — the tracker resolves it across frames (this repository's default)
 
-This method adds no waveforms; instead the tracker uses a reference velocity $v_\text{ref}$ estimated
-from the **position time series**. The **range-rate** $\dot R = (\mathbf{r}\cdot\mathbf{v})/|\mathbf{r}|$,
-derived from position differences, has no $\pm\pi$ constraint and **does not fold**, so it is used as
-the reference to choose the wrap-around branch $k$:
+This method adds no waveforms; instead the tracker uses a reference velocity $`v_\text{ref}`$ estimated
+from the **position time series**. The **range-rate** $`\dot R = (\mathbf{r}\cdot\mathbf{v})/|\mathbf{r}|`$,
+derived from position differences, has no $`\pm\pi`$ constraint and **does not fold**, so it is used as
+the reference to choose the wrap-around branch $`k`$:
 
 $$
 k = \mathrm{round}\negthinspace \Big(\frac{v_\text{ref} - v_\text{meas}}{2 V_\text{max}}\Big), \qquad v_\text{true} \approx v_\text{meas} + k\cdot 2 V_\text{max}
@@ -269,7 +269,7 @@ established (the several frames it takes for the Cartesian velocity to converge)
 on the very first frame of a completely new object.
 
 > Implementation: `signal::dealias_velocity()` performs the equation above, and when
-> `tracking::Tracker` sets $V_\text{max}$ ($=$ `FmcwChirp::max_velocity_mps()`) into
+> `tracking::Tracker` sets $`V_\text{max}`$ ($`=`$ `FmcwChirp::max_velocity_mps()`) into
 > `TrackerConfig::max_unambiguous_velocity_mps`, it outputs the **de-aliased radial velocity** in the
 > `radial_velocity()` of confirmed tracks (`src/tracking/tracker.cpp`).
 
@@ -277,7 +277,7 @@ on the very first frame of a completely new object.
 
 The two are not mutually exclusive; on real hardware they are **commonly combined** — multi-PRF does a
 coarse de-alias within a single frame, and the tracker's range-rate provides inter-frame consistency to
-confirm it. In a single-PRF configuration, targets exceeding $\pm V_\text{max}$ fold in principle, so
+confirm it. In a single-PRF configuration, targets exceeding $`\pm V_\text{max}`$ fold in principle, so
 without either resolution method the velocity and direction of travel would be misjudged.
 
 | Aspect | Method A: Multi-PRF | Method B: Range-rate consistency |
@@ -291,7 +291,7 @@ without either resolution method the velocity and direction of travel would be m
 
 ## 5.4 Angle Is the Peak Location of the Angle FFT
 
-In a uniform linear array (ULA: Uniform Linear Array), when a target is offset by $\theta$ from
+In a uniform linear array (ULA: Uniform Linear Array), when a target is offset by $`\theta`$ from
 boresight (straight ahead), the phase of the echo arriving at adjacent antennas shifts by a constant
 amount:
 
@@ -299,7 +299,7 @@ $$
 \Delta\phi_\text{rx} = 2\pi \cdot \frac{d}{\lambda}\sin\theta
 $$
 
-(where $d$ is the antenna element spacing, usually $d = \lambda/2$).
+(where $`d`$ is the antenna element spacing, usually $`d = \lambda/2`$).
 Taking an FFT of this phase gradient along the receive-channel axis gives a peak whose location
 corresponds to the **angle of arrival (azimuth)**.
 
@@ -317,8 +317,8 @@ $$
 \Delta\theta \approx \frac{2}{N_\text{virt}}\thinspace  \text{[rad]}
 $$
 
-(where $N_\text{virt}$ is the number of virtual antennas; MIMO can increase it).
-With $d = \lambda/2$, the array can **cover $\pm 90$ degrees without aliasing**, which is just right —
+(where $`N_\text{virt}`$ is the number of virtual antennas; MIMO can increase it).
+With $`d = \lambda/2`$, the array can **cover $`\pm 90`$ degrees without aliasing**, which is just right —
 and this is the standard way automotive radars choose antenna spacing.
 
 **A reminder about zero-padding**: In the Angle FFT you typically zero-pad to 64 or 128 points, but
@@ -368,26 +368,26 @@ this while driving is **dynamic calibration of the mounting angle**.
 
 The reference is a **stationary object** (a roadside sign, pole, etc.). The idea rests on the fact that
 **"a stationary object directly to the side of the direction of travel should have a Doppler velocity
-of 0."** When the ego vehicle travels at speed $|v|$, the radial (Doppler) velocity of a stationary
-object is determined by its angle of arrival $\theta$ (the equations below are for the vector
+of 0."** When the ego vehicle travels at speed $`|v|`$, the radial (Doppler) velocity of a stationary
+object is determined by its angle of arrival $`\theta`$ (the equations below are for the vector
 explanation and are not the actual algorithm itself):
 
 $$
 v_d = |v|\thinspace \sin\theta \quad\Rightarrow\quad \theta_\text{doppler} = \arcsin\negthinspace \Big(\frac{v_d}{|v|}\Big)
 $$
 
-- $v_{d1} = |v|\sin\theta_1 > 0$ (a stationary object toward the front)
-- $v_{d2} = |v|\sin 0 = 0$ (a stationary object directly to the side)
-- $v_{d3} = |v|\sin\theta_2 < 0$ (a stationary object toward the rear)
+- $`v_{d1} = |v|\sin\theta_1 > 0`$ (a stationary object toward the front)
+- $`v_{d2} = |v|\sin 0 = 0`$ (a stationary object directly to the side)
+- $`v_{d3} = |v|\sin\theta_2 < 0`$ (a stationary object toward the rear)
 
 ![Dynamic correction of mounting-angle error (using the Doppler of stationary objects as reference)](assets/mounting-angle-calibration.png)
 
-> Figure 5-7: Dynamic correction of mounting-angle error. For an ego speed $v$, each stationary
-> object's Doppler velocity $v_d=|v|\sin\theta$ is set by its angle of arrival. Directly to the side
-> ($\theta=0$), $v_d=0$.
+> Figure 5-7: Dynamic correction of mounting-angle error. For an ego speed $`v`$, each stationary
+> object's Doppler velocity $`v_d=|v|\sin\theta`$ is set by its angle of arrival. Directly to the side
+> ($`\theta=0`$), $`v_d=0`$.
 
-For a stationary object, **the angle $\theta_\text{doppler}$ computed from the Doppler velocity and the
-ego speed is more accurate than the Angle-FFT peak angle $\theta_\text{fft}$** (Doppler has higher
+For a stationary object, **the angle $`\theta_\text{doppler}`$ computed from the Doppler velocity and the
+ego speed is more accurate than the Angle-FFT peak angle $`\theta_\text{fft}`$** (Doppler has higher
 resolution). So the algorithm compares the two and estimates and corrects their difference as the
 **mounting-angle offset**:
 
@@ -409,15 +409,15 @@ the detection/correction of mounting-angle drift (sensor alignment) corresponds 
 
 The same property used in §5.4.2 — "a stationary object's Doppler velocity is set by its angle of
 arrival" — can also be used in a filter that **removes the stationary objects themselves**. When the
-ego vehicle travels at speed $V_s$, the radial (Doppler) velocity of stationary objects traces a
-**sinusoid** (velocity profile) versus azimuth $\theta$:
+ego vehicle travels at speed $`V_s`$, the radial (Doppler) velocity of stationary objects traces a
+**sinusoid** (velocity profile) versus azimuth $`\theta`$:
 
 $$
 \boxed{\thickspace V_r(\theta) \thickspace =\thickspace  V_s \cdot \cos(\theta + \alpha) \thickspace } \qquad(V_s:\ \text{ego speed},\ \ \alpha:\ \text{sensor mounting angle})
 $$
 
 If you plot the detections on the radial-velocity ↔ azimuth plane, **all stationary objects fall on
-this single sinusoid**. If $V_s$ and $\alpha$ are known, simply erasing the points on this curve
+this single sinusoid**. If $`V_s`$ and $`\alpha`$ are known, simply erasing the points on this curve
 removes the stationary reflections from the road surface, guardrails, and so on (**dynamic clutter**),
 letting you pass **only the moving objects** on to the tracker.
 
@@ -429,8 +429,8 @@ letting you pass **only the moving objects** on to the tracker.
 
 - **Effect**: Removes stationary reflections from the road surface, guardrails, etc., so that only
   moving objects are tracked. Directly reduces false positives.
-- **Assumption**: Estimates the velocity profile ($V_s, \alpha$) from near-range road reflections. If
-  higher reliability is needed, obtain $V_s, \alpha$ from the vehicle's odometry or other sensors.
+- **Assumption**: Estimates the velocity profile ($`V_s, \alpha`$) from near-range road reflections. If
+  higher reliability is needed, obtain $`V_s, \alpha`$ from the vehicle's odometry or other sensors.
 
 > **How this is handled in this repository**: `open-radar-sim` **does not have a dedicated dynamic
 > clutter removal DPU**; instead, stationary clutter is absorbed downstream by the clustering/tracker
@@ -456,7 +456,7 @@ channel, a two-dimensional complex map of **range × velocity**. This is called 
                   ▼─────────────────┘
 ```
 
-Each reflector appears as **a single peak on the map** (range $R$ and velocity $v$ each corresponding
+Each reflector appears as **a single peak on the map** (range $`R`$ and velocity $`v`$ each corresponding
 to an FFT position). Averaging the magnitudes of multiple receive channels across channels
 (non-coherent integration) lowers the noise floor and improves the target-to-noise ratio (SNR). This is
 what the `integrate_rx()` function in this repository's `processing/range_doppler.cpp` does.
@@ -486,9 +486,9 @@ The details are covered in [`reference/detection-pipeline.md`](../reference/dete
 
 | Axis | FFT | Quantity extracted | How resolution is set | Aliasing limit |
 |----|-----|------------|------------------|-----------------|
-| sample | Range FFT   | Range $R$        | Bandwidth $B$      | $f_s$ (Nyquist) |
-| chirp  | Doppler FFT | Radial velocity $v$ | Frame length $N_c T_c$ | Chirp period $T_c$ |
-| rx     | Angle FFT   | Azimuth $\theta$ | Array aperture     | Element spacing $d/\lambda$ |
+| sample | Range FFT   | Range $`R`$        | Bandwidth $`B`$      | $`f_s`$ (Nyquist) |
+| chirp  | Doppler FFT | Radial velocity $`v`$ | Frame length $`N_c T_c`$ | Chirp period $`T_c`$ |
+| rx     | Angle FFT   | Azimuth $`\theta`$ | Array aperture     | Element spacing $`d/\lambda`$ |
 
 The simple correspondence "FFT peak location = physical quantity" is the basic structure of radar
 signal processing.

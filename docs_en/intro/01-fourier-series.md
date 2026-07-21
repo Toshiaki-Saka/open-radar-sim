@@ -49,18 +49,18 @@ Fourier series.
 
 ### Simple Harmonic Motion of a Mass on a Spring
 
-When an object of mass $m$ is attached to a spring of spring constant $k$, its position $x(t)$
+When an object of mass $`m`$ is attached to a spring of spring constant $`k`$, its position $`x(t)`$
 satisfies
 
 $$
 m\thinspace \frac{d^2 x}{dt^2} = -k x \quad\Longleftrightarrow\quad \frac{d^2 x}{dt^2} = -\omega^2 x, \qquad \omega^2 = \frac{k}{m}
 $$
 
-To "solve" this means to find the explicit form of $x(t)$.
+To "solve" this means to find the explicit form of $`x(t)`$.
 
 ### Assume the Solution Is a Power Series
 
-We assume that the solution can be written as a power series in time $t$.
+We assume that the solution can be written as a power series in time $`t`$.
 
 $$
 x(t) \thickspace =\thickspace  \sum_{n=0}^{\infty} a_n t^n \thickspace =\thickspace  a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
@@ -72,21 +72,21 @@ $$
 \frac{d^2 x}{dt^2} \thickspace =\thickspace  \sum_{n=2}^{\infty} n(n-1)\thinspace a_n\thinspace t^{n-2} \thickspace =\thickspace  \sum_{n=0}^{\infty} (n+2)(n+1)\thinspace a_{n+2}\thinspace t^{n}
 $$
 
-Substituting into the equation of motion $\ddot x = -\omega^2 x$ and comparing the coefficients
-of $t^n$ on both sides yields
+Substituting into the equation of motion $`\ddot x = -\omega^2 x`$ and comparing the coefficients
+of $`t^n`$ on both sides yields
 
 $$
 (n+2)(n+1)\thinspace a_{n+2} \thickspace =\thickspace  -\omega^2\thinspace a_n \quad\Longrightarrow\quad a_{n+2} \thickspace =\thickspace  -\frac{\omega^2}{(n+2)(n+1)}\thinspace a_n
 $$
 
-From this **recurrence relation**, once we specify the initial conditions $a_0 = x(0)$ and
-$a_1 = \dot x(0)/1$, all of the $a_n$ are determined. For example, if $a_0 = 1, a_1 = 0$ then
+From this **recurrence relation**, once we specify the initial conditions $`a_0 = x(0)`$ and
+$`a_1 = \dot x(0)/1`$, all of the $`a_n`$ are determined. For example, if $`a_0 = 1, a_1 = 0`$ then
 
 $$
 a_2 = -\frac{\omega^2}{2!}, \quad a_4 = +\frac{\omega^4}{4!}, \quad a_6 = -\frac{\omega^6}{6!}, \quad\cdots
 $$
 
-Lining these up, this is exactly the **Taylor expansion of $\cos(\omega t)$**:
+Lining these up, this is exactly the **Taylor expansion of $`\cos(\omega t)`$**:
 
 $$
 x(t) \thickspace =\thickspace  1 - \frac{(\omega t)^2}{2!} + \frac{(\omega t)^4}{4!} - \cdots \thickspace =\thickspace  \cos(\omega t)
@@ -102,25 +102,25 @@ $$
 
 ## 1.4 Definition of the Fourier Series
 
-We assume that a function $f(x)$ of period $2\pi$ can be represented by the following
+We assume that a function $`f(x)`$ of period $`2\pi`$ can be represented by the following
 **Fourier series**.
 
 $$
 \boxed{\thickspace f(x) \thickspace =\thickspace  \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(n x) + b_n\sin(n x)\thinspace \Big] \thickspace }
 $$
 
-$a_n$ and $b_n$ are called the **Fourier coefficients**. How to determine them is covered in the
+$`a_n`$ and $`b_n`$ are called the **Fourier coefficients**. How to determine them is covered in the
 next section.
 
-### The More General Case of Period $2L$
+### The More General Case of Period $`2L`$
 
-If the period is $2L$ (with fundamental angular unit $\omega_0 = \pi/L$), then
+If the period is $`2L`$ (with fundamental angular unit $`\omega_0 = \pi/L`$), then
 
 $$
 f(x) \thickspace =\thickspace  \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(n\omega_0 x) + b_n\sin(n\omega_0 x)\thinspace \Big]
 $$
 
-The idea of "superposing sines and cosines at $n$ times the frequency" remains unchanged.
+The idea of "superposing sines and cosines at $`n`$ times the frequency" remains unchanged.
 
 ---
 
@@ -146,26 +146,26 @@ one period gives zero**. A nonzero result remains only when you multiply a funct
 frequency by itself and integrate.
 
 This has the same structure as "the inner product of different axes in a vector space is zero,"
-and indeed the modern view of Fourier analysis is to regard $\cos(nx)$ and $\sin(nx)$ as the
+and indeed the modern view of Fourier analysis is to regard $`\cos(nx)`$ and $`\sin(nx)`$ as the
 **basis of an infinite-dimensional vector space**.
 
-### Extracting the Coefficient $a_n$
+### Extracting the Coefficient $`a_n`$
 
-Multiply both sides of the Fourier series for $f(x)$ by $\cos(mx)$ and integrate from $-\pi$ to
-$\pi$.
+Multiply both sides of the Fourier series for $`f(x)`$ by $`\cos(mx)`$ and integrate from $`-\pi`$ to
+$`\pi`$.
 
 $$
 \int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx = \frac{a_0}{2}\int_{-\pi}^{\pi}\cos(mx)\thinspace dx + \sum_{n=1}^{\infty}\left[ a_n \int_{-\pi}^{\pi}\cos(nx)\cos(mx)\thinspace dx + b_n \int_{-\pi}^{\pi}\sin(nx)\cos(mx)\thinspace dx \right]
 $$
 
-By orthogonality, every term on the right-hand side vanishes **except the $n = m$ term**.
-For $m \geq 1$,
+By orthogonality, every term on the right-hand side vanishes **except the $`n = m`$ term**.
+For $`m \geq 1`$,
 
 $$
 \int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx \thickspace =\thickspace  a_m \cdot \pi \quad\Longrightarrow\quad a_m \thickspace =\thickspace  \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx
 $$
 
-By the same procedure (multiplying both sides by $\sin(mx)$ and integrating), $b_m$ is obtained
+By the same procedure (multiplying both sides by $`\sin(mx)`$ and integrating), $`b_m`$ is obtained
 as well.
 
 $$
@@ -179,20 +179,20 @@ These are the **core formulas** of the Fourier series.
 ## 1.6 Example — the Square Wave
 
 Let us actually expand the square wave introduced at the beginning. On the interval
-$(-\pi, \pi]$,
+$`(-\pi, \pi]`$,
 
 $$
 f(x) \thickspace =\thickspace \begin{cases} +1 & 0 < x < \pi  \cr -1 & -\pi < x < 0 \end{cases}
 $$
 
-Since this is an **odd function**, the coefficients $a_n$ of the $\cos$ components are all 0. The
-$b_n$ are
+Since this is an **odd function**, the coefficients $`a_n`$ of the $`\cos`$ components are all 0. The
+$`b_n`$ are
 
 $$
 b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\thinspace dx = \frac{2}{\pi}\int_{0}^{\pi}\sin(nx)\thinspace dx = \frac{2}{\pi}\left[-\frac{\cos(nx)}{n}\right]_0^\pi = \frac{2}{n\pi}\big(1 - \cos(n\pi)\big)
 $$
 
-$\cos(n\pi)$ equals $-1$ when $n$ is odd and $+1$ when $n$ is even. Therefore
+$`\cos(n\pi)`$ equals $`-1`$ when $`n`$ is odd and $`+1`$ when $`n`$ is even. Therefore
 
 $$
 b_n \thickspace =\thickspace \begin{cases} \dfrac{4}{n\pi} & n \text{ odd}  \cr 0               & n \text{ even} \end{cases}
@@ -230,22 +230,22 @@ called the **Gibbs phenomenon**, and in the radar world it shares the same origi
 ## 1.7 Any Waveform Can Be Expressed as a Sum of Trigonometric Functions — Sawtooth and Square Waves
 
 The square wave is not special in any way. **Any periodic waveform, whatever its shape, can be
-represented as a superposition of $\cos(n\omega_0 t)$ and $\sin(n\omega_0 t)$ (a Fourier
-series)**. Here, working in time $t$ with period $T$ (fundamental angular frequency
-$\omega_0 = 2\pi/T$), we actually expand two waveforms—the **sawtooth wave** and the **square
-wave**—and watch them converge to the original waveform as we increase the number of terms $N$.
+represented as a superposition of $`\cos(n\omega_0 t)`$ and $`\sin(n\omega_0 t)`$ (a Fourier
+series)**. Here, working in time $`t`$ with period $`T`$ (fundamental angular frequency
+$`\omega_0 = 2\pi/T`$), we actually expand two waveforms—the **sawtooth wave** and the **square
+wave**—and watch them converge to the original waveform as we increase the number of terms $`N`$.
 
 ### 1.7.1 The Sawtooth Wave
 
 Consider a sawtooth wave that increases linearly on the interval
-$-\tfrac{T}{2} \le t \le \tfrac{T}{2}$.
+$`-\tfrac{T}{2} \le t \le \tfrac{T}{2}`$.
 
 $$
 f(t) \thickspace =\thickspace  \frac{2}{T}\thinspace t \qquad \left(-\frac{T}{2} \le t \le \frac{T}{2}\right)
 $$
 
-Since this is an **odd function**, the cosine components vanish ($a_n = 0$) and only the sine
-components remain. Computing $b_n$ by integration by parts (the derivation follows the same
+Since this is an **odd function**, the cosine components vanish ($`a_n = 0`$) and only the sine
+components remain. Computing $`b_n`$ by integration by parts (the derivation follows the same
 procedure as §1.5):
 
 $$
@@ -258,51 +258,51 @@ $$
 \boxed{\thickspace f(t) \thickspace =\thickspace  \sum_{n=1}^{N} \frac{2}{\pi n}(-1)^{n+1}\thinspace \sin\negthinspace \left(\frac{2\pi n t}{T}\right) \thickspace }
 $$
 
-If you actually plot this in Excel while varying $N$, then the more terms you add, the more the
+If you actually plot this in Excel while varying $`N`$, then the more terms you add, the more the
 **linear slope + sharp falling edge** is reproduced.
 
 ![Fourier series of a sawtooth wave: partial sums for N=5 and N=20](assets/fourier-sawtooth-convergence.png)
 
-> Figure 1-1: Approximation of a sawtooth wave by its Fourier series. Left: $N=5$; right:
-> $N=20$. The thin overlaid curves are the sine waves of each order, and the thick composite
-> wave is the partial sum. The larger $N$ is, the closer it approaches the sawtooth wave.
+> Figure 1-1: Approximation of a sawtooth wave by its Fourier series. Left: $`N=5`$; right:
+> $`N=20`$. The thin overlaid curves are the sine waves of each order, and the thick composite
+> wave is the partial sum. The larger $`N`$ is, the closer it approaches the sawtooth wave.
 
 ### 1.7.2 The Square Wave
 
 The square wave obtained in §1.6 leads to the same conclusion when rewritten in terms of time
-$t$ and period $T$.
+$`t`$ and period $`T`$.
 
 $$
 f(t) \thickspace =\thickspace \begin{cases} +1 & 0 \le t \le \tfrac{T}{2}  \cr -1 & -\tfrac{T}{2} \le t \le 0 \end{cases}
 $$
 
-Since it is an odd function, $a_n = 0$ and $b_n = \dfrac{2}{\pi n}\big(1-(-1)^n\big)$, so the
-even orders vanish and only the **odd orders** remain. Writing $2n-1$ for the odd order:
+Since it is an odd function, $`a_n = 0`$ and $`b_n = \dfrac{2}{\pi n}\big(1-(-1)^n\big)`$, so the
+even orders vanish and only the **odd orders** remain. Writing $`2n-1`$ for the odd order:
 
 $$
 \boxed{\thickspace f(t) \thickspace =\thickspace  \frac{4}{\pi}\sum_{n=1}^{N} \frac{1}{2n-1}\thinspace \sin\negthinspace \left(\frac{2\pi (2n-1) t}{T}\right) \thickspace }
 $$
 
 This is the same as the §1.6 expression
-$\frac{4}{\pi}\big[\sin x + \tfrac{\sin 3x}{3} + \tfrac{\sin 5x}{5}+\cdots\big]$ rewritten in
-terms of period $T$. Likewise, increasing $N$ brings it closer to a square wave, but the Gibbs
+$`\frac{4}{\pi}\big[\sin x + \tfrac{\sin 3x}{3} + \tfrac{\sin 5x}{5}+\cdots\big]`$ rewritten in
+terms of period $`T`$. Likewise, increasing $`N`$ brings it closer to a square wave, but the Gibbs
 phenomenon's bumps remain at the corners of the rising/falling edges (§1.6).
 
 ![Fourier series of a square wave: partial sums for N=5 and N=20](assets/fourier-square-convergence.png)
 
-> Figure 1-2: Approximation of a square wave by its Fourier series. Left: $N=5$; right: $N=20$.
-> The larger $N$ is, the closer the flat parts approach a sharp square wave, but the small
+> Figure 1-2: Approximation of a square wave by its Fourier series. Left: $`N=5`$; right: $`N=20`$.
+> The larger $`N`$ is, the closer the flat parts approach a sharp square wave, but the small
 > protrusions remaining at the corners of the discontinuities are the Gibbs phenomenon.
 
 ### 1.7.3 Generalizing from Here
 
 For both the sawtooth wave and the square wave, all we did was **"use orthogonality to extract
-$a_n, b_n$ and superpose sines and cosines"**, and this does not depend on the type of waveform.
+$`a_n, b_n`$ and superpose sines and cosines"**, and this does not depend on the type of waveform.
 In other words:
 
 - **Any periodic waveform** (even one containing discontinuities) can be expressed as a sum of
   trigonometric functions
-- The **weights of the required frequency components** are $a_n, b_n$, and the Fourier
+- The **weights of the required frequency components** are $`a_n, b_n`$, and the Fourier
   coefficient integrals are what extract them
 - This very view of "waveform → set of frequency components" is the prototype of the idea of
   "decomposing a signal by frequency" that appears in the Fourier transform of Chapter 3, the
@@ -312,14 +312,14 @@ In other words:
 
 ## 1.8 Summary
 
-- A periodic function can be represented as an **infinite sum** of $\cos(nx)$ and $\sin(nx)$:
-  $f(x) = a_0/2 + \sum (a_n\cos nx + b_n\sin nx)$
+- A periodic function can be represented as an **infinite sum** of $`\cos(nx)`$ and $`\sin(nx)`$:
+  $`f(x) = a_0/2 + \sum (a_n\cos nx + b_n\sin nx)`$
 - The coefficients can be extracted by integration using the **orthogonality of trigonometric
   functions**
 - The integral formula for obtaining the coefficients is the heart of the idea of "later
   decomposing a function into its frequency components"
 - The expansion works regardless of the type of waveform—**sawtooth, square, etc.**—and the
-  more terms $N$ you add, the more it converges to the original waveform (§1.7)
+  more terms $`N`$ you add, the more it converges to the original waveform (§1.7)
 - This connects to the **Fourier transform** of Chapter 3 onward and the **DFT/FFT** of
   Chapter 4
 

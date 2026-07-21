@@ -121,7 +121,7 @@ for (const auto& d : dets) {
 
 ### Conversion to Cartesian coordinates
 
-Once $(R, v, \theta)$ are all available for a detection, turn it into a point on the plane.
+Once $`(R, v, \theta)`$ are all available for a detection, turn it into a point on the plane.
 
 ```cpp
 double x = R_m * std::cos(az_rad);

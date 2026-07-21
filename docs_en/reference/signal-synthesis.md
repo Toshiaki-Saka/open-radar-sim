@@ -13,7 +13,7 @@ The `signal` module assembles the received IQ signal waveform from analytic equa
 | Type / function | Role |
 |----------|------|
 | `FmcwChirp` | Chirp parameters (center frequency, bandwidth, sample rate, number of chirps, number of samples) and helpers (wavelength, range resolution, maximum range, velocity resolution, maximum velocity) |
-| `UlaConfig` | Receive-array configuration (number of channels, element spacing $d/\lambda$) |
+| `UlaConfig` | Receive-array configuration (number of channels, element spacing $`d/\lambda`$) |
 | `TargetSpec` | The ground truth of a single point reflector (range, velocity, azimuth, RCS) |
 | `IqCube` | A `[Nrx][Nchirp][Nsample]` complex IQ buffer |
 | `FmcwSynthesizer::synthesise(targets)` | Expands a list of `TargetSpec` into an `IqCube` |
@@ -23,7 +23,7 @@ The `signal` module assembles the received IQ signal waveform from analytic equa
 
 ## 2. The synthesis equation
 
-For a single reflector $(R, v, \theta, A)$, the received IQ sample is the product of three phases.
+For a single reflector $`(R, v, \theta, A)`$, the received IQ sample is the product of three phases.
 
 $$
 \text{IQ}[rx][c][s] \thickspace =\thickspace  A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace \underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}} \thickspace +\thickspace \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}} \thickspace +\thickspace \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}} \thinspace \big]\thinspace \Big\rbrace 
@@ -33,9 +33,9 @@ For multiple reflectors you simply sum these, then add complex Gaussian noise at
 
 ### 2.1 Amplitude and the radar equation (physical background)
 
-The amplitude $A$ in the equation above is, in the code, `amp = std::sqrt(t.rcs_m2)` — that is, **$A = \sqrt{\sigma}$** (σ = RCS). This is a minimal model in which "a stronger reflector produces a larger received amplitude." The physics that actually determines received power in real hardware is properly described by the **radar equation (link budget)**.
+The amplitude $`A`$ in the equation above is, in the code, `amp = std::sqrt(t.rcs_m2)` — that is, **$`A = \sqrt{\sigma}`$** (σ = RCS). This is a minimal model in which "a stronger reflector produces a larger received amplitude." The physics that actually determines received power in real hardware is properly described by the **radar equation (link budget)**.
 
-The maximum detection range $R_\text{max}$ is given by the following (in linear form):
+The maximum detection range $`R_\text{max}`$ is given by the following (in linear form):
 
 $$
 R_\text{max}^4 \thickspace =\thickspace \frac{P_t\thinspace G_t\thinspace G_r\thinspace \lambda^2\thinspace \sigma\thinspace E_i(n)} {k\thinspace T_0\thinspace B_n\thinspace F_n\thinspace (S/N)\thinspace (4\pi)^3\thinspace L_t\thinspace L_r}
@@ -49,31 +49,31 @@ $$
 
 | Symbol | Meaning |
 |------|------|
-| $P_t$ | Transmit power |
-| $G_t,\ G_r$ | Transmit / receive antenna gain |
-| $\lambda$ | Wavelength |
-| $\sigma$ | RCS (radar cross section) |
-| $E_i(n)$ | Integration efficiency (the gain from coherent integration) |
-| $k,\ T_0$ | Boltzmann constant, reference temperature |
-| $B_n$ | Noise bandwidth |
-| $F_n$ | Noise figure |
-| $S/N$ | Required SNR ($S$ = signal power, $N$ = noise power) |
-| $L_t,\ L_r$ | Path loss on the transmit / receive side |
-| $R_\text{max}$ | Maximum detection range [m] |
+| $`P_t`$ | Transmit power |
+| $`G_t,\ G_r`$ | Transmit / receive antenna gain |
+| $`\lambda`$ | Wavelength |
+| $`\sigma`$ | RCS (radar cross section) |
+| $`E_i(n)`$ | Integration efficiency (the gain from coherent integration) |
+| $`k,\ T_0`$ | Boltzmann constant, reference temperature |
+| $`B_n`$ | Noise bandwidth |
+| $`F_n`$ | Noise figure |
+| $`S/N`$ | Required SNR ($`S`$ = signal power, $`N`$ = noise power) |
+| $`L_t,\ L_r`$ | Path loss on the transmit / receive side |
+| $`R_\text{max}`$ | Maximum detection range [m] |
 
-> The constant $204$ in the logarithmic form corresponds to $-10\log_{10}(k T_0)\approx 204$ dB, and $-33$ corresponds to a term that lumps together $(4\pi)^3$ and the unit conversion (the reference values differ slightly from one source to another).
+> The constant $`204`$ in the logarithmic form corresponds to $`-10\log_{10}(k T_0)\approx 204`$ dB, and $`-33`$ corresponds to a term that lumps together $`(4\pi)^3`$ and the unit conversion (the reference values differ slightly from one source to another).
 
 ![Correspondence between the radar hardware configuration and each term of the radar equation](assets/radar-equation.png)
 
-> Figure: the radar hardware configuration (top = transmit chain, bottom = receive chain), with each term of the radar equation / link budget mapped onto it. Transmit power $P_t$ is at the PA, antenna gains $G_t/G_r$ at the transmit and receive antennas, path losses $L_t/L_r$ at the antenna front ends, wavelength $\lambda$ at the STALO, noise figure $F_n$ at the LNA, noise bandwidth $B_n$ at the IF filter, required SNR ($S/N$) at the stage after the ADC, and integration efficiency $E_i(n)$ at the radar processor. On the target side, RCS $\sigma$, maximum detection range $R_\text{max}$, and reference temperature $T_0$ correspond. Every symbol matches the equations and tables above (source: the radar-hardware-configuration diagram in the presentation slides).
+> Figure: the radar hardware configuration (top = transmit chain, bottom = receive chain), with each term of the radar equation / link budget mapped onto it. Transmit power $`P_t`$ is at the PA, antenna gains $`G_t/G_r`$ at the transmit and receive antennas, path losses $`L_t/L_r`$ at the antenna front ends, wavelength $`\lambda`$ at the STALO, noise figure $`F_n`$ at the LNA, noise bandwidth $`B_n`$ at the IF filter, required SNR ($`S/N`$) at the stage after the ADC, and integration efficiency $`E_i(n)`$ at the radar processor. On the target side, RCS $`\sigma`$, maximum detection range $`R_\text{max}`$, and reference temperature $`T_0`$ correspond. Every symbol matches the equations and tables above (source: the radar-hardware-configuration diagram in the presentation slides).
 
-**Simplifications in this simulator**: `signal` models the received amplitude with only $A=\sqrt{\sigma}$ and **deliberately does not include** the other terms of the radar equation. Specifically:
+**Simplifications in this simulator**: `signal` models the received amplitude with only $`A=\sqrt{\sigma}`$ and **deliberately does not include** the other terms of the radar equation. Specifically:
 
-- **No $1/R^4$ range attenuation** … amplitude does not change with distance (range is expressed by the beat frequency)
+- **No $`1/R^4`$ range attenuation** … amplitude does not change with distance (range is expressed by the beat frequency)
 - **No antenna gain, path loss, or noise figure** … the gain/loss terms are ignored
 - **Noise is range-independent** … `add_white_noise(cube, σ, seed)` adds uniform Gaussian noise, so the effective SNR is set by the noise σ rather than by range
 
-This follows the library's policy of "providing an educational model that gives the ideal upper bound" (§5). Absolute RCS values, $1/R^4$ attenuation, and the evaluation of detection probability based on a link budget are out of scope; if you need them, extend the amplitude computation and the noise model in `synthesise`.
+This follows the library's policy of "providing an educational model that gives the ideal upper bound" (§5). Absolute RCS values, $`1/R^4`$ attenuation, and the evaluation of detection probability based on a link budget are out of scope; if you need them, extend the amplitude computation and the noise model in `synthesise`.
 
 ---
 
@@ -132,7 +132,7 @@ radarcore::signal::FmcwSynthesizer::add_white_noise(cube, /*σ=*/1.5, /*seed=*/4
 
 | Goal | What to do |
 |------|---------|
-| Improve range resolution | Increase the bandwidth $B$ (`bandwidth_hz`) |
+| Improve range resolution | Increase the bandwidth $`B`$ (`bandwidth_hz`) |
 | Extend the maximum range | Raise the sample rate (`sample_rate_hz`) or lower the slope |
 | Improve velocity resolution | Lengthen the frame (`num_chirps × chirp_period_s`) |
 | Raise the maximum velocity | Shorten the chirp period (make `chirp_period_s` smaller) |

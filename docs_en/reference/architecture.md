@@ -227,7 +227,7 @@ Even in going to 3D, we **do not break the existing 2D API**:
 Elevation estimation and 3D in real hardware are known to use configurations such as the following:
 
 - 3TX × 4RX MIMO for **12 virtual elements**, with one axis corresponding to azimuth and the other to elevation
-- $d_{mu} = 2.5\lambda$ (azimuth spacing), $d_{el} = -1.5\lambda$ (elevation spacing)
+- $`d_{mu} = 2.5\lambda`$ (azimuth spacing), $`d_{el} = -1.5\lambda`$ (elevation spacing)
 - Angle estimation by LUT matching (phase-difference tables for 2 and 3 elements) to unfold the phase
 - Multiple stages (coarse → fine → super-resolution) to manage the computational load
 
