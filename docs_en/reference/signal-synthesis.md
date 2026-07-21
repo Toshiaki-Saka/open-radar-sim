@@ -25,7 +25,7 @@ The `signal` module assembles the received IQ signal waveform from analytic equa
 
 For a single reflector $(R, v, \theta, A)$, the received IQ sample is the product of three phases.
 
-$$
+```math
 \text{IQ}[rx][c][s] \;=\; A \cdot \exp\!\Big\{\,j\, 2\pi\,\big[\,
   \underbrace{\tfrac{2\mu R}{c} \cdot s\,T_s}_{\text{Range}}
 \;+\;
@@ -33,7 +33,7 @@ $$
 \;+\;
   \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}}
 \,\big]\,\Big\}
-$$
+```
 
 For multiple reflectors you simply sum these, then add complex Gaussian noise at the end. The full derivation is in [06. FMCW Basics](../intro/06-fmcw-basics.md) §6.4-6.5.
 
@@ -43,18 +43,18 @@ The amplitude $A$ in the equation above is, in the code, `amp = std::sqrt(t.rcs_
 
 The maximum detection range $R_\text{max}$ is given by the following (in linear form):
 
-$$
+```math
 R_\text{max}^4 \;=\;
 \frac{P_t\,G_t\,G_r\,\lambda^2\,\sigma\,E_i(n)}
      {k\,T_0\,B_n\,F_n\,(S/N)\,(4\pi)^3\,L_t\,L_r}
-$$
+```
 
 Adding and subtracting each term in dB gives the **link budget** (logarithmic form):
 
-$$
+```math
 40\log R_\text{max} = P_t + G_t + G_r + 20\log\lambda + \sigma + E_i(n)
 + 204 - 10\log(B_n) - F_n - (S/N) - L_t - L_r - 33
-$$
+```
 
 | Symbol | Meaning |
 |------|------|

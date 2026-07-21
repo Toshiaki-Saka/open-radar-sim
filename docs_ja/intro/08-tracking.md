@@ -51,30 +51,30 @@ CFAR 検出は各フレームで独立に動くため、同一フレームの出
 
 トラック 1 本の状態を 4 次元ベクトル
 
-$$
+```math
 \mathbf{x} = \begin{bmatrix} x \\ y \\ v_x \\ v_y \end{bmatrix}
-$$
+```
 
 で表します。$x, y$ は 2 次元デカルト座標 [m]、$v_x, v_y$ は速度 [m/s] です。
 
 等速度(Constant Velocity, CV)モデルでは、物体は時間 $\Delta t$ の間に
 
-$$
+```math
 x_{k+1} = x_k + v_x \cdot \Delta t, \quad
 y_{k+1} = y_k + v_y \cdot \Delta t, \quad
 v_{x,k+1} = v_{x,k}, \quad
 v_{y,k+1} = v_{y,k}
-$$
+```
 
 と移動すると仮定します。行列形式にすると
 
-$$
+```math
 \mathbf{x}_{k+1} = F(\Delta t)\,\mathbf{x}_k + \mathbf{w}_k
-$$
+```
 
 ただし **状態遷移行列** $F$ は
 
-$$
+```math
 F(\Delta t) =
 \begin{bmatrix}
 1 & 0 & \Delta t & 0 \\
@@ -82,7 +82,7 @@ F(\Delta t) =
 0 & 0 & 1 & 0 \\
 0 & 0 & 0 & 1
 \end{bmatrix}
-$$
+```
 
 プロセスノイズ $\mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q)$ は
 実際の運動と等速度仮定のずれ(加速・減速・旋回)をモデル化します。
@@ -99,7 +99,7 @@ $$
 加速度の連続時間標準偏差を $\sigma_a$ [m/s²] とすると、
 離散時間のプロセスノイズ行列は
 
-$$
+```math
 Q(\Delta t) = \sigma_a^2
 \begin{bmatrix}
 \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0 \\[6pt]
@@ -107,11 +107,11 @@ Q(\Delta t) = \sigma_a^2
 \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0 \\[6pt]
 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2
 \end{bmatrix}
-$$
+```
 
 > **導出の概略**: 加速度 $a(t) \sim \mathcal{N}(0, \sigma_a^2)$ が $[0, \Delta t]$ に
-> 作用するとき、位置誤差は $\int_0^{\Delta t}(\Delta t - \tau)\,a(\tau)\,d\tau$、
-> 速度誤差は $\int_0^{\Delta t} a(\tau)\,d\tau$ であり、両者の分散・共分散を
+> 作用するとき、位置誤差は $\int_0^{\Delta t}(\Delta t - \tau)\thinspace a(\tau)\thinspace d\tau$、
+> 速度誤差は $\int_0^{\Delta t} a(\tau)\thinspace d\tau$ であり、両者の分散・共分散を
 > 計算すると上記の構造が得られます。
 
 $\sigma_a$ を大きくするほど Q が大きくなり、フィルタは **観測を強く信頼**(速く反応)
@@ -132,26 +132,26 @@ return sa2 * Q;
 本リポジトリのトラッカーは、検出・クラスタリング前段が出力した
 **デカルト点群 $(x, y)$** を観測として受け取ります:
 
-$$
+```math
 \mathbf{z}_k = H\,\mathbf{x}_k + \mathbf{v}_k, \quad
 \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
-$$
+```
 
 **観測行列** $H$ は状態から位置だけを取り出す $2\times4$ 行列:
 
-$$
+```math
 H =
 \begin{bmatrix}
 1 & 0 & 0 & 0 \\
 0 & 1 & 0 & 0
 \end{bmatrix}
-$$
+```
 
 **観測ノイズ共分散** $R$ は位置測定精度 $\sigma_r$ [m] をパラメータとして
 
-$$
+```math
 R = \sigma_r^2 \, I_2
-$$
+```
 
 ここで観測 $\mathbf{z} = (x, y)$ と状態 $\mathbf{x}$ の関係が **線形**($H$ が定数行列)
 なので、本リポジトリは **線形カルマンフィルタ**(`KalmanCV`)で更新できます。
@@ -212,13 +212,13 @@ GTrack)** は次の点が異なります(§8.2.1・§8.2.3 の注記も参照):
 
 ### 8.3.1 予測ステップ (Predict)
 
-$$
+```math
 \hat{\mathbf{x}}_{k|k-1} = F(\Delta t)\,\hat{\mathbf{x}}_{k-1|k-1}
-$$
+```
 
-$$
+```math
 P_{k|k-1} = F(\Delta t)\,P_{k-1|k-1}\,F(\Delta t)^\top + Q(\Delta t)
-$$
+```
 
 実装 (`kalman.cpp:89`):
 
@@ -233,33 +233,33 @@ t.P = F * t.P * F.transpose() + Q;
 
 **イノベーション(残差)**:
 
-$$
+```math
 \mathbf{y} = \mathbf{z}_k - H\,\hat{\mathbf{x}}_{k|k-1}
-$$
+```
 
 **イノベーション共分散**:
 
-$$
+```math
 S = H\,P_{k|k-1}\,H^\top + R
-$$
+```
 
 **カルマンゲイン**:
 
-$$
+```math
 K = P_{k|k-1}\,H^\top\,S^{-1}
-$$
+```
 
 **状態更新**:
 
-$$
+```math
 \hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K\,\mathbf{y}
-$$
+```
 
 **共分散更新**:
 
-$$
+```math
 P_{k|k} = (I - K H)\,P_{k|k-1}
-$$
+```
 
 カルマンゲイン $K$ は「予測の不確かさ $P_{k|k-1}$ が大きいほど / 観測ノイズ
 $R$ が小さいほど観測を信頼する」という重み付けになっています。
@@ -278,7 +278,7 @@ t.P = (I - K * H) * t.P;
 
 最初の観測 $\mathbf{z}_0 = (x_0, y_0)$ からトラックを生成するとき:
 
-$$
+```math
 \hat{\mathbf{x}}_0 = \begin{bmatrix} x_0 \\ y_0 \\ 0 \\ 0 \end{bmatrix}, \quad
 P_0 =
 \begin{bmatrix}
@@ -287,7 +287,7 @@ P_0 =
 0 & 0 & \sigma_{v,\text{init}}^2 & 0 \\
 0 & 0 & 0 & \sigma_{v,\text{init}}^2
 \end{bmatrix}
-$$
+```
 
 位置の初期不確かさは観測精度 $\sigma_r$ そのもの、速度の初期不確かさは
 大きな値($\sigma_{v,\text{init}} = 10$ m/s)に設定します。
@@ -307,19 +307,19 @@ $$
 
 予測済みトラックと候補検出 $\mathbf{z}$ の間のマハラノビス距離の2乗は
 
-$$
+```math
 d^2(\mathbf{z}) = \mathbf{y}^\top S^{-1} \mathbf{y}, \quad
 \mathbf{y} = \mathbf{z} - H\,\hat{\mathbf{x}}_{k|k-1}
-$$
+```
 
 ここで $S = H P_{k|k-1} H^\top + R$ はイノベーション共分散です。
 
 **ゲーティング**: $d^2 > \chi^2_\text{gate}$ となる検出はそのトラックに
 関連付けられません。本実装の既定値は
 
-$$
+```math
 \chi^2_\text{gate} = 9.21
-$$
+```
 
 これは自由度 2 のカイ二乗分布の 99 パーセンタイルです。つまり「真の関連付けが
 ゲートを通過する確率は 99%」という意味を持ちます。
@@ -342,13 +342,13 @@ $$
 行をトラック、列を検出として要素はマハラノビス距離の 2 乗 $d^2$、
 ゲート外の組み合わせは $+\infty$ とします:
 
-$$
+```math
 C_{ij} =
 \begin{cases}
 d^2(\mathbf{z}_j;\,\text{track}_i) & \text{if } d^2 \le \chi^2_\text{gate} \\
 +\infty & \text{otherwise}
 \end{cases}
-$$
+```
 
 **Jonker-Volgenant (JV) 法** はこのコスト行列に対して、**総コストを最小化する
 1 対 1 の割り当て** を多項式時間で求めます。これが GNN (Global Nearest Neighbour)
@@ -361,10 +361,10 @@ $$
 > されています([reference/tracking.md](../reference/tracking.md) §4.3 参照)。関数名は
 > 歴史的経緯で `hungarian` を冠していますが、実体は JV です。
 
-$$
+```math
 \text{find } \pi^* = \arg\min_{\pi} \sum_i C_{i,\pi(i)}
 \quad \text{s.t. } \pi \text{ は 1 対 1}
-$$
+```
 
 局所最近傍(各トラックが独立に最も近い検出を取る)と異なり、GNN は
 「近い検出が複数のトラックに使われない」ことを保証します。
@@ -416,14 +416,14 @@ $+\infty$ はコスト行列の「禁止辺」として扱われ、割当ソル�
 $\text{frames\_alive} \ge N$ になっていても $\text{hits} \ge M$ なら確定します
 (`tracker.cpp` の Tentative 判定)。
 
-$$
+```math
 \text{Tentative} \to \text{Confirmed} \quad \text{if} \quad \text{hits} \ge M
-$$
+```
 
-$$
+```math
 \text{Tentative} \to \text{Deleted} \quad \text{if} \quad
 \text{frames\_alive} \ge N \;\land\; \text{hits} < M
-$$
+```
 
 既定値: $M = 3$, $N = 5$。雑音の誤発火が 5 フレーム中 3 回以上関連付けられることは
 稀なため、クラッタに由来する仮トラックのほとんどは削除されます。
@@ -434,10 +434,10 @@ $$
 Coasted 状態でも予測は毎フレーム継続されるため、物体が一時的に遮蔽されたり
 検出が欠落しても、運動モデルに基づいて位置を外挿し続けます。
 
-$$
+```math
 \text{Coasted} \to \text{Deleted} \quad \text{if} \quad
 \text{misses} \ge \text{max\_misses}
-$$
+```
 
 既定値: $\text{max\_misses} = 5$。つまり連続 5 フレームの検出欠落で削除。
 
@@ -449,10 +449,10 @@ JV 割り当て後、未割り当ての検出からは新規仮トラックが�
 ただし、**既存の非削除トラックの半径 $r_\text{spawn}$ 以内にある検出はスキップ**
 します。
 
-$$
+```math
 \|\mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\|_2 < r_\text{spawn}
 \;\Rightarrow\; \text{新規トラック生成をスキップ}
-$$
+```
 
 既定値: $r_\text{spawn} = 1.5$ m。これにより、CFAR サイドローブが強反射源の
 周辺に複数の誤検出を生じさせても、重複トラックが次々と生成されることを防ぎます。
@@ -683,10 +683,10 @@ $$
 - **原理(静止物は速度プロファイル上に並ぶ)**: 自車が速度 $V_s$ で走るとき、静止物の
   視線速度は方位角 $\theta$ に対して正弦状に分布する:
 
-$$
+```math
 V_r(\theta) = V_s \cdot \cos(\theta + \alpha)
 \qquad (V_s:\ \text{センサ速度},\ \ \alpha:\ \text{センサ取付角})
-$$
+```
 
   視線速度 × 方位角の平面では、**静止点はすべてこの 1 本の正弦曲線(速度プロファイル)上
   に並びます**。$V_s, \alpha$ が既知なら、この曲線上の点を静止物として容易に除去できます。

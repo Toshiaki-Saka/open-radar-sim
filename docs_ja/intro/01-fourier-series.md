@@ -10,14 +10,14 @@
 19世紀初め、ジョセフ・フーリエは熱方程式の解を求める研究のなかで、次のような
 **三角級数**を発見しました。
 
-$$
+```math
 \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\cos\!\big((2n+1)x\big) \;=\;
 \begin{cases}
 \dfrac{\pi}{4} & |x| < \dfrac{\pi}{2} \\
 0                & x = \pm\dfrac{\pi}{2} \\
 -\dfrac{\pi}{4}  & \dfrac{\pi}{2} < |x| < \pi
 \end{cases}
-$$
+```
 
 左辺は項ごとに見れば波打つ三角関数の和ですが、合計すると **x に依らない一定値**
 (矩形波)になっています。フーリエはこの事実に強い興味を抱き、1822 年の著書
@@ -54,11 +54,11 @@ $$
 
 質量 $m$ の物体がバネ定数 $k$ のバネにつながれているとき、位置 $x(t)$ は
 
-$$
+```math
 m\,\frac{d^2 x}{dt^2} = -k x
 \quad\Longleftrightarrow\quad
 \frac{d^2 x}{dt^2} = -\omega^2 x, \qquad \omega^2 = \frac{k}{m}
-$$
+```
 
 を満たします。これを「解く」とは、$x(t)$ の具体形を見つけることです。
 
@@ -66,41 +66,41 @@ $$
 
 解は時間 $t$ のべき級数で書けると仮定します。
 
-$$
+```math
 x(t) \;=\; \sum_{n=0}^{\infty} a_n t^n
 \;=\; a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
-$$
+```
 
 これを2回微分すると
 
-$$
+```math
 \frac{d^2 x}{dt^2} \;=\; \sum_{n=2}^{\infty} n(n-1)\,a_n\,t^{n-2}
 \;=\; \sum_{n=0}^{\infty} (n+2)(n+1)\,a_{n+2}\,t^{n}
-$$
+```
 
 運動方程式 $\ddot x = -\omega^2 x$ に代入し、$t^n$ の係数を両辺で比較すると
 
-$$
+```math
 (n+2)(n+1)\,a_{n+2} \;=\; -\omega^2\,a_n
 \quad\Longrightarrow\quad
 a_{n+2} \;=\; -\frac{\omega^2}{(n+2)(n+1)}\,a_n
-$$
+```
 
 この **漸化式** から、初期条件 $a_0 = x(0)$, $a_1 = \dot x(0)/1$ を与えれば
 すべての $a_n$ が決まります。例えば $a_0 = 1, a_1 = 0$ なら
 
-$$
+```math
 a_2 = -\frac{\omega^2}{2!}, \quad
 a_4 = +\frac{\omega^4}{4!}, \quad
 a_6 = -\frac{\omega^6}{6!}, \quad\cdots
-$$
+```
 
 並べてみるとこれは **$\cos(\omega t)$ のテイラー展開そのもの** です:
 
-$$
+```math
 x(t) \;=\; 1 - \frac{(\omega t)^2}{2!} + \frac{(\omega t)^4}{4!} - \cdots
 \;=\; \cos(\omega t)
-$$
+```
 
 > **要点**: 解の形を「適当な関数列の重ね合わせ」と仮定し、係数の漸化式を出して
 > 解く——これが級数展開を使った微分方程式の標準的な解法です。フーリエ級数も
@@ -112,11 +112,11 @@ $$
 
 周期 $2\pi$ の関数 $f(x)$ は、次の **フーリエ級数** で表されると仮定します。
 
-$$
+```math
 \boxed{\;
 f(x) \;=\; \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\,a_n\cos(n x) + b_n\sin(n x)\,\Big]
 \;}
-$$
+```
 
 $a_n$, $b_n$ を **フーリエ係数** と呼びます。決め方は次節。
 
@@ -124,9 +124,9 @@ $a_n$, $b_n$ を **フーリエ係数** と呼びます。決め方は次節。
 
 周期が $2L$(角周波数の基本単位 $\omega_0 = \pi/L$)なら
 
-$$
+```math
 f(x) \;=\; \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\,a_n\cos(n\omega_0 x) + b_n\sin(n\omega_0 x)\,\Big]
-$$
+```
 
 「$n$ 倍の周波数の正弦・余弦を重ね合わせる」という発想は変わりません。
 
@@ -136,26 +136,26 @@ $$
 
 フーリエ係数を求めるには、三角関数の **直交性** という重要な性質を使います。
 
-$$
+```math
 \int_{-\pi}^{\pi} \cos(mx)\cos(nx)\,dx \;=\;
 \begin{cases}
 \pi & m = n \neq 0 \\
 2\pi & m = n = 0 \\
 0   & m \neq n
 \end{cases}
-$$
+```
 
-$$
+```math
 \int_{-\pi}^{\pi} \sin(mx)\sin(nx)\,dx \;=\;
 \begin{cases}
 \pi & m = n \neq 0 \\
 0   & \text{それ以外}
 \end{cases}
-$$
+```
 
-$$
+```math
 \int_{-\pi}^{\pi} \cos(mx)\sin(nx)\,dx \;=\; 0 \quad (\forall m, n)
-$$
+```
 
 要するに、**異なる周波数の正弦・余弦どうしを掛けて 1 周期積分するとゼロになる**。
 同じ周波数の自分自身どうしを掛けて積分したときだけ非ゼロが残る、ということです。
@@ -169,34 +169,34 @@ $\cos(nx), \sin(nx)$ を **無限次元のベクトル空間の基底** と見�
 $f(x)$ のフーリエ級数の両辺に $\cos(mx)$ を掛けて、$-\pi$ から $\pi$ まで
 積分します。
 
-$$
+```math
 \int_{-\pi}^{\pi} f(x)\cos(mx)\,dx
 = \frac{a_0}{2}\int_{-\pi}^{\pi}\cos(mx)\,dx
 + \sum_{n=1}^{\infty}\left[
 a_n \int_{-\pi}^{\pi}\cos(nx)\cos(mx)\,dx
 + b_n \int_{-\pi}^{\pi}\sin(nx)\cos(mx)\,dx
 \right]
-$$
+```
 
 直交性により、右辺の項は **$n = m$ の項を除いてすべてゼロ** になります。
 $m \geq 1$ なら
 
-$$
+```math
 \int_{-\pi}^{\pi} f(x)\cos(mx)\,dx \;=\; a_m \cdot \pi
 \quad\Longrightarrow\quad
 a_m \;=\; \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(mx)\,dx
-$$
+```
 
 同じ手順で(両辺に $\sin(mx)$ を掛けて積分すれば)$b_m$ も求まります。
 
-$$
+```math
 \boxed{\;
 \begin{aligned}
 a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(nx)\,dx \quad (n \geq 0)\\
 b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\,dx \quad (n \geq 1)
 \end{aligned}
 \;}
-$$
+```
 
 これがフーリエ級数の **核心の公式** です。
 
@@ -206,40 +206,40 @@ $$
 
 冒頭で挙げた矩形波を実際に展開してみます。区間 $(-\pi, \pi]$ で
 
-$$
+```math
 f(x) \;=\;
 \begin{cases}
 +1 & 0 < x < \pi \\
 -1 & -\pi < x < 0
 \end{cases}
-$$
+```
 
 これは **奇関数** なので、$\cos$ 成分の係数 $a_n$ はすべて 0 になります。$b_n$ は
 
-$$
+```math
 b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\,dx
     = \frac{2}{\pi}\int_{0}^{\pi}\sin(nx)\,dx
     = \frac{2}{\pi}\left[-\frac{\cos(nx)}{n}\right]_0^\pi
     = \frac{2}{n\pi}\big(1 - \cos(n\pi)\big)
-$$
+```
 
 $\cos(n\pi)$ は $n$ が奇数なら $-1$、偶数なら $+1$。したがって
 
-$$
+```math
 b_n \;=\;
 \begin{cases}
 \dfrac{4}{n\pi} & n \text{ が奇数} \\
 0               & n \text{ が偶数}
 \end{cases}
-$$
+```
 
 最終的に矩形波は
 
-$$
+```math
 f(x) \;=\; \frac{4}{\pi}\left[
 \sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \frac{\sin 7x}{7} + \cdots
 \right]
-$$
+```
 
 と書けます。
 
@@ -277,25 +277,25 @@ $\cos(n\omega_0 t),\ \sin(n\omega_0 t)$ の重ね合わせ(フーリエ級数)�
 
 区間 $-\tfrac{T}{2} \le t \le \tfrac{T}{2}$ で直線的に増える、のこぎり波を考えます。
 
-$$
+```math
 f(t) \;=\; \frac{2}{T}\,t \qquad \left(-\frac{T}{2} \le t \le \frac{T}{2}\right)
-$$
+```
 
 これは **奇関数** なので余弦成分は消え($a_n = 0$)、正弦成分だけが残ります。
 $b_n$ を部分積分で計算すると(導出は §1.5 と同じ手順):
 
-$$
+```math
 b_n \;=\; \frac{2}{T}\int_{-T/2}^{T/2} \frac{2}{T}\,t\,\sin\frac{2\pi n t}{T}\,dt
 \;=\; -\frac{2}{\pi n}(-1)^{n} \;=\; \frac{2}{\pi n}(-1)^{n+1}
-$$
+```
 
 したがってフーリエ級数は
 
-$$
+```math
 \boxed{\;
 f(t) \;=\; \sum_{n=1}^{N} \frac{2}{\pi n}(-1)^{n+1}\,\sin\!\left(\frac{2\pi n t}{T}\right)
 \;}
-$$
+```
 
 実際に Excel で $N$ を変えてプロットすると、項を足すほど **直線的な傾き + 鋭い
 立ち下がり** が再現されていきます。
@@ -310,22 +310,22 @@ $$
 
 §1.6 で求めた矩形波も、時間 $t$・周期 $T$ で書き直すと同じ結論になります。
 
-$$
+```math
 f(t) \;=\;
 \begin{cases}
 +1 & 0 \le t \le \tfrac{T}{2} \\
 -1 & -\tfrac{T}{2} \le t \le 0
 \end{cases}
-$$
+```
 
 奇関数なので $a_n = 0$、$b_n = \dfrac{2}{\pi n}\big(1-(-1)^n\big)$ となり、偶数次は
 消えて **奇数次だけ** が残ります。$2n-1$ を奇数次として:
 
-$$
+```math
 \boxed{\;
 f(t) \;=\; \frac{4}{\pi}\sum_{n=1}^{N} \frac{1}{2n-1}\,\sin\!\left(\frac{2\pi (2n-1) t}{T}\right)
 \;}
-$$
+```
 
 これは §1.6 の $\frac{4}{\pi}\big[\sin x + \tfrac{\sin 3x}{3} + \tfrac{\sin 5x}{5}+\cdots\big]$
 を周期 $T$ で表したものと同じです。同じく $N$ を増やすと矩形に近づきますが、

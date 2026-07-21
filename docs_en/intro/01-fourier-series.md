@@ -10,14 +10,14 @@
 In the early 19th century, while studying solutions to the heat equation, Joseph Fourier
 discovered the following **trigonometric series**.
 
-$$
+```math
 \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\cos\!\big((2n+1)x\big) \;=\;
 \begin{cases}
 \dfrac{\pi}{4} & |x| < \dfrac{\pi}{2} \\
 0                & x = \pm\dfrac{\pi}{2} \\
 -\dfrac{\pi}{4}  & \dfrac{\pi}{2} < |x| < \pi
 \end{cases}
-$$
+```
 
 Term by term, the left-hand side is a sum of oscillating trigonometric functions, yet when
 summed it becomes a **constant value that does not depend on x** (a square wave). Fourier
@@ -57,11 +57,11 @@ Fourier series.
 When an object of mass $m$ is attached to a spring of spring constant $k$, its position $x(t)$
 satisfies
 
-$$
+```math
 m\,\frac{d^2 x}{dt^2} = -k x
 \quad\Longleftrightarrow\quad
 \frac{d^2 x}{dt^2} = -\omega^2 x, \qquad \omega^2 = \frac{k}{m}
-$$
+```
 
 To "solve" this means to find the explicit form of $x(t)$.
 
@@ -69,42 +69,42 @@ To "solve" this means to find the explicit form of $x(t)$.
 
 We assume that the solution can be written as a power series in time $t$.
 
-$$
+```math
 x(t) \;=\; \sum_{n=0}^{\infty} a_n t^n
 \;=\; a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
-$$
+```
 
 Differentiating this twice gives
 
-$$
+```math
 \frac{d^2 x}{dt^2} \;=\; \sum_{n=2}^{\infty} n(n-1)\,a_n\,t^{n-2}
 \;=\; \sum_{n=0}^{\infty} (n+2)(n+1)\,a_{n+2}\,t^{n}
-$$
+```
 
 Substituting into the equation of motion $\ddot x = -\omega^2 x$ and comparing the coefficients
 of $t^n$ on both sides yields
 
-$$
+```math
 (n+2)(n+1)\,a_{n+2} \;=\; -\omega^2\,a_n
 \quad\Longrightarrow\quad
 a_{n+2} \;=\; -\frac{\omega^2}{(n+2)(n+1)}\,a_n
-$$
+```
 
 From this **recurrence relation**, once we specify the initial conditions $a_0 = x(0)$ and
 $a_1 = \dot x(0)/1$, all of the $a_n$ are determined. For example, if $a_0 = 1, a_1 = 0$ then
 
-$$
+```math
 a_2 = -\frac{\omega^2}{2!}, \quad
 a_4 = +\frac{\omega^4}{4!}, \quad
 a_6 = -\frac{\omega^6}{6!}, \quad\cdots
-$$
+```
 
 Lining these up, this is exactly the **Taylor expansion of $\cos(\omega t)$**:
 
-$$
+```math
 x(t) \;=\; 1 - \frac{(\omega t)^2}{2!} + \frac{(\omega t)^4}{4!} - \cdots
 \;=\; \cos(\omega t)
-$$
+```
 
 > **Key point**: Assume the form of the solution to be a "superposition of some suitable family
 > of functions," derive a recurrence relation for the coefficients, and solve—this is the
@@ -119,11 +119,11 @@ $$
 We assume that a function $f(x)$ of period $2\pi$ can be represented by the following
 **Fourier series**.
 
-$$
+```math
 \boxed{\;
 f(x) \;=\; \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\,a_n\cos(n x) + b_n\sin(n x)\,\Big]
 \;}
-$$
+```
 
 $a_n$ and $b_n$ are called the **Fourier coefficients**. How to determine them is covered in the
 next section.
@@ -132,9 +132,9 @@ next section.
 
 If the period is $2L$ (with fundamental angular unit $\omega_0 = \pi/L$), then
 
-$$
+```math
 f(x) \;=\; \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\,a_n\cos(n\omega_0 x) + b_n\sin(n\omega_0 x)\,\Big]
-$$
+```
 
 The idea of "superposing sines and cosines at $n$ times the frequency" remains unchanged.
 
@@ -145,26 +145,26 @@ The idea of "superposing sines and cosines at $n$ times the frequency" remains u
 To find the Fourier coefficients, we use an important property of trigonometric functions:
 **orthogonality**.
 
-$$
+```math
 \int_{-\pi}^{\pi} \cos(mx)\cos(nx)\,dx \;=\;
 \begin{cases}
 \pi & m = n \neq 0 \\
 2\pi & m = n = 0 \\
 0   & m \neq n
 \end{cases}
-$$
+```
 
-$$
+```math
 \int_{-\pi}^{\pi} \sin(mx)\sin(nx)\,dx \;=\;
 \begin{cases}
 \pi & m = n \neq 0 \\
 0   & \text{otherwise}
 \end{cases}
-$$
+```
 
-$$
+```math
 \int_{-\pi}^{\pi} \cos(mx)\sin(nx)\,dx \;=\; 0 \quad (\forall m, n)
-$$
+```
 
 In short, **multiplying sines and cosines of different frequencies together and integrating over
 one period gives zero**. A nonzero result remains only when you multiply a function of a given
@@ -179,35 +179,35 @@ and indeed the modern view of Fourier analysis is to regard $\cos(nx)$ and $\sin
 Multiply both sides of the Fourier series for $f(x)$ by $\cos(mx)$ and integrate from $-\pi$ to
 $\pi$.
 
-$$
+```math
 \int_{-\pi}^{\pi} f(x)\cos(mx)\,dx
 = \frac{a_0}{2}\int_{-\pi}^{\pi}\cos(mx)\,dx
 + \sum_{n=1}^{\infty}\left[
 a_n \int_{-\pi}^{\pi}\cos(nx)\cos(mx)\,dx
 + b_n \int_{-\pi}^{\pi}\sin(nx)\cos(mx)\,dx
 \right]
-$$
+```
 
 By orthogonality, every term on the right-hand side vanishes **except the $n = m$ term**.
 For $m \geq 1$,
 
-$$
+```math
 \int_{-\pi}^{\pi} f(x)\cos(mx)\,dx \;=\; a_m \cdot \pi
 \quad\Longrightarrow\quad
 a_m \;=\; \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(mx)\,dx
-$$
+```
 
 By the same procedure (multiplying both sides by $\sin(mx)$ and integrating), $b_m$ is obtained
 as well.
 
-$$
+```math
 \boxed{\;
 \begin{aligned}
 a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(nx)\,dx \quad (n \geq 0)\\
 b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\,dx \quad (n \geq 1)
 \end{aligned}
 \;}
-$$
+```
 
 These are the **core formulas** of the Fourier series.
 
@@ -218,41 +218,41 @@ These are the **core formulas** of the Fourier series.
 Let us actually expand the square wave introduced at the beginning. On the interval
 $(-\pi, \pi]$,
 
-$$
+```math
 f(x) \;=\;
 \begin{cases}
 +1 & 0 < x < \pi \\
 -1 & -\pi < x < 0
 \end{cases}
-$$
+```
 
 Since this is an **odd function**, the coefficients $a_n$ of the $\cos$ components are all 0. The
 $b_n$ are
 
-$$
+```math
 b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\,dx
     = \frac{2}{\pi}\int_{0}^{\pi}\sin(nx)\,dx
     = \frac{2}{\pi}\left[-\frac{\cos(nx)}{n}\right]_0^\pi
     = \frac{2}{n\pi}\big(1 - \cos(n\pi)\big)
-$$
+```
 
 $\cos(n\pi)$ equals $-1$ when $n$ is odd and $+1$ when $n$ is even. Therefore
 
-$$
+```math
 b_n \;=\;
 \begin{cases}
 \dfrac{4}{n\pi} & n \text{ odd} \\
 0               & n \text{ even}
 \end{cases}
-$$
+```
 
 In the end the square wave can be written as
 
-$$
+```math
 f(x) \;=\; \frac{4}{\pi}\left[
 \sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \frac{\sin 7x}{7} + \cdots
 \right]
-$$
+```
 
 ### How the Partial Sums Approximate It
 
@@ -290,26 +290,26 @@ wave**—and watch them converge to the original waveform as we increase the num
 Consider a sawtooth wave that increases linearly on the interval
 $-\tfrac{T}{2} \le t \le \tfrac{T}{2}$.
 
-$$
+```math
 f(t) \;=\; \frac{2}{T}\,t \qquad \left(-\frac{T}{2} \le t \le \frac{T}{2}\right)
-$$
+```
 
 Since this is an **odd function**, the cosine components vanish ($a_n = 0$) and only the sine
 components remain. Computing $b_n$ by integration by parts (the derivation follows the same
 procedure as §1.5):
 
-$$
+```math
 b_n \;=\; \frac{2}{T}\int_{-T/2}^{T/2} \frac{2}{T}\,t\,\sin\frac{2\pi n t}{T}\,dt
 \;=\; -\frac{2}{\pi n}(-1)^{n} \;=\; \frac{2}{\pi n}(-1)^{n+1}
-$$
+```
 
 The Fourier series is therefore
 
-$$
+```math
 \boxed{\;
 f(t) \;=\; \sum_{n=1}^{N} \frac{2}{\pi n}(-1)^{n+1}\,\sin\!\left(\frac{2\pi n t}{T}\right)
 \;}
-$$
+```
 
 If you actually plot this in Excel while varying $N$, then the more terms you add, the more the
 **linear slope + sharp falling edge** is reproduced.
@@ -325,22 +325,22 @@ If you actually plot this in Excel while varying $N$, then the more terms you ad
 The square wave obtained in §1.6 leads to the same conclusion when rewritten in terms of time
 $t$ and period $T$.
 
-$$
+```math
 f(t) \;=\;
 \begin{cases}
 +1 & 0 \le t \le \tfrac{T}{2} \\
 -1 & -\tfrac{T}{2} \le t \le 0
 \end{cases}
-$$
+```
 
 Since it is an odd function, $a_n = 0$ and $b_n = \dfrac{2}{\pi n}\big(1-(-1)^n\big)$, so the
 even orders vanish and only the **odd orders** remain. Writing $2n-1$ for the odd order:
 
-$$
+```math
 \boxed{\;
 f(t) \;=\; \frac{4}{\pi}\sum_{n=1}^{N} \frac{1}{2n-1}\,\sin\!\left(\frac{2\pi (2n-1) t}{T}\right)
 \;}
-$$
+```
 
 This is the same as the §1.6 expression
 $\frac{4}{\pi}\big[\sin x + \tfrac{\sin 3x}{3} + \tfrac{\sin 5x}{5}+\cdots\big]$ rewritten in

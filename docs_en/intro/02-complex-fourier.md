@@ -10,9 +10,9 @@
 
 The Fourier series obtained in Chapter 1 was
 
-$$
+```math
 f(x) \;=\; \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\,a_n\cos(nx) + b_n\sin(nx)\,\Big]
-$$
+```
 
 The fact that "$\cos$ and $\sin$ appear separately, and there are two families of coefficients,
 $a_n$ and $b_n$" is quietly cumbersome. From the next section on, we consolidate this into a
@@ -44,35 +44,35 @@ There are two conventions for representing a point $A$ on a plane.
 
 The two convert into each other by the following formulas.
 
-$$
+```math
 x = r\cos\theta, \quad y = r\sin\theta,
 \qquad
 r = \sqrt{x^2 + y^2}, \quad \tan\theta = \frac{y}{x}
-$$
+```
 
 ![Cartesian and polar coordinates of the point A=(1,1) (r=√2, θ=π/4)](assets/complex-plane-coordinates.png)
 
 > Figure 2-1: The point $A=(1,1)$ can be expressed as $(1,1)$ in Cartesian coordinates and as
-> $(r,\theta)=(\sqrt{2},\,\pi/4)$ in polar coordinates.
+> $(r,\theta)=(\sqrt{2},\thinspace \pi/4)$ in polar coordinates.
 
 ### Rotating Coordinates — the Rotation Matrix
 
 In Cartesian coordinates, rotating a point $(x,y)$ about the origin by an angle $\phi$ gives the
 new point
 
-$$
+```math
 \begin{pmatrix} x' \\ y' \end{pmatrix}
 =
 \underbrace{\begin{pmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{pmatrix}}_{\text{rotation matrix}}
 \begin{pmatrix} x \\ y \end{pmatrix}
-$$
+```
 
 which is written as a **matrix multiplication**. In polar coordinates, on the other hand,
 rotation is just adding to the argument:
 
-$$
+```math
 (r,\ \theta) \;\longrightarrow\; (r,\ \theta + \phi)
-$$
+```
 
 - **Advantage of Cartesian form**: the point and its coordinates $(x,y)$ are in one-to-one
   correspondence
@@ -89,9 +89,9 @@ $j$ ($j^2=-1$). If we associate it with the point $(x,y)$ on the **complex plane
 axis = real axis, vertical axis = imaginary axis), then a planar vector can be treated directly
 as a single number. Applying polar coordinates, we can write
 
-$$
+```math
 z = x + jy = r\cos\theta + j\,r\sin\theta = r\,(\cos\theta + j\sin\theta)
-$$
+```
 
 Note that the **complex conjugate** $\bar z = x - jy$ (flipping the sign of the imaginary part)
 satisfies $z\bar z = x^2 + y^2 = r^2$, which is used to extract the **length of the vector**
@@ -103,9 +103,9 @@ When you multiply two complex numbers, the **lengths multiply and the angles add
 $z_1 = r_1(\cos\theta_1 + j\sin\theta_1)$ and $z_2 = r_2(\cos\theta_2 + j\sin\theta_2)$, then from
 the addition theorems,
 
-$$
+```math
 z_1 z_2 = r_1 r_2\big(\cos(\theta_1+\theta_2) + j\sin(\theta_1+\theta_2)\big)
-$$
+```
 
 In other words, "multiplying complex numbers = rotation (adding the arguments) + scaling." This
 is precisely the polar-coordinate rotation we saw above. The most concise expression of this
@@ -119,9 +119,9 @@ complex plane.**
 
 Everything starts here.
 
-$$
+```math
 \boxed{\; e^{j\theta} \;=\; \cos\theta + j\sin\theta \;}
-$$
+```
 
 Here $j$ is the imaginary unit ($j^2 = -1$). In electrical engineering, to distinguish it from
 current $i$, it is conventional to use $j$ rather than $i$, and this document follows that
@@ -129,10 +129,10 @@ convention.
 
 From Euler's formula, we can also express $\cos$ and $\sin$ the other way around:
 
-$$
+```math
 \cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad
 \sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}
-$$
+```
 
 The idea of the next section is that substituting these into the Chapter 1 Fourier series should
 consolidate everything into the form $e^{j n x}$.
@@ -164,23 +164,23 @@ each chirp" or "advances with each antenna," this is precisely the rotation bein
 
 We substitute Euler's formula into the Chapter 1 formula.
 
-$$
+```math
 \begin{aligned}
 a_n\cos(nx) + b_n\sin(nx)
 &= a_n \cdot \frac{e^{jnx}+e^{-jnx}}{2} + b_n \cdot \frac{e^{jnx}-e^{-jnx}}{2j} \\
 &= \underbrace{\frac{a_n - j b_n}{2}}_{=:\,c_n}\, e^{jnx}
  + \underbrace{\frac{a_n + j b_n}{2}}_{=:\,c_{-n}}\, e^{-jnx}
 \end{aligned}
-$$
+```
 
 In other words, if we combine the coefficients $a_n, b_n$ into a single complex coefficient $c_n$
 and **extend $n$ to the negative integers**, the whole series can be rewritten as follows.
 
-$$
+```math
 \boxed{\;
 f(x) \;=\; \sum_{n=-\infty}^{\infty} c_n\, e^{jnx}
 \;}
-$$
+```
 
 **The two families of $\cos$ and $\sin$ have been unified into the single family $e^{jnx}$.**
 
@@ -188,7 +188,7 @@ $$
 
 Orthogonality also has a complex version. The inner product of $e^{jnx}$ and $e^{jmx}$ is
 
-$$
+```math
 \int_{-\pi}^{\pi} e^{jnx}\, \overline{e^{jmx}}\, dx
 = \int_{-\pi}^{\pi} e^{j(n-m)x}\, dx
 =
@@ -196,16 +196,16 @@ $$
 2\pi & n = m \\
 0   & n \neq m
 \end{cases}
-$$
+```
 
-($\overline{\,\cdot\,}$ denotes the complex conjugate; $\overline{e^{jmx}} = e^{-jmx}$.)
+($\overline{\thinspace \cdot\thinspace }$ denotes the complex conjugate; $\overline{e^{jmx}} = e^{-jmx}$.)
 Multiplying both sides by $e^{-jmx}$ and integrating extracts the coefficient $c_m$ directly.
 
-$$
+```math
 \boxed{\;
 c_n \;=\; \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\, e^{-jnx}\, dx
 \;}
-$$
+```
 
 This is the **formula for the complex Fourier coefficients**. The two formulas we had in
 Chapter 1 have been consolidated into one.
@@ -214,11 +214,11 @@ Chapter 1 have been consolidated into one.
 
 Taking the period to be $2L$ and the fundamental angular frequency to be $\omega_0 = \pi/L$,
 
-$$
+```math
 f(x) = \sum_{n=-\infty}^{\infty} c_n\, e^{j n \omega_0 x},
 \qquad
 c_n = \frac{1}{2L}\int_{-L}^{L} f(x)\, e^{-j n \omega_0 x}\, dx
-$$
+```
 
 This is the final form of the **complex Fourier series**.
 
@@ -232,25 +232,25 @@ fundamental angular frequency $\omega_0 = 2\pi/T$).
 **Sawtooth wave** $f(t) = \dfrac{2}{T}t$ ($-\tfrac{T}{2}\le t\le \tfrac{T}{2}$).
 Computing $c_n$ by integration by parts (the second term vanishes since $\sin\pi n = 0$):
 
-$$
+```math
 c_n = \frac{1}{T}\int_{-T/2}^{T/2}\frac{2}{T}t\,e^{-j n \omega_0 t}\,dt
      = -\frac{1}{j\pi n}\cos\pi n
      = \frac{(-1)^{n+1}}{j\pi n}
-$$
+```
 
 Adding together the $n$ and $-n$ terms and using $e^{j\alpha}-e^{-j\alpha} = 2j\sin\alpha$, the
 complex exponentials return cleanly to a sine:
 
-$$
+```math
 f(t) = \sum_{n=-\infty}^{\infty}\frac{(-1)^{n+1}}{j\pi n}e^{j n\omega_0 t}
      = \sum_{n=1}^{\infty}\frac{2}{\pi n}(-1)^{n+1}\sin\!\left(\frac{2\pi n t}{T}\right)
-$$
+```
 
 This matches the result of §1.7.1.
 
-**Square wave** $f(t) = +1\,(0\le t\le \tfrac{T}{2}),\ -1\,(-\tfrac{T}{2}\le t\le 0)$.
+**Square wave** $f(t) = +1\thinspace (0\le t\le \tfrac{T}{2}),\ -1\thinspace (-\tfrac{T}{2}\le t\le 0)$.
 
-$$
+```math
 c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right)
      = -\frac{1}{j\pi n}\big(\cos\pi n - 1\big)
      =
@@ -258,14 +258,14 @@ c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e
 \dfrac{2}{j\pi n} & n\ \text{odd} \\
 0 & n\ \text{even}
 \end{cases}
-$$
+```
 
 Combining $\pm n$ in the same way gives a sine series in which only the odd orders remain:
 
-$$
+```math
 f(t) = \sum_{n=-\infty}^{\infty}\frac{2}{j\pi n}e^{j n\omega_0 t}
      = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\sin\!\left(\frac{2\pi (2n-1) t}{T}\right)
-$$
+```
 
 This matches the result of §1.7.2 (and §1.6). **Whether in the real form or the complex form, the
 resulting series is the same**—the complex Fourier series is "an alternative representation that
@@ -278,16 +278,16 @@ the original waveform as $N$ increases) is exactly as shown in the plots of §1.
 
 When $f(x)$ is a **real-valued function**, the $c_n$ possess an important symmetry.
 
-$$
+```math
 c_{-n} = \overline{c_n}
-$$
+```
 
 (a complex-conjugate relationship). This is immediately apparent from comparing the formulas that
 built $c_n$ from the original $a_n, b_n$:
 
-$$
+```math
 c_n = \frac{a_n - j b_n}{2}, \qquad c_{-n} = \frac{a_n + j b_n}{2}
-$$
+```
 
 In other words, the spectrum of a real signal (the collection of complex Fourier coefficients) is
 **symmetrically complex-conjugate between the positive and negative frequencies**. The property
