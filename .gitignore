@@ -80,7 +80,7 @@ Thumbs.db
 *.orig
 
 # Defensive: never track presentation/office binaries in the repository
-# (customer-confidential pptx/office files must never enter version control)
+# (source decks/sheets are authored locally and stay out of version control)
 *.pptx
 *.ppt
 *.docx

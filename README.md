@@ -191,6 +191,6 @@ Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Acknowledgments
 
-The signal-processing and ray-tracing modules originate from a series of
-internal radar-simulator prototypes. They have been re-organised, tested,
-and documented for educational use.
+The signal-processing and ray-tracing modules were written from published
+literature, standards, and reference designs. They have been re-organised,
+tested, and documented for educational use.

@@ -52,8 +52,8 @@ The getting-started material and part of the reference are based on the followin
 sources.
 
 - TI TIDEP-01034 "Entry-level blind-spot detection reference design using mmWave radar" (document JAJU937, 2024)
-- Internal training material "Fourier Series and Transforms" (2020)
-- Internal training material "Automotive Radar Systems"
+- Self-authored material "Fourier Series and Transforms" (2020), written from published literature
+- Self-authored material "Automotive Radar Systems", written from published literature
 
 ---
 
