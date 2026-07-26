@@ -97,7 +97,7 @@
 ### ビルド
 
 ```bash
-git clone https://github.com/<your-account>/open-radar-sim.git
+git clone https://github.com/Toshiaki-Saka/open-radar-sim.git
 cd open-radar-sim
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
