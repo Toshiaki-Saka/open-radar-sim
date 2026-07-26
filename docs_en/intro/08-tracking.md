@@ -684,7 +684,7 @@ new track**," and "**reject as clutter**."
 > **Tuning guidance**: widening the gate improves tracking continuity but increases false
 > associations; narrowing it makes the history break more easily. The CLI defaults of the
 > BSD demo (the gate chi-squared, the process noise standard deviation, the allowed misses
-> before deletion, etc.) are tuned based on the results of real-world driving tests.
+> before deletion, etc.) are tuned empirically against this simulator's test scenarios.
 
 > **Correspondence to this repository**: the parameter table in §8.7 is the equivalent. This
 > repository is a minimal configuration that consolidates them into
