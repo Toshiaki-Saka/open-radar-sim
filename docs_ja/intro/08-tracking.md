@@ -614,8 +614,10 @@ $$
 
 ### 8.9.5 GTrack のパラメータセット
 
-Group Tracker(GTrack)の挙動を規定する **5 つのパラメータセット**は、テストシナリオと
-シーン要件に合わせて微調整する:
+![GTrack の 5 つのパラメータセット(Scenery/Gating/Alloc/State/gtrack)](assets/tracker-gtrack-params.png)
+
+> 図 8-7: Group Tracker(GTrack)の挙動を規定する **5 つのパラメータセット**。テスト
+> シナリオとシーン要件に合わせて調整する。
 
 1. **`appSceneryParams`**(シーナリ): トラッカーが動作する物理空間の寸法と、レーダーの
    向き・位置を定義。バウンディングボックス外の測定点は不使用。

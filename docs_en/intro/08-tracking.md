@@ -664,8 +664,10 @@ new track**," and "**reject as clutter**."
 
 ### 8.9.5 GTrack's Parameter Sets
 
-The **five parameter sets** that govern the behavior of the Group Tracker (GTrack) are
-fine-tuned to the test scenarios and scene requirements:
+![GTrack's five parameter sets (Scenery/Gating/Alloc/State/gtrack)](assets/tracker-gtrack-params.png)
+
+> Figure 8-7: The **five parameter sets** that govern the behavior of the Group Tracker
+> (GTrack). They are adjusted to the test scenarios and scene requirements.
 
 1. **`appSceneryParams`** (scenery): defines the dimensions of the physical space in which
    the tracker operates and the orientation/position of the radar. Measurement points
