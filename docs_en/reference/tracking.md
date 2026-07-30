@@ -125,21 +125,25 @@ Implementation: `src/tracking/kalman.cpp`
 ### 3.1 Model definition
 
 **State vector**:
+
 $$
 \mathbf{x} = \begin{bmatrix} x  \cr  y  \cr  v_x  \cr  v_y \end{bmatrix}
 $$
 
 **Measurement vector**:
+
 $$
 \mathbf{z} = \begin{bmatrix} x_\text{obs}  \cr  y_\text{obs} \end{bmatrix}
 $$
 
 **State equation**:
+
 $$
 \mathbf{x}_{k+1} = F(\Delta t)\thinspace \mathbf{x}_k + \mathbf{w}_k, \quad \mathbf{w}_k \sim \mathcal{N}(\mathbf{0}, Q(\Delta t))
 $$
 
 **Measurement equation**:
+
 $$
 \mathbf{z}_k = H\thinspace \mathbf{x}_k + \mathbf{v}_k, \quad \mathbf{v}_k \sim \mathcal{N}(\mathbf{0}, R)
 $$
