@@ -75,7 +75,7 @@ $`\sum_n g(\omega_n)\thinspace \Delta\omega`$ の形をしています。これ�
 短冊を足す リーマン和** そのもので、$`\Delta\omega \to 0`$ の極限で積分になります。
 
 $$
-\sum_{n=-\infty}^{\infty} g(\omega_n)\thinspace \Delta\omega \xrightarrow{\Delta\omega \to 0} \int_{-\infty}^{\infty} g(\omega)\thinspace d\omega
+\sum_{n=-\infty}^{\infty} g(\omega_n)\thinspace \Delta\omega \quad \longrightarrow \quad \int_{-\infty}^{\infty} g(\omega)\thinspace d\omega \qquad (\Delta\omega \to 0)
 $$
 
 ![離散和(短冊の和)が極限で連続積分になる](assets/ft-limit-riemann-sum.png)
@@ -96,7 +96,7 @@ $$
 > 非周期な単発パルスになる。積分窓 $`[-T/2,T/2]`$ も $`(-\infty,\infty)`$ に拡張される。
 
 $$
-\int_{-T/2}^{T/2} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau \xrightarrow{T \to \infty} \int_{-\infty}^{\infty} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau = F(\omega)
+\int_{-T/2}^{T/2} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau \quad \longrightarrow \quad \int_{-\infty}^{\infty} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau = F(\omega) \qquad (T \to \infty)
 $$
 
 > **まとめ**:「$`T \to \infty`$」とは、①周波数の離散点が連続化し、②和がリーマン和

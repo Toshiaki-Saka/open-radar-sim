@@ -76,7 +76,7 @@ $`\sum_n g(\omega_n)\thinspace \Delta\omega`$. This is exactly a **Riemann sum t
 $`\Delta\omega`$**, and in the limit $`\Delta\omega \to 0`$ it becomes an integral.
 
 $$
-\sum_{n=-\infty}^{\infty} g(\omega_n)\thinspace \Delta\omega \xrightarrow{\Delta\omega \to 0} \int_{-\infty}^{\infty} g(\omega)\thinspace d\omega
+\sum_{n=-\infty}^{\infty} g(\omega_n)\thinspace \Delta\omega \quad \longrightarrow \quad \int_{-\infty}^{\infty} g(\omega)\thinspace d\omega \qquad (\Delta\omega \to 0)
 $$
 
 ![The discrete sum (sum of strips) becomes a continuous integral in the limit](assets/ft-limit-riemann-sum.png)
@@ -99,7 +99,7 @@ also automatically widens to the whole real line $`(-\infty,\infty)`$.
 > $`(-\infty,\infty)`$.
 
 $$
-\int_{-T/2}^{T/2} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau \xrightarrow{T \to \infty} \int_{-\infty}^{\infty} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau = F(\omega)
+\int_{-T/2}^{T/2} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau \quad \longrightarrow \quad \int_{-\infty}^{\infty} f(\tau)\thinspace e^{-j\omega\tau}\thinspace d\tau = F(\omega) \qquad (T \to \infty)
 $$
 
 > **Summary**: "$`T \to \infty`$" is the **limiting operation that does these three things at
