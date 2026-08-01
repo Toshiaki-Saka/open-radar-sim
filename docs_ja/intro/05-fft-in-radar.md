@@ -374,7 +374,7 @@ Angle FFT ピークの角度 $`\theta_\text{fft}`$ より正確**(ドップラ�
 そこでアルゴリズムは両者を比較し、その差を **取付角オフセット** として推定・補正します:
 
 $$
-\Delta\theta_\text{mount} \thickspace =\thickspace  \theta_\text{fft} - \theta_\text{doppler} \qquad(\text{静止物に対して})
+\Delta\theta_\text{mount} = \theta_\text{fft} - \theta_\text{doppler} \qquad(\text{静止物に対して})
 $$
 
 この補正には **自車速度・ヨーレート**(車両入力信号)と **静止物の判別** が必要です。
@@ -394,7 +394,7 @@ $$
 (ドップラー)速度は方位角 $`\theta`$ に対して **正弦曲線**(速度プロファイル)を描きます:
 
 $$
-\boxed{\thickspace V_r(\theta) \thickspace =\thickspace  V_s \cdot \cos(\theta + \alpha) \thickspace } \qquad(V_s:\ \text{自車速度},\ \ \alpha:\ \text{センサー取付角})
+\boxed{V_r(\theta) = V_s \cdot \cos(\theta + \alpha)} \qquad(V_s:\ \text{自車速度},\ \ \alpha:\ \text{センサー取付角})
 $$
 
 径方向速度 ↔ 方位角の平面に検出点をプロットすると、**静止物はすべてこの 1 本の

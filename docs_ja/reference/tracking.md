@@ -169,7 +169,7 @@ F(1, 3) = dt;
 軸ごとに独立な白色加速度ノイズ $`\sigma_a`$ [m/s²] を仮定すると、
 
 $$
-Q(\Delta t) = \sigma_a^2 \begin{bmatrix} \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt] 0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr [4pt] \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt] 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}
+Q(\Delta t) = \sigma_a^2 {\def\arraystretch{1.3}\begin{bmatrix} \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr 0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}}
 $$
 
 **導出**: 連続時間加速度 $`a(\tau) \sim \mathcal{N}(0, \sigma_a^2)`$ が
@@ -438,11 +438,11 @@ CFAR 検出の距離精度 (距離分解能の半分程度) に合わせるの�
 M-of-N 確定規則のパラメータ。
 
 $$
-\text{Tentative} \to \text{Confirmed} \thickspace \Leftrightarrow\thickspace  \text{hits} \ge M
+\text{Tentative} \to \text{Confirmed} \Leftrightarrow \text{hits} \ge M
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \thickspace \Leftrightarrow\thickspace \text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+\text{Tentative} \to \text{Deleted} \Leftrightarrow \text{frames\_alive} \ge N \land \text{hits} < M
 $$
 
 | $`M`$ | $`N`$ | 意味 |

@@ -95,7 +95,7 @@ continuous-time standard deviation of the acceleration be $`\sigma_a`$ [m/s²]. 
 discrete-time process noise matrix is
 
 $$
-Q(\Delta t) = \sigma_a^2 \begin{bmatrix} \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr [6pt] 0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr [6pt] \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [6pt] 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}
+Q(\Delta t) = \sigma_a^2 {\def\arraystretch{1.5}\begin{bmatrix} \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr 0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}}
 $$
 
 > **Outline of the derivation**: When an acceleration $`a(t) \sim \mathcal{N}(0, \sigma_a^2)`$
@@ -411,7 +411,7 @@ $$
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\_alive} \ge N \land \text{hits} < M
 $$
 
 Defaults: $`M = 3`$, $`N = 5`$. Since it is rare for a noise misfire to be associated 3 or
@@ -440,7 +440,7 @@ However, **any detection within a radius $`r_\text{spawn}`$ of an existing non-d
 is skipped**.
 
 $$
-\Vert \mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\Vert _2 < r_\text{spawn} \thickspace \Rightarrow\thickspace  \text{skip creating a new track}
+\Vert \mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\Vert _2 < r_\text{spawn} \Rightarrow \text{skip creating a new track}
 $$
 
 Default: $`r_\text{spawn} = 1.5`$ m. This prevents duplicate tracks from being spawned one

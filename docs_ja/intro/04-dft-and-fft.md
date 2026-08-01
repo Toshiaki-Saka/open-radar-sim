@@ -27,7 +27,7 @@ $$
 長さ $`N`$ の複素サンプル列 $`x[n]`$(時間方向、$`n = 0,\ldots,N-1`$)に対し、
 
 $$
-\boxed{\thickspace X[k] \thickspace =\thickspace  \sum_{n=0}^{N-1} x[n]\thinspace  e^{-j 2\pi k n / N} \quad (k = 0, 1, \ldots, N-1) \thickspace }
+\boxed{X[k] = \sum_{n=0}^{N-1} x[n]\thinspace  e^{-j 2\pi k n / N} \quad (k = 0, 1, \ldots, N-1)}
 $$
 
 これが **離散フーリエ変換 (Discrete Fourier Transform, DFT)** です。$`X[k]`$ も
@@ -36,7 +36,7 @@ $$
 逆変換は
 
 $$
-x[n] \thickspace =\thickspace  \frac{1}{N}\sum_{k=0}^{N-1} X[k]\thinspace  e^{+j 2\pi k n / N}
+x[n] = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\thinspace  e^{+j 2\pi k n / N}
 $$
 
 ### 回転因子
@@ -168,7 +168,7 @@ $`W`$ は単位円上の点で、$`N = 8`$ では円周を 8 等分した $`W^0,
 分けます:
 
 $$
-X(k) = \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\thinspace  W^{2rk}}_{\text{偶数点の }N/2\text{ 点 DFT}} \thickspace +\thickspace  W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\thinspace  W^{2rk}}_{\text{奇数点の }N/2\text{ 点 DFT}}
+X(k) = \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\thinspace  W^{2rk}}_{\text{偶数点の }N/2\text{ 点 DFT}} + W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\thinspace  W^{2rk}}_{\text{奇数点の }N/2\text{ 点 DFT}}
 $$
 
 つまり **$`N`$ 点 DFT =(偶数点の $`N/2`$ 点 DFT)$`+\ W^k \times`$(奇数点の $`N/2`$ 点 DFT)**。

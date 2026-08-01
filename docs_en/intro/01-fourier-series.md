@@ -11,7 +11,7 @@ In the early 19th century, while studying solutions to the heat equation, Joseph
 discovered the following **trigonometric series**.
 
 $$
-\sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\cos\negthinspace \big((2n+1)x\big) \thickspace =\thickspace \begin{cases} \dfrac{\pi}{4} & |x| < \dfrac{\pi}{2}  \cr 0                & x = \pm\dfrac{\pi}{2}  \cr -\dfrac{\pi}{4}  & \dfrac{\pi}{2} < |x| < \pi \end{cases}
+\sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\cos\negthinspace \big((2n+1)x\big) = \begin{cases} \dfrac{\pi}{4} & |x| < \dfrac{\pi}{2}  \cr 0                & x = \pm\dfrac{\pi}{2}  \cr -\dfrac{\pi}{4}  & \dfrac{\pi}{2} < |x| < \pi \end{cases}
 $$
 
 Term by term, the left-hand side is a sum of oscillating trigonometric functions, yet when
@@ -63,20 +63,20 @@ To "solve" this means to find the explicit form of $`x(t)`$.
 We assume that the solution can be written as a power series in time $`t`$.
 
 $$
-x(t) \thickspace =\thickspace  \sum_{n=0}^{\infty} a_n t^n \thickspace =\thickspace  a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
+x(t) = \sum_{n=0}^{\infty} a_n t^n = a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
 $$
 
 Differentiating this twice gives
 
 $$
-\frac{d^2 x}{dt^2} \thickspace =\thickspace  \sum_{n=2}^{\infty} n(n-1)\thinspace a_n\thinspace t^{n-2} \thickspace =\thickspace  \sum_{n=0}^{\infty} (n+2)(n+1)\thinspace a_{n+2}\thinspace t^{n}
+\frac{d^2 x}{dt^2} = \sum_{n=2}^{\infty} n(n-1)\thinspace a_n\thinspace t^{n-2} = \sum_{n=0}^{\infty} (n+2)(n+1)\thinspace a_{n+2}\thinspace t^{n}
 $$
 
 Substituting into the equation of motion $`\ddot x = -\omega^2 x`$ and comparing the coefficients
 of $`t^n`$ on both sides yields
 
 $$
-(n+2)(n+1)\thinspace a_{n+2} \thickspace =\thickspace  -\omega^2\thinspace a_n \quad\Longrightarrow\quad a_{n+2} \thickspace =\thickspace  -\frac{\omega^2}{(n+2)(n+1)}\thinspace a_n
+(n+2)(n+1)\thinspace a_{n+2} = -\omega^2\thinspace a_n \quad\Longrightarrow\quad a_{n+2} = -\frac{\omega^2}{(n+2)(n+1)}\thinspace a_n
 $$
 
 From this **recurrence relation**, once we specify the initial conditions $`a_0 = x(0)`$ and
@@ -89,7 +89,7 @@ $$
 Lining these up, this is exactly the **Taylor expansion of $`\cos(\omega t)`$**:
 
 $$
-x(t) \thickspace =\thickspace  1 - \frac{(\omega t)^2}{2!} + \frac{(\omega t)^4}{4!} - \cdots \thickspace =\thickspace  \cos(\omega t)
+x(t) = 1 - \frac{(\omega t)^2}{2!} + \frac{(\omega t)^4}{4!} - \cdots = \cos(\omega t)
 $$
 
 > **Key point**: Assume the form of the solution to be a "superposition of some suitable family
@@ -106,7 +106,7 @@ We assume that a function $`f(x)`$ of period $`2\pi`$ can be represented by the 
 **Fourier series**.
 
 $$
-\boxed{\thickspace f(x) \thickspace =\thickspace  \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(n x) + b_n\sin(n x)\thinspace \Big] \thickspace }
+\boxed{f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(n x) + b_n\sin(n x)\thinspace \Big]}
 $$
 
 $`a_n`$ and $`b_n`$ are called the **Fourier coefficients**. How to determine them is covered in the
@@ -117,7 +117,7 @@ next section.
 If the period is $`2L`$ (with fundamental angular unit $`\omega_0 = \pi/L`$), then
 
 $$
-f(x) \thickspace =\thickspace  \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(n\omega_0 x) + b_n\sin(n\omega_0 x)\thinspace \Big]
+f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(n\omega_0 x) + b_n\sin(n\omega_0 x)\thinspace \Big]
 $$
 
 The idea of "superposing sines and cosines at $`n`$ times the frequency" remains unchanged.
@@ -130,15 +130,15 @@ To find the Fourier coefficients, we use an important property of trigonometric 
 **orthogonality**.
 
 $$
-\int_{-\pi}^{\pi} \cos(mx)\cos(nx)\thinspace dx \thickspace =\thickspace \begin{cases} \pi & m = n \neq 0  \cr 2\pi & m = n = 0  \cr 0   & m \neq n \end{cases}
+\int_{-\pi}^{\pi} \cos(mx)\cos(nx)\thinspace dx = \begin{cases} \pi & m = n \neq 0  \cr 2\pi & m = n = 0  \cr 0   & m \neq n \end{cases}
 $$
 
 $$
-\int_{-\pi}^{\pi} \sin(mx)\sin(nx)\thinspace dx \thickspace =\thickspace \begin{cases} \pi & m = n \neq 0  \cr 0   & \text{otherwise} \end{cases}
+\int_{-\pi}^{\pi} \sin(mx)\sin(nx)\thinspace dx = \begin{cases} \pi & m = n \neq 0  \cr 0   & \text{otherwise} \end{cases}
 $$
 
 $$
-\int_{-\pi}^{\pi} \cos(mx)\sin(nx)\thinspace dx \thickspace =\thickspace  0 \quad (\forall m, n)
+\int_{-\pi}^{\pi} \cos(mx)\sin(nx)\thinspace dx = 0 \quad (\forall m, n)
 $$
 
 In short, **multiplying sines and cosines of different frequencies together and integrating over
@@ -162,14 +162,14 @@ By orthogonality, every term on the right-hand side vanishes **except the $`n = 
 For $`m \geq 1`$,
 
 $$
-\int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx \thickspace =\thickspace  a_m \cdot \pi \quad\Longrightarrow\quad a_m \thickspace =\thickspace  \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx
+\int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx = a_m \cdot \pi \quad\Longrightarrow\quad a_m = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx
 $$
 
 By the same procedure (multiplying both sides by $`\sin(mx)`$ and integrating), $`b_m`$ is obtained
 as well.
 
 $$
-\boxed{\thickspace \begin{aligned} a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(nx)\thinspace dx \quad (n \geq 0) \cr b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\thinspace dx \quad (n \geq 1) \end{aligned} \thickspace }
+\boxed{\begin{aligned} a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(nx)\thinspace dx \quad (n \geq 0) \cr b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\thinspace dx \quad (n \geq 1) \end{aligned}}
 $$
 
 These are the **core formulas** of the Fourier series.
@@ -182,7 +182,7 @@ Let us actually expand the square wave introduced at the beginning. On the inter
 $`(-\pi, \pi]`$,
 
 $$
-f(x) \thickspace =\thickspace \begin{cases} +1 & 0 < x < \pi  \cr -1 & -\pi < x < 0 \end{cases}
+f(x) = \begin{cases} +1 & 0 < x < \pi  \cr -1 & -\pi < x < 0 \end{cases}
 $$
 
 Since this is an **odd function**, the coefficients $`a_n`$ of the $`\cos`$ components are all 0. The
@@ -195,13 +195,13 @@ $$
 $`\cos(n\pi)`$ equals $`-1`$ when $`n`$ is odd and $`+1`$ when $`n`$ is even. Therefore
 
 $$
-b_n \thickspace =\thickspace \begin{cases} \dfrac{4}{n\pi} & n \text{ odd}  \cr 0               & n \text{ even} \end{cases}
+b_n = \begin{cases} \dfrac{4}{n\pi} & n \text{ odd}  \cr 0               & n \text{ even} \end{cases}
 $$
 
 In the end the square wave can be written as
 
 $$
-f(x) \thickspace =\thickspace  \frac{4}{\pi}\left[ \sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \frac{\sin 7x}{7} + \cdots \right]
+f(x) = \frac{4}{\pi}\left[ \sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \frac{\sin 7x}{7} + \cdots \right]
 $$
 
 ### How the Partial Sums Approximate It
@@ -241,7 +241,7 @@ Consider a sawtooth wave that increases linearly on the interval
 $`-\tfrac{T}{2} \le t \le \tfrac{T}{2}`$.
 
 $$
-f(t) \thickspace =\thickspace  \frac{2}{T}\thinspace t \qquad \left(-\frac{T}{2} \le t \le \frac{T}{2}\right)
+f(t) = \frac{2}{T}\thinspace t \qquad \left(-\frac{T}{2} \le t \le \frac{T}{2}\right)
 $$
 
 Since this is an **odd function**, the cosine components vanish ($`a_n = 0`$) and only the sine
@@ -249,13 +249,13 @@ components remain. Computing $`b_n`$ by integration by parts (the derivation fol
 procedure as §1.5):
 
 $$
-b_n \thickspace =\thickspace  \frac{2}{T}\int_{-T/2}^{T/2} \frac{2}{T}\thinspace t\thinspace \sin\frac{2\pi n t}{T}\thinspace dt \thickspace =\thickspace  -\frac{2}{\pi n}(-1)^{n} \thickspace =\thickspace  \frac{2}{\pi n}(-1)^{n+1}
+b_n = \frac{2}{T}\int_{-T/2}^{T/2} \frac{2}{T}\thinspace t\thinspace \sin\frac{2\pi n t}{T}\thinspace dt = -\frac{2}{\pi n}(-1)^{n} = \frac{2}{\pi n}(-1)^{n+1}
 $$
 
 The Fourier series is therefore
 
 $$
-\boxed{\thickspace f(t) \thickspace =\thickspace  \sum_{n=1}^{N} \frac{2}{\pi n}(-1)^{n+1}\thinspace \sin\negthinspace \left(\frac{2\pi n t}{T}\right) \thickspace }
+\boxed{f(t) = \sum_{n=1}^{N} \frac{2}{\pi n}(-1)^{n+1}\thinspace \sin\negthinspace \left(\frac{2\pi n t}{T}\right)}
 $$
 
 If you actually plot this in Excel while varying $`N`$, then the more terms you add, the more the
@@ -273,14 +273,14 @@ The square wave obtained in §1.6 leads to the same conclusion when rewritten in
 $`t`$ and period $`T`$.
 
 $$
-f(t) \thickspace =\thickspace \begin{cases} +1 & 0 \le t \le \tfrac{T}{2}  \cr -1 & -\tfrac{T}{2} \le t \le 0 \end{cases}
+f(t) = \begin{cases} +1 & 0 \le t \le \tfrac{T}{2}  \cr -1 & -\tfrac{T}{2} \le t \le 0 \end{cases}
 $$
 
 Since it is an odd function, $`a_n = 0`$ and $`b_n = \dfrac{2}{\pi n}\big(1-(-1)^n\big)`$, so the
 even orders vanish and only the **odd orders** remain. Writing $`2n-1`$ for the odd order:
 
 $$
-\boxed{\thickspace f(t) \thickspace =\thickspace  \frac{4}{\pi}\sum_{n=1}^{N} \frac{1}{2n-1}\thinspace \sin\negthinspace \left(\frac{2\pi (2n-1) t}{T}\right) \thickspace }
+\boxed{f(t) = \frac{4}{\pi}\sum_{n=1}^{N} \frac{1}{2n-1}\thinspace \sin\negthinspace \left(\frac{2\pi (2n-1) t}{T}\right)}
 $$
 
 This is the same as the §1.6 expression

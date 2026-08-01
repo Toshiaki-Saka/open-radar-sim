@@ -10,7 +10,7 @@
 第1章で得たフーリエ級数は、
 
 $$
-f(x) \thickspace =\thickspace  \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(nx) + b_n\sin(nx)\thinspace \Big]
+f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(nx) + b_n\sin(nx)\thinspace \Big]
 $$
 
 でした。「$`\cos`$ と $`\sin`$ が別々に出てきて、係数も $`a_n`$ と $`b_n`$ の2系統ある」
@@ -60,7 +60,7 @@ $$
 と **行列の掛け算** で書けます。一方、極座標なら回転は偏角に足すだけ:
 
 $$
-(r,\ \theta) \thickspace \longrightarrow\thickspace  (r,\ \theta + \phi)
+(r,\ \theta) \longrightarrow (r,\ \theta + \phi)
 $$
 
 - **直交座標形式のメリット**: 点と座標 $`(x,y)`$ が 1 対 1 に対応する
@@ -104,7 +104,7 @@ $$
 すべての出発点はこれです。
 
 $$
-\boxed{\thickspace  e^{j\theta} \thickspace =\thickspace  \cos\theta + j\sin\theta \thickspace }
+\boxed{e^{j\theta} = \cos\theta + j\sin\theta}
 $$
 
 ここで $`j`$ は虚数単位($`j^2 = -1`$)。電気工学では電流 $`i`$ と区別するため
@@ -154,7 +154,7 @@ $$
 拡張** すれば、級数全体は次のように書き直せます。
 
 $$
-\boxed{\thickspace f(x) \thickspace =\thickspace  \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{jnx} \thickspace }
+\boxed{f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{jnx}}
 $$
 
 **$`\cos`$ と $`\sin`$ の 2 系統が、$`e^{jnx}`$ という 1 系統に統一されました**。
@@ -171,7 +171,7 @@ $$
 両辺に $`e^{-jmx}`$ を掛けて積分すれば、係数 $`c_m`$ がそのまま取り出せます。
 
 $$
-\boxed{\thickspace c_n \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\thinspace  e^{-jnx}\thinspace  dx \thickspace }
+\boxed{c_n = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\thinspace  e^{-jnx}\thinspace  dx}
 $$
 
 これが **複素フーリエ係数の公式**。第1章で 2 本あった式が 1 本にまとまりました。

@@ -173,7 +173,7 @@ constant-velocity model cannot explain." Assuming independent white
 acceleration noise $`\sigma_a`$ [m/s²] per axis,
 
 $$
-Q(\Delta t) = \sigma_a^2 \begin{bmatrix} \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr [4pt] 0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr [4pt] \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [4pt] 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}
+Q(\Delta t) = \sigma_a^2 {\def\arraystretch{1.3}\begin{bmatrix} \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2} & 0  \cr 0 & \tfrac{\Delta t^4}{4} & 0 & \tfrac{\Delta t^3}{2}  \cr \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr 0 & \tfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}}
 $$
 
 **Derivation**: when continuous-time acceleration
@@ -457,11 +457,11 @@ Setting it to `0.0` disables spawn suppression.
 Parameters of the M-of-N confirmation rule.
 
 $$
-\text{Tentative} \to \text{Confirmed} \thickspace \Leftrightarrow\thickspace  \text{hits} \ge M
+\text{Tentative} \to \text{Confirmed} \Leftrightarrow \text{hits} \ge M
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \thickspace \Leftrightarrow\thickspace \text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+\text{Tentative} \to \text{Deleted} \Leftrightarrow \text{frames\_alive} \ge N \land \text{hits} < M
 $$
 
 | $`M`$ | $`N`$ | Meaning |

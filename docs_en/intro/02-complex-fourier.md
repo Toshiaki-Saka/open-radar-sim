@@ -11,7 +11,7 @@
 The Fourier series obtained in Chapter 1 was
 
 $$
-f(x) \thickspace =\thickspace  \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(nx) + b_n\sin(nx)\thinspace \Big]
+f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\Big[\thinspace a_n\cos(nx) + b_n\sin(nx)\thinspace \Big]
 $$
 
 The fact that "$`\cos`$ and $`\sin`$ appear separately, and there are two families of coefficients,
@@ -66,7 +66,7 @@ which is written as a **matrix multiplication**. In polar coordinates, on the ot
 rotation is just adding to the argument:
 
 $$
-(r,\ \theta) \thickspace \longrightarrow\thickspace  (r,\ \theta + \phi)
+(r,\ \theta) \longrightarrow (r,\ \theta + \phi)
 $$
 
 - **Advantage of Cartesian form**: the point and its coordinates $`(x,y)`$ are in one-to-one
@@ -115,7 +115,7 @@ complex plane.**
 Everything starts here.
 
 $$
-\boxed{\thickspace  e^{j\theta} \thickspace =\thickspace  \cos\theta + j\sin\theta \thickspace }
+\boxed{e^{j\theta} = \cos\theta + j\sin\theta}
 $$
 
 Here $`j`$ is the imaginary unit ($`j^2 = -1`$). In electrical engineering, to distinguish it from
@@ -166,7 +166,7 @@ In other words, if we combine the coefficients $`a_n, b_n`$ into a single comple
 and **extend $`n`$ to the negative integers**, the whole series can be rewritten as follows.
 
 $$
-\boxed{\thickspace f(x) \thickspace =\thickspace  \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{jnx} \thickspace }
+\boxed{f(x) = \sum_{n=-\infty}^{\infty} c_n\thinspace  e^{jnx}}
 $$
 
 **The two families of $`\cos`$ and $`\sin`$ have been unified into the single family $`e^{jnx}`$.**
@@ -183,7 +183,7 @@ $$
 Multiplying both sides by $`e^{-jmx}`$ and integrating extracts the coefficient $`c_m`$ directly.
 
 $$
-\boxed{\thickspace c_n \thickspace =\thickspace  \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\thinspace  e^{-jnx}\thinspace  dx \thickspace }
+\boxed{c_n = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\thinspace  e^{-jnx}\thinspace  dx}
 $$
 
 This is the **formula for the complex Fourier coefficients**. The two formulas we had in

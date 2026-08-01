@@ -26,7 +26,7 @@ The `signal` module assembles the received IQ signal waveform from analytic equa
 For a single reflector $`(R, v, \theta, A)`$, the received IQ sample is the product of three phases.
 
 $$
-\text{IQ}[rx][c][s] \thickspace =\thickspace  A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace \underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}} \thickspace +\thickspace \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}} \thickspace +\thickspace \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}} \thinspace \big]\thinspace \Big\rbrace 
+\text{IQ}[rx][c][s] = A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace \underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}} + \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}} + \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}} \thinspace \big]\thinspace \Big\rbrace 
 $$
 
 For multiple reflectors you simply sum these, then add complex Gaussian noise at the end. The full derivation is in [06. FMCW Basics](../intro/06-fmcw-basics.md) §6.4-6.5.
@@ -38,7 +38,7 @@ The amplitude $`A`$ in the equation above is, in the code, `amp = std::sqrt(t.rc
 The maximum detection range $`R_\text{max}`$ is given by the following (in linear form):
 
 $$
-R_\text{max}^4 \thickspace =\thickspace \frac{P_t\thinspace G_t\thinspace G_r\thinspace \lambda^2\thinspace \sigma\thinspace E_i(n)} {k\thinspace T_0\thinspace B_n\thinspace F_n\thinspace (S/N)\thinspace (4\pi)^3\thinspace L_t\thinspace L_r}
+R_\text{max}^4 = \frac{P_t\thinspace G_t\thinspace G_r\thinspace \lambda^2\thinspace \sigma\thinspace E_i(n)} {k\thinspace T_0\thinspace B_n\thinspace F_n\thinspace (S/N)\thinspace (4\pi)^3\thinspace L_t\thinspace L_r}
 $$
 
 Adding and subtracting each term in dB gives the **link budget** (logarithmic form):

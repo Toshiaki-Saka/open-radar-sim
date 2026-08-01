@@ -392,7 +392,7 @@ resolution). So the algorithm compares the two and estimates and corrects their 
 **mounting-angle offset**:
 
 $$
-\Delta\theta_\text{mount} \thickspace =\thickspace  \theta_\text{fft} - \theta_\text{doppler} \qquad(\text{for a stationary object})
+\Delta\theta_\text{mount} = \theta_\text{fft} - \theta_\text{doppler} \qquad(\text{for a stationary object})
 $$
 
 This correction requires the **ego speed and yaw rate** (vehicle input signals) and **identification of
@@ -413,7 +413,7 @@ ego vehicle travels at speed $`V_s`$, the radial (Doppler) velocity of stationar
 **sinusoid** (velocity profile) versus azimuth $`\theta`$:
 
 $$
-\boxed{\thickspace V_r(\theta) \thickspace =\thickspace  V_s \cdot \cos(\theta + \alpha) \thickspace } \qquad(V_s:\ \text{ego speed},\ \ \alpha:\ \text{sensor mounting angle})
+\boxed{V_r(\theta) = V_s \cdot \cos(\theta + \alpha)} \qquad(V_s:\ \text{ego speed},\ \ \alpha:\ \text{sensor mounting angle})
 $$
 
 If you plot the detections on the radial-velocity ↔ azimuth plane, **all stationary objects fall on

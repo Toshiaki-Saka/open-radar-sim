@@ -126,7 +126,7 @@ $$
 ここで **ビート周波数** は
 
 $$
-\boxed{\thickspace f_\text{beat} \thickspace =\thickspace  \underbrace{\frac{2\thinspace \mu\thinspace  R}{c}}_{\text{距離項}\ (=\mu\tau)} \thickspace +\thickspace \underbrace{\frac{2 v}{\lambda}}_{\text{ドップラー項}} \thickspace }
+\boxed{f_\text{beat} = \underbrace{\frac{2\thinspace \mu\thinspace  R}{c}}_{\text{距離項}\ (=\mu\tau)} + \underbrace{\frac{2 v}{\lambda}}_{\text{ドップラー項}}}
 $$
 
 つまり「1 本のチャープのビート周波数は **距離項**($`\mu\tau = 2\mu R/c`$)と
@@ -145,7 +145,7 @@ $$
 次の **3 つの位相の積** になります。
 
 $$
-\boxed{\thickspace \text{IQ}[rx][c][s] \thickspace =\thickspace A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace f_\text{beat} \cdot s\thinspace  T_s \thickspace +\thickspace f_\text{Doppler} \cdot c\thinspace  T_c^\text{period} \thickspace +\thickspace \tfrac{d}{\lambda}\sin\theta \cdot rx \thinspace \big]\thinspace \Big\rbrace  \thickspace }
+\boxed{\text{IQ}[rx][c][s] = A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace f_\text{beat} \cdot s\thinspace  T_s + f_\text{Doppler} \cdot c\thinspace  T_c^\text{period} + \tfrac{d}{\lambda}\sin\theta \cdot rx \thinspace \big]\thinspace \Big\rbrace}
 $$
 
 - $`f_\text{beat} = 2\mu R / c`$ … サンプル方向の周波数(**距離 → ビート周波数**)
@@ -176,7 +176,7 @@ $$
 加法定理で展開すると:
 
 $$
-A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right) = A\left[\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\cos\phi \thickspace +\thickspace  \cos\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\sin\phi\thinspace \right]
+A\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t + \phi\right) = A\left[\thinspace \sin\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\cos\phi + \cos\negthinspace \left(2\pi S\thinspace \tfrac{2d}{c}\thinspace t\right)\sin\phi\thinspace \right]
 $$
 
 ここで **Range FFT(サンプル=高速時間方向)** を打つと、$`\sin/\cos(2\pi S\tfrac{2d}{c}t)`$
@@ -220,7 +220,7 @@ $`f_\text{Doppler}\cdot c\thinspace T_c^\text{period}`$ 項の正体であり、
 だけです。
 
 $$
-\text{IQ}[rx][c][s] \thickspace =\thickspace  \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[ f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx \big]\thinspace \Big\rbrace  \thickspace +\thickspace  n[rx][c][s]
+\text{IQ}[rx][c][s] = \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[ f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx \big]\thinspace \Big\rbrace + n[rx][c][s]
 $$
 
 最後に $`n[\cdot]`$ として **複素ガウス雑音** を加えれば、現実の受信信号波の
@@ -300,11 +300,11 @@ IqCube synth.synthesise(std::span<const TargetSpec> targets) const {
 **ビン番号から物理量へ(読み取り)**
 
 $$
-R \thickspace =\thickspace  k_\text{range}\thinspace \cdot\thinspace \Delta R, \qquad \Delta R \thickspace =\thickspace  \frac{f_s}{N_s}\cdot\frac{c}{2\mu} \thickspace =\thickspace  \frac{R_\text{max}}{N_s/2} \thickspace \approx\thickspace  0.146\ \text{m/bin}
+R = k_\text{range}\thinspace \cdot\thinspace \Delta R, \qquad \Delta R = \frac{f_s}{N_s}\cdot\frac{c}{2\mu} = \frac{R_\text{max}}{N_s/2} \approx 0.146\ \text{m/bin}
 $$
 
 $$
-v \thickspace =\thickspace  m_\text{doppler}\thinspace \cdot\thinspace \Delta v, \qquad \Delta v \thickspace =\thickspace  \frac{\lambda}{2\thinspace N_c\thinspace T_c^\text{period}} \thickspace \approx\thickspace  0.252\ \text{m/s/bin}
+v = m_\text{doppler}\thinspace \cdot\thinspace \Delta v, \qquad \Delta v = \frac{\lambda}{2\thinspace N_c\thinspace T_c^\text{period}} \approx 0.252\ \text{m/s/bin}
 $$
 
 - $`k_\text{range}`$ … Range FFT のビン番号($`0 \le k_\text{range} < N_s/2 = 256`$、正の周波数側)
@@ -421,7 +421,7 @@ $$
 **5. 測定可能なドップラー速度**
 
 $$
-\Delta f = -\frac{2\thinspace \Delta v}{c}\thinspace f_0 \thickspace \thickspace \Rightarrow\thickspace \thickspace \Delta v = -\frac{c\thinspace \Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
+\Delta f = -\frac{2\thinspace \Delta v}{c}\thinspace f_0  \Rightarrow  \Delta v = -\frac{c\thinspace \Delta f}{2 f_0} = -19.7\ [\text{m/s}] = -70.9\ [\text{km/h}]
 $$
 
 **6. ドップラーサンプル数**

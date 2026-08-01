@@ -91,7 +91,7 @@ $$
 離散時間のプロセスノイズ行列は
 
 $$
-Q(\Delta t) = \sigma_a^2 \begin{bmatrix} \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr [6pt] 0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr [6pt] \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr [6pt] 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}
+Q(\Delta t) = \sigma_a^2 {\def\arraystretch{1.5}\begin{bmatrix} \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2} & 0  \cr 0 & \dfrac{\Delta t^4}{4} & 0 & \dfrac{\Delta t^3}{2}  \cr \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 & 0  \cr 0 & \dfrac{\Delta t^3}{2} & 0 & \Delta t^2 \end{bmatrix}}
 $$
 
 > **導出の概略**: 加速度 $`a(t) \sim \mathcal{N}(0, \sigma_a^2)`$ が $`[0, \Delta t]`$ に
@@ -388,7 +388,7 @@ $$
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\_alive} \ge N \thickspace \land\thickspace  \text{hits} < M
+\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\_alive} \ge N \land \text{hits} < M
 $$
 
 既定値: $`M = 3`$, $`N = 5`$。雑音の誤発火が 5 フレーム中 3 回以上関連付けられることは
@@ -415,7 +415,7 @@ JV 割り当て後、未割り当ての検出からは新規仮トラックが�
 します。
 
 $$
-\Vert \mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\Vert _2 < r_\text{spawn} \thickspace \Rightarrow\thickspace  \text{新規トラック生成をスキップ}
+\Vert \mathbf{z} - \hat{\mathbf{x}}_{k|k-1}^{(i)}[0:2]\Vert _2 < r_\text{spawn} \Rightarrow \text{新規トラック生成をスキップ}
 $$
 
 既定値: $`r_\text{spawn} = 1.5`$ m。これにより、CFAR サイドローブが強反射源の
