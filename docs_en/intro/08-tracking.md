@@ -404,14 +404,14 @@ A tentative track (Tentative) is promoted to confirmed (Confirmed) **the moment 
 count reaches $`M`$**. If it uses up the observation window of $`N`$ frames without reaching
 $`M`$, it is deleted. This is the **M-of-N rule**. Because the implementation checks
 "$`\text{hits} \ge M`$" first, a track is confirmed as soon as $`\text{hits} \ge M`$ even if
-$`\text{frames\_alive} \ge N`$ (see the Tentative check in `tracker.cpp`).
+$`\text{frames\textunderscore alive} \ge N`$ (see the Tentative check in `tracker.cpp`).
 
 $$
 \text{Tentative} \to \text{Confirmed} \quad \text{if} \quad \text{hits} \ge M
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\_alive} \ge N \land \text{hits} < M
+\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\textunderscore alive} \ge N \land \text{hits} < M
 $$
 
 Defaults: $`M = 3`$, $`N = 5`$. Since it is rare for a noise misfire to be associated 3 or
@@ -425,10 +425,10 @@ keeps extrapolating its position based on the motion model even if the object is
 temporarily occluded or the detection drops out.
 
 $$
-\text{Coasted} \to \text{Deleted} \quad \text{if} \quad \text{misses} \ge \text{max\_misses}
+\text{Coasted} \to \text{Deleted} \quad \text{if} \quad \text{misses} \ge \text{max\textunderscore misses}
 $$
 
-Default: $`\text{max\_misses} = 5`$. That is, the track is deleted after 5 consecutive frames
+Default: $`\text{max\textunderscore misses} = 5`$. That is, the track is deleted after 5 consecutive frames
 of missing detection.
 
 If association succeeds again, the track returns to Confirmed.
@@ -660,7 +660,7 @@ new track**," and "**reject as clutter**."
 > **Correspondence to this repository**: matches the Tentative / Confirmed / Coasted /
 > Deleted of §8.5 (implemented in `Tracker::prune`). Real hardware's **FREE** uses a
 > fixed-slot pool scheme, whereas this repository creates and destroys tracks dynamically.
-> Defaults $`M=3,\ N=5,\ \text{max\_misses}=5`$ (§8.7).
+> Defaults $`M=3,\ N=5,\ \text{max\textunderscore misses}=5`$ (§8.7).
 
 ### 8.9.5 GTrack's Parameter Sets
 

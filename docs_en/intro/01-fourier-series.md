@@ -283,7 +283,7 @@ $$
 f(t) = \begin{cases} +1 & 0 \le t \le \tfrac{T}{2}  \cr -1 & -\tfrac{T}{2} \le t \le 0 \end{cases}
 $$
 
-Since it is an odd function, $`a_n = 0`$ and $`b_n = \dfrac{2}{\pi n}\big(1-(-1)^n\big)`$, so the
+Since it is an odd function, $`a_n = 0`$ and $`b_n = \tfrac{2}{\pi n}\big(1-(-1)^n\big)`$, so the
 even orders vanish and only the **odd orders** remain. Writing $`2n-1`$ for the odd order:
 
 $$

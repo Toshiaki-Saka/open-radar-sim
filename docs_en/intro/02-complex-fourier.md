@@ -206,7 +206,7 @@ form ($`a_n, b_n`$) in §1.7 of Chapter 1. **The result returns to the same sine
 §1.7**, confirming that the complex representation is consistent with the real form (period $`T`$,
 fundamental angular frequency $`\omega_0 = 2\pi/T`$).
 
-**Sawtooth wave** $`f(t) = \dfrac{2}{T}t`$ ($`-\tfrac{T}{2}\le t\le \tfrac{T}{2}`$).
+**Sawtooth wave** $`f(t) = \tfrac{2}{T}t`$ ($`-\tfrac{T}{2}\le t\le \tfrac{T}{2}`$).
 Computing $`c_n`$ by integration by parts (the second term vanishes since $`\sin\pi n = 0`$):
 
 $$

@@ -70,7 +70,7 @@ $$
 
 **② $`\sum`$(離散和)が $`\int`$(連続積分)に化ける — 正体はリーマン和**
 
-$`\dfrac{1}{T} = \dfrac{\Delta\omega}{2\pi}`$ と書けるので、級数の和は
+$`\tfrac{1}{T} = \tfrac{\Delta\omega}{2\pi}`$ と書けるので、級数の和は
 $`\sum_n g(\omega_n)\thinspace \Delta\omega`$ の形をしています。これは **幅 $`\Delta\omega`$ の
 短冊を足す リーマン和** そのもので、$`\Delta\omega \to 0`$ の極限で積分になります。
 

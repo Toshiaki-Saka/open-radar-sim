@@ -71,7 +71,7 @@ the discrete points pack together into a continuous variable $`\omega`$.
 
 **② The $`\sum`$ (discrete sum) transforms into a $`\int`$ (continuous integral) — it is really a Riemann sum**
 
-Since we can write $`\dfrac{1}{T} = \dfrac{\Delta\omega}{2\pi}`$, the series sum has the form
+Since we can write $`\tfrac{1}{T} = \tfrac{\Delta\omega}{2\pi}`$, the series sum has the form
 $`\sum_n g(\omega_n)\thinspace \Delta\omega`$. This is exactly a **Riemann sum that adds up strips of width
 $`\Delta\omega`$**, and in the limit $`\Delta\omega \to 0`$ it becomes an integral.
 

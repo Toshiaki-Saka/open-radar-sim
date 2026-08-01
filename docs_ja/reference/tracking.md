@@ -442,7 +442,7 @@ $$
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \Leftrightarrow \text{frames\_alive} \ge N \land \text{hits} < M
+\text{Tentative} \to \text{Deleted} \Leftrightarrow \text{frames\textunderscore alive} \ge N \land \text{hits} < M
 $$
 
 | $`M`$ | $`N`$ | 意味 |

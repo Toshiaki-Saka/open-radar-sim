@@ -268,7 +268,7 @@ $$
 f(t) = \begin{cases} +1 & 0 \le t \le \tfrac{T}{2}  \cr -1 & -\tfrac{T}{2} \le t \le 0 \end{cases}
 $$
 
-奇関数なので $`a_n = 0`$、$`b_n = \dfrac{2}{\pi n}\big(1-(-1)^n\big)`$ となり、偶数次は
+奇関数なので $`a_n = 0`$、$`b_n = \tfrac{2}{\pi n}\big(1-(-1)^n\big)`$ となり、偶数次は
 消えて **奇数次だけ** が残ります。$`2n-1`$ を奇数次として:
 
 $$

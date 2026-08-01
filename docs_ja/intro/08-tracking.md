@@ -380,7 +380,7 @@ $`+\infty`$ はコスト行列の「禁止辺」として扱われ、割当ソ�
 仮トラック (Tentative) は **ヒット数が $`M`$ に達した時点で** 確定 (Confirmed) へ
 昇格します。$`M`$ に届かないまま観測ウィンドウ $`N`$ フレームを使い切ると削除されます。
 これが **M-of-N 規則** です。実装は「$`\text{hits} \ge M`$」を先に判定するため、
-$`\text{frames\_alive} \ge N`$ になっていても $`\text{hits} \ge M`$ なら確定します
+$`\text{frames\textunderscore alive} \ge N`$ になっていても $`\text{hits} \ge M`$ なら確定します
 (`tracker.cpp` の Tentative 判定)。
 
 $$
@@ -388,7 +388,7 @@ $$
 $$
 
 $$
-\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\_alive} \ge N \land \text{hits} < M
+\text{Tentative} \to \text{Deleted} \quad \text{if} \quad \text{frames\textunderscore alive} \ge N \land \text{hits} < M
 $$
 
 既定値: $`M = 3`$, $`N = 5`$。雑音の誤発火が 5 フレーム中 3 回以上関連付けられることは
@@ -401,10 +401,10 @@ Coasted 状態でも予測は毎フレーム継続されるため、物体が一
 検出が欠落しても、運動モデルに基づいて位置を外挿し続けます。
 
 $$
-\text{Coasted} \to \text{Deleted} \quad \text{if} \quad \text{misses} \ge \text{max\_misses}
+\text{Coasted} \to \text{Deleted} \quad \text{if} \quad \text{misses} \ge \text{max\textunderscore misses}
 $$
 
-既定値: $`\text{max\_misses} = 5`$。つまり連続 5 フレームの検出欠落で削除。
+既定値: $`\text{max\textunderscore misses} = 5`$。つまり連続 5 フレームの検出欠落で削除。
 
 再び関連付けが成立すれば Confirmed に戻ります。
 
@@ -610,7 +610,7 @@ $$
 
 > **本リポジトリとの対応**: §8.5 の Tentative / Confirmed / Coasted / Deleted と一致
 > (実装は `Tracker::prune`)。実機の **FREE** は固定スロットプール方式ですが、本
-> リポジトリはトラックを動的に生成/破棄します。既定 $`M=3,\ N=5,\ \text{max\_misses}=5`$(§8.7)。
+> リポジトリはトラックを動的に生成/破棄します。既定 $`M=3,\ N=5,\ \text{max\textunderscore misses}=5`$(§8.7)。
 
 ### 8.9.5 GTrack のパラメータセット
 
