@@ -145,7 +145,11 @@ $`f(x)`$ のフーリエ級数の両辺に $`\cos(mx)`$ を掛けて、$`-\pi`$ 
 積分します。
 
 $$
-\int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx = \frac{a_0}{2}\int_{-\pi}^{\pi}\cos(mx)\thinspace dx + \sum_{n=1}^{\infty}\left[ a_n \int_{-\pi}^{\pi}\cos(nx)\cos(mx)\thinspace dx + b_n \int_{-\pi}^{\pi}\sin(nx)\cos(mx)\thinspace dx \right]
+\begin{aligned}
+\int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx
+&= \frac{a_0}{2}\int_{-\pi}^{\pi}\cos(mx)\thinspace dx \cr
+&\quad + \sum_{n=1}^{\infty}\left[ a_n \int_{-\pi}^{\pi}\cos(nx)\cos(mx)\thinspace dx + b_n \int_{-\pi}^{\pi}\sin(nx)\cos(mx)\thinspace dx \right]
+\end{aligned}
 $$
 
 直交性により、右辺の項は **$`n = m`$ の項を除いてすべてゼロ** になります。
@@ -176,7 +180,10 @@ $$
 これは **奇関数** なので、$`\cos`$ 成分の係数 $`a_n`$ はすべて 0 になります。$`b_n`$ は
 
 $$
-b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\thinspace dx = \frac{2}{\pi}\int_{0}^{\pi}\sin(nx)\thinspace dx = \frac{2}{\pi}\left[-\frac{\cos(nx)}{n}\right]_0^\pi = \frac{2}{n\pi}\big(1 - \cos(n\pi)\big)
+\begin{aligned}
+b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\thinspace dx = \frac{2}{\pi}\int_{0}^{\pi}\sin(nx)\thinspace dx \cr
+&= \frac{2}{\pi}\left[-\frac{\cos(nx)}{n}\right]_0^\pi = \frac{2}{n\pi}\big(1 - \cos(n\pi)\big)
+\end{aligned}
 $$
 
 $`\cos(n\pi)`$ は $`n`$ が奇数なら $`-1`$、偶数なら $`+1`$。したがって

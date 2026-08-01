@@ -168,7 +168,10 @@ $`W`$ は単位円上の点で、$`N = 8`$ では円周を 8 等分した $`W^0,
 分けます:
 
 $$
-X(k) = \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\thinspace  W^{2rk}}_{\text{偶数点の }N/2\text{ 点 DFT}} + W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\thinspace  W^{2rk}}_{\text{奇数点の }N/2\text{ 点 DFT}}
+\begin{aligned}
+X(k) &= \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\thinspace  W^{2rk}}_{\text{偶数点の }N/2\text{ 点 DFT}} \cr
+&\quad + W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\thinspace  W^{2rk}}_{\text{奇数点の }N/2\text{ 点 DFT}}
+\end{aligned}
 $$
 
 つまり **$`N`$ 点 DFT =(偶数点の $`N/2`$ 点 DFT)$`+\ W^k \times`$(奇数点の $`N/2`$ 点 DFT)**。

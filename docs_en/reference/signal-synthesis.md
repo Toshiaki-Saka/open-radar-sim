@@ -26,7 +26,11 @@ The `signal` module assembles the received IQ signal waveform from analytic equa
 For a single reflector $`(R, v, \theta, A)`$, the received IQ sample is the product of three phases.
 
 $$
-\text{IQ}[rx][c][s] = A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace \underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}} + \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}} + \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}} \thinspace \big]\thinspace \Big\rbrace 
+\begin{aligned}
+\text{IQ}[rx][c][s] = A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace
+&\underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}} + \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}} \cr
+&+ \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}} \thinspace \big]\thinspace \Big\rbrace
+\end{aligned} 
 $$
 
 For multiple reflectors you simply sum these, then add complex Gaussian noise at the end. The full derivation is in [06. FMCW Basics](../intro/06-fmcw-basics.md) §6.4-6.5.
@@ -44,7 +48,11 @@ $$
 Adding and subtracting each term in dB gives the **link budget** (logarithmic form):
 
 $$
-40\log R_\text{max} = P_t + G_t + G_r + 20\log\lambda + \sigma + E_i(n) + 204 - 10\log(B_n) - F_n - (S/N) - L_t - L_r - 33
+\begin{aligned}
+40\log R_\text{max}
+&= P_t + G_t + G_r + 20\log\lambda + \sigma + E_i(n) + 204 \cr
+&\quad - 10\log(B_n) - F_n - (S/N) - L_t - L_r - 33
+\end{aligned}
 $$
 
 | Symbol | Meaning |

@@ -30,7 +30,11 @@
 1 つの反射体 $`(R, v, \theta, A)`$ に対する受信 IQ サンプルは、3 つの位相の積です。
 
 $$
-\text{IQ}[rx][c][s] = A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace \underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}} + \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}} + \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}} \thinspace \big]\thinspace \Big\rbrace 
+\begin{aligned}
+\text{IQ}[rx][c][s] = A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace
+&\underbrace{\tfrac{2\mu R}{c} \cdot s\thinspace T_s}_{\text{Range}} + \underbrace{\tfrac{2 v}{\lambda} \cdot c\thinspace  T_c}_{\text{Doppler}} \cr
+&+ \underbrace{\tfrac{d}{\lambda}\sin\theta \cdot rx}_{\text{Angle}} \thinspace \big]\thinspace \Big\rbrace
+\end{aligned} 
 $$
 
 複数反射体の場合はこれを足し合わせ、最後に複素ガウス雑音を加えるだけです。
@@ -52,7 +56,11 @@ $$
 各項を dB で足し引きすると **リンクバジェット**(対数表記)になります:
 
 $$
-40\log R_\text{max} = P_t + G_t + G_r + 20\log\lambda + \sigma + E_i(n) + 204 - 10\log(B_n) - F_n - (S/N) - L_t - L_r - 33
+\begin{aligned}
+40\log R_\text{max}
+&= P_t + G_t + G_r + 20\log\lambda + \sigma + E_i(n) + 204 \cr
+&\quad - 10\log(B_n) - F_n - (S/N) - L_t - L_r - 33
+\end{aligned}
 $$
 
 | 記号 | 意味 |

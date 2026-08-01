@@ -176,7 +176,10 @@ Next we split $`X(k) = \sum_{n} x(n)\thinspace W^{nk}`$ into the **even indices 
 indices $`n = 2r+1`$**:
 
 $$
-X(k) = \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the even points}} + W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the odd points}}
+\begin{aligned}
+X(k) &= \underbrace{\sum_{r=0}^{N/2-1} x_{2r}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the even points}} \cr
+&\quad + W^{k} \underbrace{\sum_{r=0}^{N/2-1} x_{2r+1}\thinspace  W^{2rk}}_{N/2\text{-point DFT of the odd points}}
+\end{aligned}
 $$
 
 In other words, **$`N`$-point DFT = ($`N/2`$-point DFT of the even points) $`+\ W^k \times`$ ($`N/2`$-point

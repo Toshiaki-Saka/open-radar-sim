@@ -225,7 +225,10 @@ This matches the result of §1.7.1.
 **Square wave** $`f(t) = +1\thinspace (0\le t\le \tfrac{T}{2}),\ -1\thinspace (-\tfrac{T}{2}\le t\le 0)`$.
 
 $$
-c_n = \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right) = -\frac{1}{j\pi n}\big(\cos\pi n - 1\big) = \begin{cases} \dfrac{2}{j\pi n} & n\ \text{odd}  \cr 0 & n\ \text{even} \end{cases}
+\begin{aligned}
+c_n &= \frac{1}{T}\left(\int_{-T/2}^{0}(-1)e^{-j n\omega_0 t}dt + \int_{0}^{T/2}e^{-j n\omega_0 t}dt\right) \cr
+&= -\frac{1}{j\pi n}\big(\cos\pi n - 1\big) = \begin{cases} \dfrac{2}{j\pi n} & n\ \text{odd}  \cr 0 & n\ \text{even} \end{cases}
+\end{aligned}
 $$
 
 Combining $`\pm n`$ in the same way gives a sine series in which only the odd orders remain:

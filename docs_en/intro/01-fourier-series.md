@@ -155,7 +155,11 @@ Multiply both sides of the Fourier series for $`f(x)`$ by $`\cos(mx)`$ and integ
 $`\pi`$.
 
 $$
-\int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx = \frac{a_0}{2}\int_{-\pi}^{\pi}\cos(mx)\thinspace dx + \sum_{n=1}^{\infty}\left[ a_n \int_{-\pi}^{\pi}\cos(nx)\cos(mx)\thinspace dx + b_n \int_{-\pi}^{\pi}\sin(nx)\cos(mx)\thinspace dx \right]
+\begin{aligned}
+\int_{-\pi}^{\pi} f(x)\cos(mx)\thinspace dx
+&= \frac{a_0}{2}\int_{-\pi}^{\pi}\cos(mx)\thinspace dx \cr
+&\quad + \sum_{n=1}^{\infty}\left[ a_n \int_{-\pi}^{\pi}\cos(nx)\cos(mx)\thinspace dx + b_n \int_{-\pi}^{\pi}\sin(nx)\cos(mx)\thinspace dx \right]
+\end{aligned}
 $$
 
 By orthogonality, every term on the right-hand side vanishes **except the $`n = m`$ term**.
@@ -189,7 +193,10 @@ Since this is an **odd function**, the coefficients $`a_n`$ of the $`\cos`$ comp
 $`b_n`$ are
 
 $$
-b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\thinspace dx = \frac{2}{\pi}\int_{0}^{\pi}\sin(nx)\thinspace dx = \frac{2}{\pi}\left[-\frac{\cos(nx)}{n}\right]_0^\pi = \frac{2}{n\pi}\big(1 - \cos(n\pi)\big)
+\begin{aligned}
+b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\thinspace dx = \frac{2}{\pi}\int_{0}^{\pi}\sin(nx)\thinspace dx \cr
+&= \frac{2}{\pi}\left[-\frac{\cos(nx)}{n}\right]_0^\pi = \frac{2}{n\pi}\big(1 - \cos(n\pi)\big)
+\end{aligned}
 $$
 
 $`\cos(n\pi)`$ equals $`-1`$ when $`n`$ is odd and $`+1`$ when $`n`$ is even. Therefore

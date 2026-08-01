@@ -145,7 +145,11 @@ $$
 次の **3 つの位相の積** になります。
 
 $$
-\boxed{\text{IQ}[rx][c][s] = A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace f_\text{beat} \cdot s\thinspace  T_s + f_\text{Doppler} \cdot c\thinspace  T_c^\text{period} + \tfrac{d}{\lambda}\sin\theta \cdot rx \thinspace \big]\thinspace \Big\rbrace}
+\boxed{\begin{aligned}
+\text{IQ}[rx][c][s] = A \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[\thinspace
+&f_\text{beat} \cdot s\thinspace  T_s + f_\text{Doppler} \cdot c\thinspace  T_c^\text{period} \cr
+&+ \tfrac{d}{\lambda}\sin\theta \cdot rx \thinspace \big]\thinspace \Big\rbrace
+\end{aligned}}
 $$
 
 - $`f_\text{beat} = 2\mu R / c`$ … サンプル方向の周波数(**距離 → ビート周波数**)
@@ -220,7 +224,11 @@ $`f_\text{Doppler}\cdot c\thinspace T_c^\text{period}`$ 項の正体であり、
 だけです。
 
 $$
-\text{IQ}[rx][c][s] = \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[ f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c + \tfrac{d}{\lambda}\sin\theta_i \cdot rx \big]\thinspace \Big\rbrace + n[rx][c][s]
+\begin{aligned}
+\text{IQ}[rx][c][s] = \sum_{i=1}^{N_\text{tgt}} A_i \cdot \exp\negthinspace \Big\lbrace \thinspace j\thinspace  2\pi\thinspace \big[
+&f_\text{beat}^{(i)} s T_s + f_\text{Doppler}^{(i)} c T_c \cr
+&+ \tfrac{d}{\lambda}\sin\theta_i \cdot rx \big]\thinspace \Big\rbrace + n[rx][c][s]
+\end{aligned}
 $$
 
 最後に $`n[\cdot]`$ として **複素ガウス雑音** を加えれば、現実の受信信号波の
