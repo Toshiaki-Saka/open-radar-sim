@@ -194,3 +194,7 @@ Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 The signal-processing and ray-tracing modules were written from published
 literature, standards, and reference designs. They have been re-organised,
 tested, and documented for educational use.
+
+## Development note
+
+Development of this repository was assisted by [Claude Code](https://claude.com/claude-code). Design, implementation, and verification decisions are the author's own.
