@@ -43,4 +43,4 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          grep -E "error( [A-Z]+[0-9]+)?:|undefined reference|Failure|\*\*\*Failed" ci.log | head -10 | sed 's/^/::error::/' || true
+          grep -E "error( [A-Z]+[0-9]+)?:|undefined reference|recompile with -fPIC|Failure|\*\*\*Failed" ci.log | head -10 | sed 's/^/::error::/' || true
