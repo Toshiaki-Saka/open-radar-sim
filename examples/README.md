@@ -20,6 +20,13 @@ auto scene = radarcore::scene::parse_scene_json("scenes/two_targets.json");
 auto targets = scene.snapshot(/*t=*/0.0);
 ```
 
+## HTML viewer (`radar_viewer.html`)
+
+Open it in a browser to explore the results of Demos A–F interactively; nothing
+to install and no network access. Sample results are embedded. To view your own,
+choose `build/demo_outputs` with the folder button (「結果フォルダを開く」). The
+interface is in Japanese.
+
 ## Running the demos
 
 On **Windows**, `build_and_run.ps1` in the repository root (`open-radar-sim/`)
@@ -27,7 +34,7 @@ runs all of the demos at once.
 
 ```powershell
 # Run from the open-radar-sim/ directory
-.\build_and_run.ps1                     # run all demos A–E
+.\build_and_run.ps1                     # run all demos A–F
 .\build_and_run.ps1 -SkipBuild -Demo 5  # re-run Demo E only
 ```
 
@@ -42,6 +49,7 @@ cmake --build build -j
 ./build/bin/radar_angle_cli --json
 ./build/bin/radar_raytrace_cli --fov 90 --rays 121 --json
 ./build/bin/radar_pipeline_cli --frames 20 --out build/demo_outputs
+./build/bin/radar_imaging_cli --out build/demo_outputs/imaging
 ```
 
 Running any binary with `--help`, or with no arguments, prints its help text.
