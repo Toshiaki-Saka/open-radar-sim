@@ -15,7 +15,7 @@ of harassment can be sent to the maintainers.
 ### Prerequisites
 
 - CMake >= 3.20
-- A C++20 compiler (GCC 11+, Clang 14+, MSVC 19.30+)
+- A C++20 compiler (GCC 13+, Clang 17+, MSVC 19.30+)
 - Internet connection on first build (CMake fetches Eigen and GoogleTest
   via `FetchContent`)
 

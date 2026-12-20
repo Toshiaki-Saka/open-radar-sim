@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:         [ubuntu-22.04, windows-2022, macos-14]
+        os:         [ubuntu-24.04, windows-2022, macos-15]
         build_type: [Debug, Release]
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +27,20 @@ jobs:
           -DRADARCORE_BUILD_C_API=ON
 
       - name: Build
-        run: cmake --build build --config ${{ matrix.build_type }} -j
+        shell: bash
+        run: |
+          set -o pipefail
+          cmake --build build --config ${{ matrix.build_type }} -j 4 2>&1 | tee ci.log
 
       - name: Test
-        run: ctest --test-dir build --output-on-failure -C ${{ matrix.build_type }}
+        shell: bash
+        run: |
+          set -o pipefail
+          ctest --test-dir build --output-on-failure -C ${{ matrix.build_type }} 2>&1 | tee ci.log
+
+      # Surface the first errors as annotations, readable without opening the log
+      - name: Report errors
+        if: failure()
+        shell: bash
+        run: |
+          grep -E "error( [A-Z]+[0-9]+)?:|undefined reference|Failure|\*\*\*Failed" ci.log | head -10 | sed 's/^/::error::/' || true

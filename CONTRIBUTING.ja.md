@@ -13,7 +13,7 @@
 ### 必要環境
 
 - CMake >= 3.20
-- C++20 対応コンパイラ(GCC 11以降 / Clang 14以降 / MSVC 19.30以降)
+- C++20 対応コンパイラ(GCC 13以降 / Clang 17以降 / MSVC 19.30以降)
 - 初回ビルド時のインターネット接続(Eigen と GoogleTest を `FetchContent` で取得)
 
 ### ビルドとテスト
