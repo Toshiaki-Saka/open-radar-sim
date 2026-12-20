@@ -94,22 +94,23 @@ double score_variance(const std::vector<double>& proj1,
 /// Points lying right on an edge contribute a large reward.
 double score_closeness(const std::vector<double>& proj1,
                        const std::vector<double>& proj2,
-                       const Projection& r1, const Projection& r2) {
-    constexpr double kEps = 1e-2;  // 1 cm floor, avoids division blow-up
+                       const Projection& r1, const Projection& r2,
+                       double floor_m) {
+    const double eps = std::max(floor_m, 1e-6);  // avoids division blow-up
     double score = 0.0;
     const std::size_t n = proj1.size();
     for (std::size_t i = 0; i < n; ++i) {
         const double d1 = std::min(proj1[i] - r1.min, r1.max - proj1[i]);
         const double d2 = std::min(proj2[i] - r2.min, r2.max - proj2[i]);
         const double d  = std::min(d1, d2);
-        score += 1.0 / std::max(d, kEps);
+        score += 1.0 / std::max(d, eps);
     }
     return score;
 }
 
 /// Evaluate the fit score for one candidate orientation `theta`.
 double score_at_angle(const std::vector<Point2D>& pts, double theta,
-                      FitCriterion criterion,
+                      const LShapeConfig& cfg,
                       Projection* out_r1 = nullptr,
                       Projection* out_r2 = nullptr) {
     const double c = std::cos(theta);
@@ -127,9 +128,9 @@ double score_at_angle(const std::vector<Point2D>& pts, double theta,
     if (out_r1) *out_r1 = r1;
     if (out_r2) *out_r2 = r2;
 
-    switch (criterion) {
+    switch (cfg.criterion) {
         case FitCriterion::Closeness:
-            return score_closeness(proj1, proj2, r1, r2);
+            return score_closeness(proj1, proj2, r1, r2, cfg.closeness_floor_m);
         case FitCriterion::Variance:
         default:
             return score_variance(proj1, proj2, r1, r2);
@@ -151,7 +152,7 @@ fit_l_shape(const std::vector<Point2D>& points, const LShapeConfig& cfg) {
     const double step = (cfg.angle_step_deg > 0.0) ? cfg.angle_step_deg : 1.0;
     for (double deg = cfg.angle_min_deg; deg < cfg.angle_max_deg; deg += step) {
         const double theta = deg * kDegToRad;
-        const double sc = score_at_angle(points, theta, cfg.criterion);
+        const double sc = score_at_angle(points, theta, cfg);
         if (sc > best_score) {
             best_score = sc;
             best_theta = theta;
@@ -164,7 +165,7 @@ fit_l_shape(const std::vector<Point2D>& points, const LShapeConfig& cfg) {
         const double hi = best_theta + step * kDegToRad;
         const double fine = cfg.refine_step_deg * kDegToRad;
         for (double theta = lo; theta <= hi; theta += fine) {
-            const double sc = score_at_angle(points, theta, cfg.criterion);
+            const double sc = score_at_angle(points, theta, cfg);
             if (sc > best_score) {
                 best_score = sc;
                 best_theta = theta;
@@ -174,7 +175,7 @@ fit_l_shape(const std::vector<Point2D>& points, const LShapeConfig& cfg) {
 
     // ---- 3. Recover the box geometry at the winning orientation. --------
     Projection r1, r2;
-    (void)score_at_angle(points, best_theta, cfg.criterion, &r1, &r2);
+    (void)score_at_angle(points, best_theta, cfg, &r1, &r2);
 
     const double c = std::cos(best_theta);
     const double s = std::sin(best_theta);

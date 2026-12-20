@@ -33,6 +33,7 @@
 | [`reference/detection-pipeline.md`](reference/detection-pipeline.md) | `processing` モジュール — Range-Doppler FFT・CFAR・角度推定 |
 | [`reference/object-shape.md`](reference/object-shape.md) | `shape` モジュール — クラスタリング・L字フィット・形状追跡 |
 | [`reference/tracking.md`](reference/tracking.md) | `tracking` モジュール — KalmanCV・Jonker-Volgenant 割り当て・Tracker 全属性 |
+| [`reference/imaging-radar.md`](reference/imaging-radar.md) | 4D イメージングレーダー — MIMO 仮想アレイ・仰角・3D ボックスと追跡 |
 | [`reference/raytracing.md`](reference/raytracing.md) | `scene` モジュール — 別解析手法としての2次元レイトレーシング |
 | [`reference/tools-visualization.md`](reference/tools-visualization.md) | Python 可視化ツール (`tools/viz/render.py`) |
 | [`reference/glossary.md`](reference/glossary.md) | 用語集 |

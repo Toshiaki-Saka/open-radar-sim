@@ -8,6 +8,7 @@ add_library(radarcore_shape STATIC
     euclidean_cluster.cpp
     l_shape_fit.cpp
     object_extractor.cpp
+    object_extractor_3d.cpp
     shape_tracker.cpp
 )
 add_library(radarcore::shape ALIAS radarcore_shape)

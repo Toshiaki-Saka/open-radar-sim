@@ -22,6 +22,7 @@ add_executable(radarcore_tests
     test_dynamic_scene.cpp
     test_scene_to_targets.cpp
     test_shape.cpp
+    test_imaging_3d.cpp
 )
 
 target_link_libraries(radarcore_tests PRIVATE

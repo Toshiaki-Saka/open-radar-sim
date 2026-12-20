@@ -34,6 +34,7 @@ module. Refer to these when reading or extending the implementation.
 | [`reference/detection-pipeline.md`](reference/detection-pipeline.md) | `processing` module — Range-Doppler FFT, CFAR, angle estimation |
 | [`reference/object-shape.md`](reference/object-shape.md) | `shape` module — clustering, L-shape fitting, shape tracking |
 | [`reference/tracking.md`](reference/tracking.md) | `tracking` module — KalmanCV, Jonker-Volgenant assignment, all Tracker attributes |
+| [`reference/imaging-radar.md`](reference/imaging-radar.md) | 4D imaging radar — MIMO virtual array, elevation, 3D boxes and tracking |
 | [`reference/raytracing.md`](reference/raytracing.md) | `scene` module — 2D ray tracing as an alternative analysis method |
 | [`reference/tools-visualization.md`](reference/tools-visualization.md) | Python visualization tool (`tools/viz/render.py`) |
 | [`reference/glossary.md`](reference/glossary.md) | Glossary |

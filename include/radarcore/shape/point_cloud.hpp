@@ -136,6 +136,13 @@ struct OrientedBox {
     /// orientations for the same cluster.
     double fit_score{};
 
+    /// Vertical extent. Both stay 0 in the 2D pipeline.
+    double cz{};           ///< centre height [m]
+    double height{};       ///< extent along z [m]
+
+    /// Height of the underside, i.e. the clearance below the object.
+    [[nodiscard]] double z_min() const noexcept { return cz - 0.5 * height; }
+
     /// Compute the four corner coordinates in the radar frame.
     ///
     /// Index order matches BoxCorner: [FrontLeft, FrontRight,

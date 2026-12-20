@@ -71,8 +71,9 @@
   (壁による遮蔽が end-to-end で観察可能)
 - C ABI共有ライブラリ + CLIツール
   (`radar_signal_cli` / `radar_2dfft_cli` / `radar_angle_cli` /
-   `radar_raytrace_cli` / `radar_pipeline_cli`)
-- GoogleTest によるユニットテスト(126件)
+   `radar_raytrace_cli` / `radar_pipeline_cli` / `radar_imaging_cli`)
+- **4D イメージングレーダー**(MIMO 仮想アレイ、方位角・仰角の同時推定、3D ボックス追跡)
+- GoogleTest によるユニットテスト(169件)
 - Linux / Windows / macOS 対応の CMake ビルド
 
 ## ロードマップ
@@ -106,14 +107,18 @@ ctest --test-dir build --output-on-failure
 
 ### サンプル実行
 
-本リポジトリには 5 つのデモ **A–E** があります(下の実行結果プレビュー参照)。中核は
+本リポジトリには 6 つのデモ **A–F** があります(下の実行結果プレビュー参照)。中核は
 Demo E の **本流フルパイプライン** `radar_pipeline_cli`(信号波合成 → FFT → CFAR →
 点群 → クラスタリング → L字フィット → 形状追跡)で、フレームごとの CSV を書き出します。
-5 デモをまとめてビルド・実行するには `build_and_run.ps1` を使います。
+6 デモをまとめてビルド・実行するには `build_and_run.ps1` を使います。
 
 ```bash
 # 本流パイプライン(Demo E): 信号合成 → 形状追跡(CSV をフレームごとに出力)
 ./build/bin/radar_pipeline_cli --frames 20 --out build/demo_outputs
+
+# 4D イメージングレーダー(Demo F): 方位角 + 仰角 → 3D 点群 → 3D 追跡
+./build/bin/radar_imaging_cli --out build/demo_outputs/imaging
+python tools/viz/render_3d.py --in build/demo_outputs/imaging --movie
 
 # 2次元レイトレーシング(Demo D)
 ./build/bin/radar_raytrace_cli --fov 90 --rays 121 --bounce 1 --json > scan.json
@@ -141,6 +146,10 @@ python tools/viz/render.py --in build/demo_outputs --movie
 |--------------------------------------------------------------------------------------------|
 | ![tracking](docs_ja/images/demoE_tracking.gif) |
 
+| デモ F: 4D イメージングレーダー(停止車両=赤と、その頭上の標識=緑を仰角で区別) |
+|--------------------------------------------------------------------------------------------|
+| ![imaging](docs_ja/images/demoF_imaging.gif) |
+
 ## ディレクトリ構成
 
 ```
@@ -159,7 +168,8 @@ open-radar-sim/
 │   ├── cli_2dfft/              Demo B: 2次元FFT(Range-Doppler)
 │   ├── cli_angle/              Demo C: 角度推定(ULA 位相差法)
 │   ├── cli_raytrace/           Demo D: 2次元レイトレーシング
-│   └── cli_pipeline/           Demo E: ★本流フルパイプライン
+│   ├── cli_pipeline/           Demo E: ★本流フルパイプライン
+│   └── cli_imaging/            Demo F: 4D イメージングレーダー
 ├── bindings/c/                 安定した C ABI
 ├── bindings/python/            pybind11 バインディング (予約)
 ├── tests/                      GoogleTest
@@ -184,10 +194,11 @@ open-radar-sim/
 - [`07-pipeline-overview.md`](docs_ja/intro/07-pipeline-overview.md) パイプライン全体図
 
 **リファレンス編**(`docs_ja/reference/`) — 実装の詳細:
-- [`architecture.md`](docs_ja/reference/architecture.md) ライブラリ構成と設計判断、**将来設計(3次元化)**
+- [`architecture.md`](docs_ja/reference/architecture.md) ライブラリ構成と設計判断、**3次元化の設計と実装状況**
 - [`signal-synthesis.md`](docs_ja/reference/signal-synthesis.md) `signal` モジュール
 - [`detection-pipeline.md`](docs_ja/reference/detection-pipeline.md) `processing` モジュール
 - [`object-shape.md`](docs_ja/reference/object-shape.md) `shape` モジュール
+- [`imaging-radar.md`](docs_ja/reference/imaging-radar.md) 4D イメージングレーダー(仰角、MIMO、3D 追跡)
 - [`raytracing.md`](docs_ja/reference/raytracing.md) `scene` モジュール(別解析手法)
 - [`tools-visualization.md`](docs_ja/reference/tools-visualization.md) Python 可視化ツール
 - [`glossary.md`](docs_ja/reference/glossary.md) 用語集

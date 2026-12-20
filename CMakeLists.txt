@@ -72,6 +72,8 @@ if(RADARCORE_BUILD_APPS)
     add_subdirectory(apps/cli_angle)
     # Main pipeline demo: signal synthesis -> FFT -> CFAR -> point cloud -> clustering -> shape tracking
     add_subdirectory(apps/cli_pipeline)
+    # 4D imaging radar demo: MIMO virtual array -> azimuth + elevation -> 3D boxes
+    add_subdirectory(apps/cli_imaging)
     # Alternative analysis method: 2D ray tracing
     add_subdirectory(apps/cli_raytrace)
 endif()

@@ -58,6 +58,16 @@ inline constexpr double kRadToDeg = 180.0 / kPi;
 using complexd = std::complex<double>;
 using complexf = std::complex<float>;
 
+/// How far an angle estimate can be trusted, from its expected standard
+/// deviation and the quality of the model fit.
+enum class AngleConfidence {
+    None,     ///< not estimated
+    Low,
+    MidLow,
+    MidHigh,
+    High,
+};
+
 /// A "detection" is what a radar processing pipeline emits per frame, before
 /// any tracker is applied. Used as the common interface between the
 /// scene/signal-synthesis side and the tracking side.
@@ -68,6 +78,8 @@ struct Detection {
     double elevation_rad{};///< elevation angle [rad], 0 = boresight (optional)
     double snr_db{};       ///< signal-to-noise ratio [dB]
     double timestamp_s{};  ///< frame timestamp [s]
+    AngleConfidence azimuth_confidence{AngleConfidence::None};
+    AngleConfidence elevation_confidence{AngleConfidence::None};
 };
 
 /// FFT normalisation conventions. Matches NumPy's `norm` argument.

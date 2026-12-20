@@ -3,7 +3,7 @@
     open-radar-sim — build / simulate / demo-display all-in-one script
 
 .DESCRIPTION
-    Builds and runs 3 exe files each with their own parameters, then visualizes the results.
+    Builds and runs 6 exe files each with their own parameters, then visualizes the results.
 
     Demos to run:
       [A] radar_signal_cli   — raw FFT spectrum (mixing -> difference frequency + sum frequency)
@@ -11,6 +11,7 @@
       [C] radar_angle_cli    — angle estimation (ULA phase-difference method)
       [D] radar_raytrace_cli — 2D ray tracing
       [E] radar_pipeline_cli — FMCW full pipeline (IQ synthesis -> FFT -> CFAR -> shape tracking)
+      [F] radar_imaging_cli  — 4D imaging radar (MIMO -> azimuth + elevation -> 3D boxes)
 
 .EXAMPLE
     # Build and run all demos with default settings, all the way to showing the graphs
@@ -34,8 +35,8 @@ param (
     [switch]$CleanBuild,                 # delete build/ and do a clean build
 
     # ---- Demo selection -------------------------------------------------------
-    [ValidateRange(1,5)]
-    [int[]]$Demo = @(),                  # demo numbers to run (1=A, 2=B, 3=C, 4=D, 5=E); when omitted, all demos
+    [ValidateRange(1,6)]
+    [int[]]$Demo = @(),                  # demo numbers to run (1=A, 2=B, 3=C, 4=D, 5=E, 6=F); when omitted, all demos
 
     # ---- Demo A : radar_signal_cli ---------------------------------------------
     [int]   $SignalWindow  = 4096,       # FFT window size (number of samples)
@@ -64,6 +65,13 @@ param (
     [int]   $PipelineSeed    = 1,       # random seed
     [switch]$PipelineSaveRdmap,         # also save the Range-Doppler map CSV
 
+    # ---- Demo F : radar_imaging_cli -------------------------------------------
+    [int]   $ImagingFrames = 20,        # number of simulation frames
+    [ValidateSet('imaging','compact')]
+    [string]$ImagingArray  = 'imaging', # 32x16 or 8x2 virtual array
+    [ValidateSet('nls','esprit','fft')]
+    [string]$ImagingMethod = 'nls',     # angle estimator
+
     # ---- Display -----------------------------------------------------------------
     [switch]$ShowPlots,                  # open the generated PNGs in the default viewer
     [switch]$Movie                       # combine the pipeline results into an MP4/GIF
@@ -78,9 +86,9 @@ $ErrorActionPreference = 'Stop'
 # Directory layout of the generated artifacts (all under build/):
 #
 #   build/                                <- $BuildDir  (CMake generated-output root)
-#   ├─ bin/<Release|Debug>/*.exe          <- $BinDir    the 5 CLI exe files built in step 1
+#   ├─ bin/<Release|Debug>/*.exe          <- $BinDir    the 6 CLI exe files built in step 1
 #   │     radar_signal_cli / radar_2dfft_cli / radar_angle_cli /
-#   │     radar_raytrace_cli / radar_pipeline_cli
+#   │     radar_raytrace_cli / radar_pipeline_cli / radar_imaging_cli
 #   └─ demo_outputs/                      <- $OutDir    root of all demo artifacts
 #      ├─ spectrum_raw.json               Demo A: raw FFT spectrum (input data for visualization)
 #      ├─ 2dfft.json                      Demo B: Range-Doppler data (same as above)
@@ -94,6 +102,7 @@ $ErrorActionPreference = 'Stop'
 #      ├─ frame_XXX_cloud.csv             Demo E: per-frame CFAR point cloud
 #      ├─ frame_XXX_boxes.csv             Demo E: per-frame confirmed object rectangles
 #      ├─ frame_XXX_rdmap.csv             Demo E: Range-Doppler map (only when -PipelineSaveRdmap is given)
+#      ├─ imaging/                        <- $ImagingDir  Demo F: CSV, meta.json and plots/
 #      └─ plots/                          <- $PlotDir   output destination for Demo E rendering / movies
 #         ├─ frame_XXX.png                Demo E: per-frame figure (point cloud + rectangles + ID/size)
 #         ├─ rdmap_XXX.png                Demo E: Range-Doppler image (when rdmap CSV exists)
@@ -108,6 +117,7 @@ $RepoRoot  = $PSScriptRoot
 $BuildDir  = Join-Path $RepoRoot 'build'
 $OutDir    = Join-Path $BuildDir 'demo_outputs'   # JSON/CSV for Demos A-E and PNGs for Demos A-D
 $PlotDir   = Join-Path $OutDir 'plots'            # Demo E frame PNGs / movies
+$ImagingDir = Join-Path $OutDir 'imaging'         # Demo F CSV / PNG / movie
 
 # When -SkipBuild is set, auto-detect the existing build folder (Release, then Debug)
 function Resolve-BinDir([string]$BuildType, [bool]$SkipBuild) {
@@ -132,6 +142,7 @@ $Exe2dFFT    = Join-Path $BinDir 'radar_2dfft_cli.exe'
 $ExeAngle    = Join-Path $BinDir 'radar_angle_cli.exe'
 $ExeRaytrace = Join-Path $BinDir 'radar_raytrace_cli.exe'
 $ExePipeline = Join-Path $BinDir 'radar_pipeline_cli.exe'
+$ExeImaging  = Join-Path $BinDir 'radar_imaging_cli.exe'
 
 # ---------------------------------------------------------------------------
 # Helper functions
@@ -201,7 +212,7 @@ if (-not $SkipBuild) {
     }
 
     # Verify the exe files exist
-    foreach ($exe in @($ExeSignal, $Exe2dFFT, $ExeAngle, $ExeRaytrace, $ExePipeline)) {
+    foreach ($exe in @($ExeSignal, $Exe2dFFT, $ExeAngle, $ExeRaytrace, $ExePipeline, $ExeImaging)) {
         if (-not (Test-Path $exe)) {
             throw "exe not found after build: $exe"
         }
@@ -209,7 +220,7 @@ if (-not $SkipBuild) {
     Write-Host '  Build complete' -ForegroundColor Green
 } else {
     Write-Host '  -SkipBuild was specified, skipping the build' -ForegroundColor DarkGray
-    foreach ($exe in @($ExeSignal, $Exe2dFFT, $ExeAngle, $ExeRaytrace, $ExePipeline)) {
+    foreach ($exe in @($ExeSignal, $Exe2dFFT, $ExeAngle, $ExeRaytrace, $ExePipeline, $ExeImaging)) {
         if (-not (Test-Path $exe)) {
             throw "exe not found (please build first): $exe"
         }
@@ -320,6 +331,19 @@ try {
     Pop-Location
 }
 } # /Demo E
+
+# ---------------------------------------------------------------------------
+# Demo F — radar_imaging_cli (4D imaging radar)
+# ---------------------------------------------------------------------------
+if (Should-RunDemo 6) {
+Write-Header 'Step 6b [Demo F] radar_imaging_cli — 4D imaging radar'
+Invoke-Exe $ExeImaging @(
+    '--frames', $ImagingFrames,
+    '--array',  $ImagingArray,
+    '--method', $ImagingMethod,
+    '--out',    $ImagingDir
+)
+} # /Demo F
 
 # ---------------------------------------------------------------------------
 # Step 7: Python visualization
@@ -496,6 +520,13 @@ if (Should-RunDemo 5) {
     }
 }
 
+if (Should-RunDemo 6) {
+    Write-Step 'Generating imaging radar PNGs'
+    $imagingArgs = @('--in', $ImagingDir)
+    if ($Movie) { $imagingArgs += '--movie' }
+    python (Join-Path $RepoRoot 'tools\viz\render_3d.py') @imagingArgs
+}
+
 # ---------------------------------------------------------------------------
 # Step 8: Result summary & open PNGs
 # ---------------------------------------------------------------------------
@@ -509,6 +540,10 @@ if (Should-RunDemo 4) { $outputFiles += @{ Tag = 'Demo D'; Path = Join-Path $Out
 if (Should-RunDemo 5) {
     $outputFiles += @{ Tag = 'Demo E'; Path = Join-Path $PlotDir 'frame_000.png'; Desc = 'pipeline frame 000' }
     $outputFiles += @{ Tag = 'Demo E'; Path = Join-Path $PlotDir "frame_$('{0:D3}' -f ($PipelineFrames - 1)).png"; Desc = "pipeline frame $($PipelineFrames - 1) (final)" }
+}
+if (Should-RunDemo 6) {
+    $outputFiles += @{ Tag = 'Demo F'; Path = Join-Path $ImagingDir "plots\frame_$('{0:D3}' -f ($ImagingFrames - 1)).png"; Desc = '4D imaging radar (final frame)' }
+    if ($Movie) { $outputFiles += @{ Tag = 'Demo F'; Path = Join-Path $ImagingDir 'plots\imaging.gif'; Desc = '4D imaging radar movie (GIF)' } }
 }
 if ($Movie) {
     $outputFiles += @{ Tag = 'Demo E'; Path = Join-Path $PlotDir 'pipeline.mp4'; Desc = 'pipeline movie (MP4)' }

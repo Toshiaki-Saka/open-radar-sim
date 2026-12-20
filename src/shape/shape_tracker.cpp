@@ -20,9 +20,9 @@
 // exponential moving average. The centre position and velocity are smoothed
 // and extrapolated with a constant-velocity Kalman filter.
 //
-// The Kalman state kf_state_ is kept index-for-index in lock-step with
-// objects_ (parallel arrays). Creation, deletion, and reordering must always
-// be applied to both at once.
+// The Kalman states kf_state_ (x, y) and kf_height_ (z) are kept
+// index-for-index in lock-step with objects_ (parallel arrays). Creation,
+// deletion, and reordering must always be applied to all of them at once.
 // ==========================================================================
 
 #include "radarcore/shape/shape_tracker.hpp"
@@ -89,7 +89,10 @@ void ShapeTracker::step(std::span<const OrientedBox> boxes, double now) {
         const double dt = now - obj.last_update_s;
         if (dt > 0.0) {
             kf.predict(tr, dt);
+            kf.predict(kf_height_[i], dt);
         }
+        obj.box.cz = kf_height_[i].position_x();
+        obj.vz     = kf_height_[i].velocity_x();
         obj.box.cx = tr.position_x();
         obj.box.cy = tr.position_y();
         obj.vx     = tr.velocity_x();
@@ -114,7 +117,8 @@ void ShapeTracker::step(std::span<const OrientedBox> boxes, double now) {
             for (std::size_t j = 0; j < n_box; ++j) {
                 const double dx = objects_[i].box.cx - boxes[j].cx;
                 const double dy = objects_[i].box.cy - boxes[j].cy;
-                const double d2 = dx * dx + dy * dy;
+                const double dz = objects_[i].box.cz - boxes[j].cz;
+                const double d2 = dx * dx + dy * dy + dz * dz;
                 cost[i * n_box + j] = (d2 <= gate2) ? d2 : kBig;
             }
         }
@@ -138,7 +142,8 @@ void ShapeTracker::step(std::span<const OrientedBox> boxes, double now) {
             const std::size_t jb = static_cast<std::size_t>(j);
             const double dx = obj.box.cx - boxes[jb].cx;
             const double dy = obj.box.cy - boxes[jb].cy;
-            if (dx * dx + dy * dy <= gate2) associated = true;
+            const double dz = obj.box.cz - boxes[jb].cz;
+            if (dx * dx + dy * dy + dz * dz <= gate2) associated = true;
         }
 
         if (associated) {
@@ -147,6 +152,9 @@ void ShapeTracker::step(std::span<const OrientedBox> boxes, double now) {
 
             // Kalman update on the centroid.
             kf.update(tr, Eigen::Vector2d{m.cx, m.cy}, now);
+            kf.update(kf_height_[i], Eigen::Vector2d{m.cz, 0.0}, now);
+            obj.box.cz = kf_height_[i].position_x();
+            obj.vz     = kf_height_[i].velocity_x();
             obj.box.cx = tr.position_x();
             obj.box.cy = tr.position_y();
             obj.vx     = tr.velocity_x();
@@ -157,6 +165,7 @@ void ShapeTracker::step(std::span<const OrientedBox> boxes, double now) {
             const double a_hd = cfg_.heading_smoothing_alpha;
             obj.box.width  = ema(obj.box.width,  m.width,  a_sz);
             obj.box.length = ema(obj.box.length, m.length, a_sz);
+            obj.box.height = ema(obj.box.height, m.height, a_sz);
             const double meas_hd =
                 disambiguate_heading(m.heading_rad, obj.box.heading_rad);
             obj.box.heading_rad =
@@ -201,7 +210,8 @@ void ShapeTracker::step(std::span<const OrientedBox> boxes, double now) {
                 if (obj.state == ObjectState::Tentative) continue;
                 const double dx = obj.box.cx - boxes[j].cx;
                 const double dy = obj.box.cy - boxes[j].cy;
-                if (dx * dx + dy * dy < r2) { suppressed = true; break; }
+                const double dz = obj.box.cz - boxes[j].cz;
+                if (dx * dx + dy * dy + dz * dz < r2) { suppressed = true; break; }
             }
         }
         if (suppressed) continue;
@@ -220,13 +230,17 @@ void ShapeTracker::step(std::span<const OrientedBox> boxes, double now) {
         obj.vx = tr.velocity_x();
         obj.vy = tr.velocity_y();
 
-        // Push object and its Kalman state together to keep lock-step.
+        Track height;
+        kf.init_track(height, Eigen::Vector2d{boxes[j].cz, 0.0}, now);
+
+        // Push object and its Kalman states together to keep lock-step.
         objects_.push_back(obj);
         kf_state_.push_back(tr);
+        kf_height_.push_back(height);
     }
 
     // ---- 5. Prune stale objects. ----------------------------------------
-    // Compact both parallel arrays in place at identical indices.
+    // Compact all parallel arrays in place at identical indices.
     const int budget = cfg_.motion.max_misses_before_delete;
     std::size_t w = 0;
     for (std::size_t r = 0; r < objects_.size(); ++r) {
@@ -234,12 +248,14 @@ void ShapeTracker::step(std::span<const OrientedBox> boxes, double now) {
             if (w != r) {
                 objects_[w]  = objects_[r];
                 kf_state_[w] = kf_state_[r];
+                kf_height_[w] = kf_height_[r];
             }
             ++w;
         }
     }
     objects_.resize(w);
     kf_state_.resize(w);
+    kf_height_.resize(w);
 }
 
 std::vector<TrackedObject> ShapeTracker::confirmed_objects() const {

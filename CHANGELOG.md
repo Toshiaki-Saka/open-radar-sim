@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (4D imaging radar)
+- **Demo F, `radar_imaging_cli`** — range, velocity, azimuth and elevation on a
+  512-element MIMO virtual array, with 3D boxes, tracking, and scoring against
+  the true scene. Rendered by `tools/viz/render_3d.py`; documented in
+  `docs_en/reference/imaging-radar.md` and its Japanese counterpart.
+- `examples/radar_viewer.html` — self-contained browser viewer for Demos A–F.
+- `signal/mimo.hpp` — TX/RX layouts and their virtual array. `UlaConfig` gained
+  `num_elevation` / `elevation_spacing_lambda`, `TargetSpec` gained
+  `elevation_rad`. Defaults reproduce the previous 2D behaviour.
+- `processing/angle_2d.hpp` — 2-D angle FFT, iterative NLS (RELAX) and 2-D
+  ESPRIT, with Cramer-Rao-based `AngleConfidence` grades.
+- `shape/object_extractor_3d.hpp` — clustering in position, height and velocity,
+  and 3D box fitting. `OrientedBox` gained `cz` / `height`; `ShapeTracker`
+  tracks them and `vz`.
+- `LShapeConfig::closeness_floor_m` — edge tolerance of the Closeness criterion.
+
+### Changed
+- `FmcwSynthesizer::synthesise` evaluates each range tone once per target and
+  uses several threads for arrays of 32 or more channels.
+
 ### Changed (major restructure)
 - **CLI consolidation.** The previously fragmented demo CLIs
   (`radar_signal_cli`, `radar_fmcw_cli`, `radar_track_cli`,

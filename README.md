@@ -62,6 +62,7 @@ order radar engineering courses teach it:
 | C | `radar_angle_cli`  | Angle estimation: 1TX/2RX ULA, targets at 45° and 60° |
 | D | `radar_raytrace_cli` | 2D ray-tracing scene (point targets + walls) |
 | E | `radar_pipeline_cli` | Full FMCW pipeline: IQ synthesis → FFT → CFAR → clustering → shape tracking |
+| F | `radar_imaging_cli` | 4D imaging radar: 512-element MIMO virtual array → azimuth + elevation → 3D point cloud → 3D tracking |
 
 ---
 
@@ -81,7 +82,9 @@ Current features:
 - JSON scene description format
 - C ABI shared library (`radar_c_api`)
 - CLI tools: `radar_signal_cli`, `radar_2dfft_cli`, `radar_angle_cli`,
-  `radar_raytrace_cli`, `radar_pipeline_cli`
+  `radar_raytrace_cli`, `radar_pipeline_cli`, `radar_imaging_cli`
+- 4D imaging radar: MIMO virtual arrays, joint azimuth/elevation estimation
+  (2-D FFT, NLS, ESPRIT), 3D boxes and height tracking
 - GoogleTest-based unit tests
 - CMake build for Windows / Linux / macOS
 
@@ -100,11 +103,11 @@ Current features:
 
 ```powershell
 # From the repository root (open-radar-sim/)
-.\build_and_run.ps1                     # build + run all demos A–E
+.\build_and_run.ps1                     # build + run all demos A–F
 .\build_and_run.ps1 -SkipBuild          # skip cmake, re-run demos
 .\build_and_run.ps1 -Demo 2             # run Demo B only
 .\build_and_run.ps1 -ShowPlots          # open PNGs after generation
-.\build_and_run.ps1 -Movie              # also produce MP4/GIF for Demo E
+.\build_and_run.ps1 -Movie              # also produce movies for Demos E and F
 .\build_and_run.ps1 -CleanBuild         # wipe build/, then rebuild
 ```
 
@@ -150,6 +153,12 @@ ctest --test-dir build --output-on-failure
 |---------------------------------------------------------------------------------|
 | ![tracking](docs_en/images/demoE_tracking.gif) |
 
+| Demo F: 4D imaging radar — a stopped car (red) told apart from the sign above it (green) |
+|---------------------------------------------------------------------------------|
+| ![imaging](docs_en/images/demoF_imaging.gif) |
+
+Design, scores and limitations: [`imaging-radar.md`](docs_en/reference/imaging-radar.md)
+
 ---
 
 ## Project layout
@@ -170,7 +179,8 @@ open-radar-sim/
 │   ├── cli_2dfft/              Demo B — radar_2dfft_cli
 │   ├── cli_angle/              Demo C — radar_angle_cli
 │   ├── cli_raytrace/           Demo D — radar_raytrace_cli
-│   └── cli_pipeline/           Demo E — radar_pipeline_cli
+│   ├── cli_pipeline/           Demo E — radar_pipeline_cli
+│   └── cli_imaging/            Demo F — radar_imaging_cli
 ├── bindings/c/                 stable C ABI (radar_c_api)
 ├── bindings/python/            pybind11 bindings (reserved)
 ├── tests/                      GoogleTest unit tests

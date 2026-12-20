@@ -88,6 +88,11 @@ struct LShapeConfig {
     /// Which scoring criterion to use.
     FitCriterion criterion{FitCriterion::Variance};
 
+    /// Closeness only: distance [m] below which a point counts as lying on
+    /// the edge. Set it near the sensor's position noise; the 1 cm default
+    /// suits laser scanners, 0.2 m suits imaging radar.
+    double closeness_floor_m{0.01};
+
     /// Minimum points required to attempt a fit. Below this, fit_l_shape
     /// returns std::nullopt.
     std::size_t min_points{3};

@@ -61,12 +61,23 @@ struct TargetSpec {
     double      azimuth_rad   = 0.0;    ///< boresight = 0 rad
     double      rcs_m2        = 1.0;    ///< radar cross section, used as gain
     std::string name;
+    double      elevation_rad = 0.0;    ///< horizon = 0 rad, +ve = up
 };
 
-/// Description of a uniform linear array (ULA) of receivers.
+/// Description of the receive array: a uniform linear array (ULA), or a
+/// uniform rectangular array (URA) when `num_elevation` > 1.
+///
+/// Channels are ordered with azimuth running fastest:
+///     channel = elevation_index * num_rx + azimuth_index
 struct UlaConfig {
     int    num_rx        = 4;          ///< receive channels
     double element_spacing_lambda = 0.5;///< d / lambda; 0.5 = standard
+    int    num_elevation = 1;           ///< vertical rows; 1 = azimuth-only ULA
+    double elevation_spacing_lambda = 0.5;///< vertical d / lambda
+
+    [[nodiscard]] int num_channels() const noexcept {
+        return num_rx * num_elevation;
+    }
 };
 
 /// 4-D IQ buffer in [Nrx][Nchirp][Nsample] order, complex float.
@@ -129,6 +140,10 @@ private:
 ///                       f_beat * n / fs                          // range tone
 ///                     + 2 * v / lambda * m * Tc                  // Doppler tone
 ///                     + d * sin(theta) / lambda * rx ))          // array
+///
+/// For a target at elevation phi on a URA the array term becomes
+///     d_az * cos(phi) * sin(theta) / lambda * k + d_el * sin(phi) / lambda * l
+/// for the element in column k and row l.
 ///
 /// summed over targets, where Tc = chirp_period_s and fs = sample_rate_hz.
 class FmcwSynthesizer {

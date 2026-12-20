@@ -161,7 +161,7 @@ In the (rare) case where the on-disk binary layout has to change, bump `RADAR_VE
 | Item | open-radar-sim | Production radar (e.g. TI TIDEP-01034 and various Tier-1 vendors) |
 |------|----------------|----------------------------------------------------|
 | MIMO | 1TX × 4RX (4 physical elements) | 3TX × 4RX for 12 virtual elements, etc. |
-| Elevation | not handled (azimuth-only, 2D) | present (has a separate d_el axis) |
+| Elevation | Demo F only ([`imaging-radar.md`](imaging-radar.md)); Demos A–E are azimuth-only | present (has a separate d_el axis) |
 | Angle estimation | simple Angle FFT | multi-stage: LUT-based phase unfolding, ESPRIT-like methods, NLS super-resolution, etc. |
 | Detection pipeline | CFAR + simple clustering | RDD 1st/2nd Pass, ZDB / HVC / SFW, radar-cube compression |
 | Max-velocity extension | not implemented | ambiguity resolution via the Chinese Remainder Theorem, SFW, etc. |
@@ -174,9 +174,17 @@ The reductions are deliberate: the design is staged so that you first grasp the 
 
 ---
 
-## 6. Future design — extension to 3D radar
+## 6. Extension to 3D radar
 
-This repository is currently **two-dimensional (range + azimuth)**, but a future move to **3D (adding elevation)** is under consideration. Production radars commonly handle elevation, and it is desirable for educational purposes to be able to go that far as well.
+Demos A–E are **two-dimensional (range + azimuth)**. The **3D path (adding elevation)** planned here is implemented as Demo F and described in [`imaging-radar.md`](imaging-radar.md). Status against the roadmap in §6.2:
+
+| Phase | Status |
+|----|------|
+| A — elevation | done (`num_elevation`, `elevation_spacing_lambda`, `angle_fft_2d`) |
+| B — 3D shape tracking | done; pitch is fixed at 0, and height uses a separate filter equivalent to the 6-dimensional state |
+| C — advanced angle estimation | ESPRIT, NLS, confidence and one-stage downselection are done; LUT-based estimation and phase unfolding for sparse arrays are not |
+
+The rest of this section is the original design, kept for its rationale. "Current" in §6.1 means before the extension. The C ABI does not expose angles or boxes, so it needed no v2 struct.
 
 ### 6.1 Extension points needed for 3D
 

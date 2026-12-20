@@ -208,8 +208,8 @@ Below is an example of a single object laid out for readability:
   axis points away from the origin," and the shape tracker stabilizes the
   front/rear using continuity across frames. A deterministic front/rear decision
   using Doppler velocity is not implemented.
-- **3D / elevation** — only the azimuth plane (2D) is handled; elevation is not
-  considered.
+- **3D / elevation** — the processing on this page covers only the azimuth plane
+  (2D). For the 3D version see [`imaging-radar.md`](imaging-radar.md).
 - **Cluster splitting/merging** — two vehicles running close together may merge
   into a single cluster, or a single vehicle with sparse points may split. This
   can be prevented to some degree with `eps_m` and the size gate, but not

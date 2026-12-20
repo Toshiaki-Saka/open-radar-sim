@@ -26,6 +26,10 @@
 //     method GNN). This lets shape tracking share the same association,
 //     confirmation and extrapolation logic that is proven in point-cloud
 //     tracking.
+//   - Height is tracked by a second constant-velocity filter on cz. With
+//     equal, independent noise per axis this is identical to one filter
+//     with the 6-dimensional state [x, y, z, vx, vy, vz]. 2D boxes have
+//     cz = 0 and are unaffected.
 //   - Because size (W, L) and heading angle have no motion model, each
 //     frame's L-shape fit result is smoothed with an exponential moving
 //     average (EMA). Because the radar L-shape fit varies somewhat between
@@ -88,6 +92,8 @@ struct TrackedObject {
     int    misses{0};     ///< consecutive missed frames
     double last_update_s{0.0};
 
+    double vz{};          ///< vertical velocity [m/s]; 0 for 2D input
+
     /// Convenience: world coordinates of the reference corner.
     [[nodiscard]] Point2D reference_point() const {
         return box.corner(reference_corner);
@@ -137,6 +143,7 @@ private:
     /// extra field of TrackedObject, so the public type stays Eigen-free
     /// for callers that only read results).
     std::vector<tracking::Track> kf_state_;
+    std::vector<tracking::Track> kf_height_;  ///< same lock-step, (cz, unused)
     std::uint64_t              next_id_{1};
 };
 
